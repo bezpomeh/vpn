@@ -31,7 +31,7 @@ import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import parse_qs, quote, unquote, urlparse
@@ -716,17 +716,21 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
         )
     table = "\n".join(rows) if rows else "| — | *пока нет рабочих конфигов* | | | | |"
 
+    try:
+        dt = datetime.strptime(status["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        msk = (dt + timedelta(hours=3)).strftime("%d.%m.%Y в %H:%M")
+    except (KeyError, ValueError, TypeError):
+        msk = str(status.get("generated_at", "—"))
+
     block = f"""{start}
-**Обновлено:** {status['generated_at']} (UTC) · **найдено:** {status['found']} · \
-**проверено:** {status['tested']} · **рабочих:** **{status['alive']}**
+**Последняя проверка:** {msk} МСК · **рабочих конфигов:** **{status['alive']}** · \
+проверено {status['tested']} из {status['found']}
+
+Проверка повторяется каждые 3 часа — в клиенте достаточно нажать «Обновить».
 
 | # | Протокол | Сервер | Задержка | Страна | Название |
 |---|---|---|---|---|---|
 {table}
-
-Подписка: [`output/sub/all.txt`](output/sub/all.txt) · \
-Ссылки: [`output/links.txt`](output/links.txt) · \
-Данные: [`output/data/status.json`](output/data/status.json)
 {end}"""
     text = text[: text.index(start)] + block + text[text.index(end) + len(end):]
     write_text_file(readme, text)
