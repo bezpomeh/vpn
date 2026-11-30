@@ -65,7 +65,9 @@ jobs:
             --workers 40 \
             --timeout "$TIMEOUT" \
             --ru-check check-host \
-            --ru-max 120 \
+            --ru-max 80 \
+            --ru-pause 1.5 \
+            --ru-workers 1 \
             --ru-ttl 6 \
             --repo "${{ github.repository }}"
 

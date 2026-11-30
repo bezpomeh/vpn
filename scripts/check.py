@@ -661,6 +661,7 @@ def ru_tcp_check(
     node: str,
     workers: int = 3,
     wait_seconds: int = 120,
+    pause: float = 0.0,
 ) -> tuple[dict[str, bool | None], dict[str, Any]]:
     """TCP-доступность host:port с российского узла check-host.net.
 
@@ -683,12 +684,21 @@ def ru_tcp_check(
         except Exception as exc:  # noqa: BLE001
             return target, None, f"{type(exc).__name__}: {str(exc)[:80]}"
 
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        for target, rid, err in pool.map(submit, targets):
-            if rid:
-                ids[target] = rid
-            elif len(errors) < 5:
+    streak = 0
+    for target in targets:
+        _, rid, err = submit(target)
+        if rid:
+            ids[target] = rid
+            streak = 0
+        else:
+            streak += 1
+            if len(errors) < 5:
                 errors.append(err)
+            if streak >= 15:
+                errors.append("подряд 15 отказов — сервис ограничивает запросы, останавливаюсь")
+                break
+        if pause > 0:
+            time.sleep(pause)
 
     out: dict[str, bool | None] = {}
     if not ids:
@@ -785,6 +795,7 @@ def write_outputs(
         "ru_ok": (ru_stats or {}).get("ok", 0),
         "ru_unknown": (ru_stats or {}).get("unknown", 0),
         "ru_submitted": (ru_stats or {}).get("submitted", 0),
+        "ru_transport_errors": (ru_stats or {}).get("errors", []),
         "sources_failed": len(sources_failed),
         "sources_failed_urls": sources_failed,
         "results": working,
@@ -877,6 +888,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="сколько новых хостов проверять из РФ за прогон")
     ap.add_argument("--ru-ttl", type=float, default=6,
                     help="часов, сколько действителен результат РФ-проверки")
+    ap.add_argument("--ru-pause", type=float, default=0.0,
+                    help="пауза между заявками к check-host.net, сек")
     args = ap.parse_args(argv)
 
     raw_dir = Path(args.raw)
@@ -1020,7 +1033,8 @@ def main(argv: list[str] | None = None) -> int:
 
         log(f"== Проверка из РФ ({args.ru_check}, {args.ru_node}): "
             f"новых {len(pending)}, остальное из кэша ==")
-        results, ch_stats = ru_tcp_check(pending, args.ru_node, args.ru_workers)
+        results, ch_stats = ru_tcp_check(pending, args.ru_node, args.ru_workers,
+                                     pause=args.ru_pause)
         for r in alive:
             key = f"{r['host']}:{r['port']}"
             val = results.get(key)
@@ -1040,6 +1054,7 @@ def main(argv: list[str] | None = None) -> int:
             "submitted": int(ch_stats.get("submitted", 0)),
             "resolved": int(ch_stats.get("resolved", 0)),
             "targets": int(ch_stats.get("targets", 0)),
+            "errors": list(ch_stats.get("errors", []))[:5],
         }
         log(f"  РФ: подтверждено {verified}, закрыто {blocked}, без ответа {unknown} "
             f"(заявок {ch_stats.get('submitted', 0)} из {ch_stats.get('targets', 0)}, "
