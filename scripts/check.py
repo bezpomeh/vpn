@@ -656,45 +656,59 @@ def _ch_api(url: str) -> dict[str, Any]:
         return json.loads(resp.read().decode("utf-8", "replace"))
 
 
-def ru_tcp_check(targets: Iterable[str], node: str, workers: int = 4) -> dict[str, bool | None]:
+def ru_tcp_check(
+    targets: Iterable[str],
+    node: str,
+    workers: int = 3,
+    wait_seconds: int = 120,
+) -> tuple[dict[str, bool | None], dict[str, Any]]:
     """TCP-доступность host:port с российского узла check-host.net.
 
     True  — порт открывается из РФ,
     False — не открывается (таймаут/отказ),
-    None  — сервис не ответил, решение принимает вызывающий код.
+    None  — результат не получен (сервис не ответил), решение за вызывающим кодом.
     """
     targets = sorted(set(targets))
     ids: dict[str, str] = {}
+    errors: list[str] = []
 
-    def submit(target: str) -> tuple[str, str | None]:
+    def submit(target: str) -> tuple[str, str | None, str]:
         try:
             url = (f"{CHECK_HOST_API}/check-tcp?host={quote(target, safe=':')}"
                    f"&max_nodes=1&node={node}")
-            return target, _ch_api(url).get("request_id")
-        except Exception:  # noqa: BLE001
-            return target, None
+            data = _ch_api(url)
+            if not data.get("ok"):
+                return target, None, f"api: {str(data)[:80]}"
+            return target, data.get("request_id"), ""
+        except Exception as exc:  # noqa: BLE001
+            return target, None, f"{type(exc).__name__}: {str(exc)[:80]}"
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        for target, rid in pool.map(submit, targets):
+        for target, rid, err in pool.map(submit, targets):
             if rid:
                 ids[target] = rid
+            elif len(errors) < 5:
+                errors.append(err)
+
+    out: dict[str, bool | None] = {}
     if not ids:
-        return {}
+        return out, {"targets": len(targets), "submitted": 0, "errors": errors}
 
-    # первому узлу нужно несколько секунд, чтобы выполнить проверку
-    time.sleep(8)
+    resolved: dict[str, bool] = {}
+    deadline = time.time() + wait_seconds
+    attempt = 0
+    while time.time() < deadline and len(resolved) < len(ids):
+        time.sleep(6 if attempt else 8)
+        attempt += 1
 
-    def fetch(target: str) -> tuple[str, bool | None]:
-        rid = ids[target]
-        for attempt in range(3):
+        def fetch(target: str) -> tuple[str, bool | None]:
             try:
-                data = _ch_api(f"{CHECK_HOST_API}/check-result/{rid}")
+                data = _ch_api(f"{CHECK_HOST_API}/check-result/{ids[target]}")
             except Exception:  # noqa: BLE001
-                data = {}
+                return target, None
             node_data = data.get(node)
             if not node_data:
-                time.sleep(3 + attempt * 2)
-                continue
+                return target, None
             first = node_data[0]
             if isinstance(first, list):
                 first = first[0] if first else {}
@@ -704,13 +718,22 @@ def ru_tcp_check(targets: Iterable[str], node: str, workers: int = 4) -> dict[st
                 if first.get("error"):
                     return target, False
             return target, None
-        return target, None
 
-    out: dict[str, bool | None] = {}
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        for target, ok in pool.map(fetch, list(ids)):
-            out[target] = ok
-    return out
+        pending = [t for t in ids if t not in resolved]
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+            for target, res in pool.map(fetch, pending):
+                if res is not None:
+                    resolved[target] = res
+    for target in ids:
+        out[target] = resolved.get(target)
+
+    stats = {
+        "targets": len(targets),
+        "submitted": len(ids),
+        "resolved": len(resolved),
+        "errors": errors,
+    }
+    return out, stats
 
 
 def write_text_file(path: Path, text: str) -> None:
@@ -730,7 +753,7 @@ def write_outputs(
     repo: str,
     headers: list[str] | None = None,
     sub_file: Path | None = None,
-    ru_stats: tuple[int, int] | None = None,
+    ru_stats: dict[str, Any] | None = None,
 ) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "sub").mkdir(exist_ok=True)
@@ -758,8 +781,10 @@ def write_outputs(
         "found": total_found,
         "tested": tested,
         "alive": len(working),
-        "ru_checked": ru_stats[1] if ru_stats else 0,
-        "ru_ok": ru_stats[0] if ru_stats else 0,
+        "ru_checked": (ru_stats or {}).get("checked", 0),
+        "ru_ok": (ru_stats or {}).get("ok", 0),
+        "ru_unknown": (ru_stats or {}).get("unknown", 0),
+        "ru_submitted": (ru_stats or {}).get("submitted", 0),
         "sources_failed": len(sources_failed),
         "sources_failed_urls": sources_failed,
         "results": working,
@@ -795,10 +820,14 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
     msk_line = (f"**Последняя проверка:** {msk} МСК · **рабочих конфигов:** **{status['alive']}** · "
                 f"проверено {status['tested']} из {status['found']}")
     ru_checked = status.get("ru_checked") or 0
+    ru_unknown = status.get("ru_unknown") or 0
     ru_line = ""
-    if ru_checked:
-        ru_line = (f"**Проверено из РФ (TCP):** прошли {status.get('ru_ok', 0)} из {ru_checked} "
-                   "живых конфигов — остальные отброшены, потому что из России порт не открывается.\n\n")
+    if ru_checked or ru_unknown:
+        ru_line = (f"**Проверка из РФ (TCP):** подтверждено {status.get('ru_ok', 0)} из {ru_checked} "
+                   "проверенных серверов")
+        if ru_unknown:
+            ru_line += f"; ещё {ru_unknown} ждут проверки в следующих прогонах"
+        ru_line += ".\n\n"
 
     block = f"""{start}
 {msk_line}
@@ -842,8 +871,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="проверять TCP-доступность из РФ через check-host.net")
     ap.add_argument("--ru-node", default=DEFAULT_RU_NODE,
                     help="узел check-host.net в России")
-    ap.add_argument("--ru-workers", type=int, default=4,
+    ap.add_argument("--ru-workers", type=int, default=3,
                     help="параллельных запросов к check-host.net")
+    ap.add_argument("--ru-max", type=int, default=120,
+                    help="сколько новых хостов проверять из РФ за прогон")
+    ap.add_argument("--ru-ttl", type=float, default=6,
+                    help="часов, сколько действителен результат РФ-проверки")
     args = ap.parse_args(argv)
 
     raw_dir = Path(args.raw)
@@ -889,7 +922,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             log(f"  ! нет файла заголовков: {hp}")
     sub_file = Path(args.sub_file) if args.sub_file else None
-    ru_stats: tuple[int, int] | None = None
+    ru_stats: dict[str, Any] | None = None
 
     known: list[Config] = []
     if args.previous:
@@ -961,20 +994,73 @@ def main(argv: list[str] | None = None) -> int:
                     log(f"  {done}/{len(sample)} · рабочих: {len(alive)}")
 
     if args.ru_check != "off" and alive:
-        log(f"== Проверка доступности из РФ ({args.ru_check}, {args.ru_node}) ==")
-        keys = [f"{r['host']}:{r['port']}" for r in alive]
-        ru = ru_tcp_check(keys, args.ru_node, args.ru_workers)
+        alive.sort(key=lambda r: r["latency_ms"] or 10**9)
+        cache_path = out_dir / "data" / "ru_cache.json"
+        cache: dict[str, Any] = {}
+        if cache_path.exists():
+            try:
+                loaded = json.loads(cache_path.read_text(encoding="utf-8-sig"))
+                if isinstance(loaded, dict):
+                    cache = loaded
+            except (OSError, json.JSONDecodeError):
+                cache = {}
+
+        now_ts = time.time()
+        ttl = max(0.0, args.ru_ttl) * 3600
+        pending: list[str] = []
         for r in alive:
-            r["ru_tcp"] = ru.get(f"{r['host']}:{r['port']}")
-        confirmed = sum(1 for r in alive if r.get("ru_tcp") is True)
+            key = f"{r['host']}:{r['port']}"
+            item = cache.get(key)
+            if (isinstance(item, dict) and isinstance(item.get("ts"), (int, float))
+                    and now_ts - item["ts"] < ttl):
+                r["ru_tcp"] = bool(item.get("ok"))
+            else:
+                pending.append(key)
+        pending = list(dict.fromkeys(pending))[: max(0, args.ru_max)]
+
+        log(f"== Проверка из РФ ({args.ru_check}, {args.ru_node}): "
+            f"новых {len(pending)}, остальное из кэша ==")
+        results, ch_stats = ru_tcp_check(pending, args.ru_node, args.ru_workers)
+        for r in alive:
+            key = f"{r['host']}:{r['port']}"
+            val = results.get(key)
+            if val is not None:
+                r["ru_tcp"] = val
+                cache[key] = {"ok": val, "ts": now_ts}
+            elif "ru_tcp" not in r:
+                r["ru_tcp"] = None
+
+        verified = sum(1 for r in alive if r.get("ru_tcp") is True)
         blocked = sum(1 for r in alive if r.get("ru_tcp") is False)
-        unknown = len(alive) - confirmed - blocked
-        ru_stats = (confirmed, len(alive))
-        log(f"  РФ: доступно {confirmed}, закрыто {blocked}, нет данных {unknown} "
-            f"из {len(alive)} живых")
+        unknown = sum(1 for r in alive if r.get("ru_tcp") is None)
+        ru_stats = {
+            "ok": verified,
+            "checked": verified + blocked,
+            "unknown": unknown,
+            "submitted": int(ch_stats.get("submitted", 0)),
+            "resolved": int(ch_stats.get("resolved", 0)),
+            "targets": int(ch_stats.get("targets", 0)),
+        }
+        log(f"  РФ: подтверждено {verified}, закрыто {blocked}, без ответа {unknown} "
+            f"(заявок {ch_stats.get('submitted', 0)} из {ch_stats.get('targets', 0)}, "
+            f"ответов {ch_stats.get('resolved', 0)})")
+        for err in (ch_stats.get("errors") or [])[:3]:
+            log(f"    ! {err}")
+
         alive = [r for r in alive if r.get("ru_tcp") is not False]
 
-    alive.sort(key=lambda r: r["latency_ms"] or 10**9)
+        cache = {k: v for k, v in cache.items()
+                 if isinstance(v, dict) and isinstance(v.get("ts"), (int, float))
+                 and now_ts - v["ts"] < 24 * 3600}
+        if len(cache) > 6000:
+            cache = dict(sorted(cache.items(), key=lambda kv: kv[1]["ts"], reverse=True)[:6000])
+        write_text_file(cache_path,
+                        json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
+
+    alive.sort(key=lambda r: (
+        0 if r.get("ru_tcp") is True else 1 if r.get("ru_tcp") is None else 2,
+        r["latency_ms"] or 10**9,
+    ))
     alive = alive[: args.max_results]
     for i, r in enumerate(alive, 1):
         pretty = f"{country_label(r.get('country', ''))} | Без помех №{i}"

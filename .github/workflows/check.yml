@@ -65,6 +65,8 @@ jobs:
             --workers 40 \
             --timeout "$TIMEOUT" \
             --ru-check check-host \
+            --ru-max 120 \
+            --ru-ttl 6 \
             --repo "${{ github.repository }}"
 
       - name: Коммит результатов
