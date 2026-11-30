@@ -747,7 +747,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--extra", action="append", default=[], metavar="FILE",
                     help="дополнительный файл со ссылками (можно несколько)")
     ap.add_argument("--max-test", type=int, default=400, help="сколько конфигов проверять за прогон")
-    ap.add_argument("--max-results", type=int, default=100, help="сколько рабочих оставить")
+    ap.add_argument("--max-results", type=int, default=200, help="сколько рабочих оставить")
     ap.add_argument("--per-host", type=int, default=3, help="макс. проверок на один хост:порт")
     ap.add_argument("--workers", type=int, default=16, help="параллельных проверок")
     ap.add_argument("--timeout", type=float, default=8.0, help="таймаут проверки, сек")

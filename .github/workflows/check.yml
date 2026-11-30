@@ -61,7 +61,7 @@ jobs:
             --headers configs/sub-headers.txt \
             --previous output/data/status.json \
             --max-test "$MAX_TEST" \
-            --max-results 150 \
+            --max-results 200 \
             --workers 20 \
             --timeout "$TIMEOUT" \
             --repo "${{ github.repository }}"
