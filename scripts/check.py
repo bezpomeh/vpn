@@ -730,6 +730,7 @@ def write_outputs(
     repo: str,
     headers: list[str] | None = None,
     sub_file: Path | None = None,
+    ru_stats: tuple[int, int] | None = None,
 ) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "sub").mkdir(exist_ok=True)
@@ -757,8 +758,8 @@ def write_outputs(
         "found": total_found,
         "tested": tested,
         "alive": len(working),
-        "ru_checked": sum(1 for w in working if w.get("ru_tcp") is not None),
-        "ru_ok": sum(1 for w in working if w.get("ru_tcp") is True),
+        "ru_checked": ru_stats[1] if ru_stats else 0,
+        "ru_ok": ru_stats[0] if ru_stats else 0,
         "sources_failed": len(sources_failed),
         "sources_failed_urls": sources_failed,
         "results": working,
@@ -796,8 +797,8 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
     ru_checked = status.get("ru_checked") or 0
     ru_line = ""
     if ru_checked:
-        ru_line = (f"**Доступно из РФ (TCP):** {status.get('ru_ok', 0)} из {ru_checked}"
-                   " — остальные отброшены, потому что из России порт не открывается.\n\n")
+        ru_line = (f"**Проверено из РФ (TCP):** прошли {status.get('ru_ok', 0)} из {ru_checked} "
+                   "живых конфигов — остальные отброшены, потому что из России порт не открывается.\n\n")
 
     block = f"""{start}
 {msk_line}
@@ -888,6 +889,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             log(f"  ! нет файла заголовков: {hp}")
     sub_file = Path(args.sub_file) if args.sub_file else None
+    ru_stats: tuple[int, int] | None = None
 
     known: list[Config] = []
     if args.previous:
@@ -967,7 +969,9 @@ def main(argv: list[str] | None = None) -> int:
         confirmed = sum(1 for r in alive if r.get("ru_tcp") is True)
         blocked = sum(1 for r in alive if r.get("ru_tcp") is False)
         unknown = len(alive) - confirmed - blocked
-        log(f"  РФ: доступно {confirmed}, закрыто {blocked}, нет данных {unknown}")
+        ru_stats = (confirmed, len(alive))
+        log(f"  РФ: доступно {confirmed}, закрыто {blocked}, нет данных {unknown} "
+            f"из {len(alive)} живых")
         alive = [r for r in alive if r.get("ru_tcp") is not False]
 
     alive.sort(key=lambda r: r["latency_ms"] or 10**9)
@@ -985,7 +989,7 @@ def main(argv: list[str] | None = None) -> int:
                                            sorted(by_src.items(), key=lambda kv: -kv[1])[:6]))
 
     write_outputs(out_dir, alive, len(sample), len(raw_links), failed_urls, readme_path, args.repo,
-                  headers, sub_file)
+                  headers, sub_file, ru_stats)
     log(f"  записано: {out_dir / 'links.txt'}, {out_dir / 'sub' / 'all.txt'}"
         + (f", {sub_file}" if sub_file else ""))
     return 0
