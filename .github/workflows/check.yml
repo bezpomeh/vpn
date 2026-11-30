@@ -2,8 +2,8 @@ name: check-configs
 
 on:
   schedule:
-    # каждые 3 часа (UTC). GitHub может задержать запуск на 10-30 минут — это нормально.
-    - cron: "0 */3 * * *"
+    # каждые 2 часа (UTC). GitHub может задержать запуск на 10-30 минут — это нормально.
+    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       max_test:

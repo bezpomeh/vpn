@@ -726,7 +726,7 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
 **Последняя проверка:** {msk} МСК · **рабочих конфигов:** **{status['alive']}** · \
 проверено {status['tested']} из {status['found']}
 
-Проверка повторяется каждые 3 часа — в клиенте достаточно нажать «Обновить».
+Проверка повторяется каждые 2 часа — в клиенте достаточно нажать «Обновить».
 
 | # | Протокол | Сервер | Задержка | Страна | Название |
 |---|---|---|---|---|---|
@@ -837,7 +837,7 @@ def main(argv: list[str] | None = None) -> int:
     known_keys = {c.key for c in known}
     pool = [c for c in configs if c.key not in known_keys]
     budget = max(0, args.max_test - len(known))
-    pool = sample_by_source(pool, budget, int(time.time() // 10800))
+    pool = sample_by_source(pool, budget, int(time.time() // 7200))
     sample = known + pool
     log(f"  к проверке: {len(sample)} (известных {len(known)}, новых {len(pool)} из {len(configs)})")
 
