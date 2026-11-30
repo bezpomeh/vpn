@@ -359,10 +359,10 @@ def fetch(url: str, timeout: int = 20) -> str:
     return raw.decode("utf-8", "replace")
 
 
-def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[str], int]:
-    """Возвращает (ссылки, сколько источников не удалось прочитать)."""
+def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[str], list[str]]:
+    """Возвращает (ссылки, адреса недоступных источников)."""
     links: list[str] = []
-    failures = 0
+    failed_urls: list[str] = []
 
     for name in extra_files:
         path = Path(name)
@@ -375,7 +375,7 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
                 links.append(line)
 
     if not raw_dir.exists():
-        return links, failures
+        return links, failed_urls
 
     for path in sorted(raw_dir.glob("*.txt")):
         if path.name.lower() == "sources.txt":
@@ -393,7 +393,7 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
             results = list(pool.map(lambda u: _fetch_safe(u), urls))
         for url, body in results:
             if body is None:
-                failures += 1
+                failed_urls.append(url)
                 continue
             body = body.strip()
             if "://" not in body:
@@ -402,15 +402,20 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
                 item = item.strip()
                 if looks_like_link(item):
                     links.append(item)
-    return links, failures
+    return links, failed_urls
 
 
 def _fetch_safe(url: str) -> tuple[str, str | None]:
-    try:
-        return url, fetch(url)
-    except Exception as exc:  # noqa: BLE001
-        log(f"  ! источник недоступен: {url} ({exc})")
-        return url, None
+    last: Exception | None = None
+    for attempt in (1, 2):
+        try:
+            return url, fetch(url)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            if attempt == 1:
+                time.sleep(2)
+    log(f"  ! источник недоступен: {url} ({last})")
+    return url, None
 
 
 def dedupe(configs: Iterable[Config]) -> list[Config]:
@@ -562,7 +567,7 @@ def write_outputs(
     working: list[dict[str, Any]],
     tested: int,
     total_found: int,
-    sources_failed: int,
+    sources_failed: list[str],
     readme: Path | None,
     repo: str,
     headers: list[str] | None = None,
@@ -594,7 +599,8 @@ def write_outputs(
         "found": total_found,
         "tested": tested,
         "alive": len(working),
-        "sources_failed": sources_failed,
+        "sources_failed": len(sources_failed),
+        "sources_failed_urls": sources_failed,
         "results": working,
     }
     write_text_file(out_dir / "data" / "status.json",
@@ -667,8 +673,8 @@ def main(argv: list[str] | None = None) -> int:
     readme_path = Path(args.readme) if args.readme else None
 
     log("== Сбор ссылок ==")
-    raw_links, failed = collect_links(raw_dir, args.extra)
-    log(f"  найдено строк-ссылок: {len(raw_links)} (источников с ошибкой: {failed})")
+    raw_links, failed_urls = collect_links(raw_dir, args.extra)
+    log(f"  найдено строк-ссылок: {len(raw_links)} (источников с ошибкой: {len(failed_urls)})")
 
     configs: list[Config] = []
     bad = 0
@@ -722,7 +728,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not configs and not known:
         log("Нет конфигов для проверки — выхожу.")
-        write_outputs(out_dir, [], 0, len(raw_links), failed, readme_path, args.repo,
+        write_outputs(out_dir, [], 0, len(raw_links), failed_urls, readme_path, args.repo,
                       headers, sub_file)
         return 0
 
@@ -778,7 +784,7 @@ def main(argv: list[str] | None = None) -> int:
     alive = alive[: args.max_results]
     log(f"== Готово за {time.time() - started:.0f} c: рабочих {len(alive)} ==")
 
-    write_outputs(out_dir, alive, len(sample), len(raw_links), failed, readme_path, args.repo,
+    write_outputs(out_dir, alive, len(sample), len(raw_links), failed_urls, readme_path, args.repo,
                   headers, sub_file)
     log(f"  записано: {out_dir / 'links.txt'}, {out_dir / 'sub' / 'all.txt'}"
         + (f", {sub_file}" if sub_file else ""))
