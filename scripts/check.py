@@ -646,6 +646,73 @@ def rename_link(link: str, name: str) -> str:
     return link.split("#", 1)[0] + frag
 
 
+CHECK_HOST_API = "https://check-host.net"
+DEFAULT_RU_NODE = "ru3.node.check-host.net"
+
+
+def _ch_api(url: str) -> dict[str, Any]:
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    with urlopen(req, timeout=25) as resp:
+        return json.loads(resp.read().decode("utf-8", "replace"))
+
+
+def ru_tcp_check(targets: Iterable[str], node: str, workers: int = 4) -> dict[str, bool | None]:
+    """TCP-доступность host:port с российского узла check-host.net.
+
+    True  — порт открывается из РФ,
+    False — не открывается (таймаут/отказ),
+    None  — сервис не ответил, решение принимает вызывающий код.
+    """
+    targets = sorted(set(targets))
+    ids: dict[str, str] = {}
+
+    def submit(target: str) -> tuple[str, str | None]:
+        try:
+            url = (f"{CHECK_HOST_API}/check-tcp?host={quote(target, safe=':')}"
+                   f"&max_nodes=1&node={node}")
+            return target, _ch_api(url).get("request_id")
+        except Exception:  # noqa: BLE001
+            return target, None
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for target, rid in pool.map(submit, targets):
+            if rid:
+                ids[target] = rid
+    if not ids:
+        return {}
+
+    # первому узлу нужно несколько секунд, чтобы выполнить проверку
+    time.sleep(8)
+
+    def fetch(target: str) -> tuple[str, bool | None]:
+        rid = ids[target]
+        for attempt in range(3):
+            try:
+                data = _ch_api(f"{CHECK_HOST_API}/check-result/{rid}")
+            except Exception:  # noqa: BLE001
+                data = {}
+            node_data = data.get(node)
+            if not node_data:
+                time.sleep(3 + attempt * 2)
+                continue
+            first = node_data[0]
+            if isinstance(first, list):
+                first = first[0] if first else {}
+            if isinstance(first, dict):
+                if first.get("time") is not None:
+                    return target, True
+                if first.get("error"):
+                    return target, False
+            return target, None
+        return target, None
+
+    out: dict[str, bool | None] = {}
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for target, ok in pool.map(fetch, list(ids)):
+            out[target] = ok
+    return out
+
+
 def write_text_file(path: Path, text: str) -> None:
     """Пишет файл в UTF-8 с LF-переводами (одинаково на Windows и Linux)."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -690,6 +757,8 @@ def write_outputs(
         "found": total_found,
         "tested": tested,
         "alive": len(working),
+        "ru_checked": sum(1 for w in working if w.get("ru_tcp") is not None),
+        "ru_ok": sum(1 for w in working if w.get("ru_tcp") is True),
         "sources_failed": len(sources_failed),
         "sources_failed_urls": sources_failed,
         "results": working,
@@ -722,11 +791,18 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
     except (KeyError, ValueError, TypeError):
         msk = str(status.get("generated_at", "—"))
 
-    block = f"""{start}
-**Последняя проверка:** {msk} МСК · **рабочих конфигов:** **{status['alive']}** · \
-проверено {status['tested']} из {status['found']}
+    msk_line = (f"**Последняя проверка:** {msk} МСК · **рабочих конфигов:** **{status['alive']}** · "
+                f"проверено {status['tested']} из {status['found']}")
+    ru_checked = status.get("ru_checked") or 0
+    ru_line = ""
+    if ru_checked:
+        ru_line = (f"**Доступно из РФ (TCP):** {status.get('ru_ok', 0)} из {ru_checked}"
+                   " — остальные отброшены, потому что из России порт не открывается.\n\n")
 
-Проверка повторяется каждые 2 часа — в клиенте достаточно нажать «Обновить».
+    block = f"""{start}
+{msk_line}
+
+{ru_line}Проверка повторяется каждые 2 часа — в клиенте достаточно нажать «Обновить».
 
 | # | Протокол | Сервер | Задержка | Страна | Название |
 |---|---|---|---|---|---|
@@ -761,6 +837,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="куда писать подписку целиком (например, checked_wl.txt)")
     ap.add_argument("--previous", default="",
                     help="status.json прошлого прогона: рабочие конфиги сохраняются")
+    ap.add_argument("--ru-check", choices=("off", "check-host"), default="off",
+                    help="проверять TCP-доступность из РФ через check-host.net")
+    ap.add_argument("--ru-node", default=DEFAULT_RU_NODE,
+                    help="узел check-host.net в России")
+    ap.add_argument("--ru-workers", type=int, default=4,
+                    help="параллельных запросов к check-host.net")
     args = ap.parse_args(argv)
 
     raw_dir = Path(args.raw)
@@ -816,6 +898,7 @@ def main(argv: list[str] | None = None) -> int:
                 for item in prev.get("results", []):
                     c = parse_link(str(item.get("link") or ""))
                     if c and (args.allow_insecure or not c.insecure):
+                        c.source = str(item.get("source") or "")
                         known.append(c)
             except (OSError, json.JSONDecodeError):
                 pass
@@ -872,8 +955,20 @@ def main(argv: list[str] | None = None) -> int:
                         "exit_ip": res.get("exit_ip", ""),
                         "link": cfg.link,
                     })
-                if done % 25 == 0 or done == len(sample):
+                if done % 250 == 0 or done == len(sample):
                     log(f"  {done}/{len(sample)} · рабочих: {len(alive)}")
+
+    if args.ru_check != "off" and alive:
+        log(f"== Проверка доступности из РФ ({args.ru_check}, {args.ru_node}) ==")
+        keys = [f"{r['host']}:{r['port']}" for r in alive]
+        ru = ru_tcp_check(keys, args.ru_node, args.ru_workers)
+        for r in alive:
+            r["ru_tcp"] = ru.get(f"{r['host']}:{r['port']}")
+        confirmed = sum(1 for r in alive if r.get("ru_tcp") is True)
+        blocked = sum(1 for r in alive if r.get("ru_tcp") is False)
+        unknown = len(alive) - confirmed - blocked
+        log(f"  РФ: доступно {confirmed}, закрыто {blocked}, нет данных {unknown}")
+        alive = [r for r in alive if r.get("ru_tcp") is not False]
 
     alive.sort(key=lambda r: r["latency_ms"] or 10**9)
     alive = alive[: args.max_results]
