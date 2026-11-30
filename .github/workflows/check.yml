@@ -73,10 +73,22 @@ jobs:
           git add checked_wl.txt output README.md
           if git diff --cached --quiet; then
             echo "Изменений нет"
-          else
-            git commit -m "chore: обновление рабочих конфигов [skip ci]"
-            git push
+            exit 0
           fi
+          git commit -m "chore: обновление рабочих конфигов [skip ci]"
+          # Файлы результата генерируются заново, поэтому при гонке (кто-то запушил
+          # во время прогона) свежие результаты должны победить: -X theirs.
+          for attempt in 1 2 3 4 5; do
+            if git pull --quiet --rebase --autostash -X theirs origin main && git push; then
+              echo "запушено с попытки $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "push не прошёл (попытка $attempt), повтор через 10 с"
+            sleep 10
+          done
+          echo "! не удалось запушить после 5 попыток"
+          exit 1
 
       - name: Сохранить отчёт
         if: always()
