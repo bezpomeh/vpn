@@ -1,0 +1,720 @@
+#!/usr/bin/env python3
+"""
+Проверка VPN-конфигов (vless / vmess / trojan / shadowsocks / hysteria2)
+и публикация рабочих ссылок.
+
+Как это работает:
+  1. читаем ссылки из configs/raw/*.txt (и подписки из sources.txt);
+  2. парсим ссылки в outbound-конфиг sing-box;
+  3. на каждую ссылку поднимаем sing-box с SOCKS-входом на 127.0.0.1:свободный_порт
+     (никакого TUN и системного прокси — остальной трафик машины не затрагивается);
+  4. делаем один HTTP-запрос через этот SOCKS, замеряем задержку и страну выхода;
+  5. убиваем процесс, пишем рабочие ссылки в output/.
+
+Зависимости: только Python 3.9+ и бинарник sing-box. Скачивание тестов делает curl.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import binascii
+import json
+import os
+import random
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+from urllib.parse import parse_qs, unquote, urlparse
+from urllib.request import Request, urlopen
+
+TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"
+FALLBACK_URL = "https://www.gstatic.com/generate_204"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+SCHEMES = ("vless://", "vmess://", "trojan://", "ss://", "hysteria2://", "hy2://")
+
+# ---------------------------------------------------------------- утилиты
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def b64decode_pad(text: str) -> str:
+    """base64 / base64url с восстановлением padding."""
+    s = text.strip().replace("\n", "").replace("\r", "")
+    s = s.replace("-", "+").replace("_", "/")
+    s += "=" * (-len(s) % 4)
+    try:
+        return base64.b64decode(s).decode("utf-8", "replace")
+    except (binascii.Error, ValueError):
+        return ""
+
+
+def is_true(value: str | None) -> bool:
+    return str(value or "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def clean_fingerprint(fp: str | None) -> str:
+    allowed = {"chrome", "firefox", "safari", "ios", "android", "edge", "360", "qq", "random", "randomized"}
+    fp = (fp or "").strip().lower()
+    return fp if fp in allowed else "chrome"
+
+
+def as_list(value: str | None) -> list[str] | None:
+    if not value:
+        return None
+    items = [x.strip() for x in value.split(",") if x.strip()]
+    return items or None
+
+
+# ---------------------------------------------------------------- outbound-части
+
+
+def tls_block(
+    server_name: str,
+    *,
+    reality: dict[str, str] | None = None,
+    insecure: bool = False,
+    fingerprint: str | None = None,
+    alpn: str | None = None,
+) -> dict[str, Any]:
+    tls: dict[str, Any] = {"enabled": True, "server_name": server_name}
+    if fingerprint or reality:
+        tls["utls"] = {"enabled": True, "fingerprint": clean_fingerprint(fingerprint)}
+    if reality:
+        tls["reality"] = {"enabled": True, **reality}
+    if insecure:
+        tls["insecure"] = True
+    if ap := as_list(alpn):
+        tls["alpn"] = ap
+    return tls
+
+
+def transport_block(net: str | None, path: str | None, host: str | None, service_name: str | None) -> dict[str, Any] | None:
+    net = (net or "tcp").strip().lower()
+    if net in ("", "tcp", "none"):
+        return None
+    path = path or "/"
+    if net == "ws":
+        t: dict[str, Any] = {"type": "ws", "path": path}
+        if host:
+            t["headers"] = {"Host": host}
+        return t
+    if net in ("grpc", "gun"):
+        return {"type": "grpc", "service_name": service_name or path.strip("/") or ""}
+    if net in ("h2", "http"):
+        t = {"type": "http", "path": path}
+        if host:
+            t["host"] = [h.strip() for h in host.split(",") if h.strip()]
+        return t
+    if net == "httpupgrade":
+        t = {"type": "httpupgrade", "path": path}
+        if host:
+            t["host"] = host
+        return t
+    if net == "quic":
+        return {"type": "quic"}
+    return None
+
+
+# ---------------------------------------------------------------- модели
+
+
+@dataclass
+class Config:
+    protocol: str
+    host: str
+    port: int
+    link: str
+    name: str = ""
+    outbound: dict[str, Any] = field(default_factory=dict)
+    insecure: bool = False
+
+    @property
+    def key(self) -> str:
+        o = self.outbound
+        parts = [o.get("type", ""), str(o.get("server", "")), str(o.get("server_port", ""))]
+        for k in ("uuid", "password", "method"):
+            if o.get(k):
+                parts.append(str(o[k]))
+        tls = o.get("tls") or {}
+        parts.append(str(tls.get("server_name", "")))
+        tr = o.get("transport") or {}
+        parts.append(str(tr.get("type", "")) + str(tr.get("path", "")))
+        return "|".join(parts)
+
+    @property
+    def where(self) -> str:
+        return f"{self.host}:{self.port}"
+
+
+# ---------------------------------------------------------------- парсеры
+
+
+def parse_vless(link: str) -> Config | None:
+    u = urlparse(link)
+    host, port = u.hostname, u.port or 443
+    uuid = unquote(u.username or "")
+    if not host or not uuid:
+        return None
+    q = {k: v[0] for k, v in parse_qs(u.query).items()}
+    security = (q.get("security") or "none").lower()
+    sni = q.get("sni") or q.get("host") or host
+    insecure = is_true(q.get("allowInsecure")) or is_true(q.get("insecure"))
+
+    ob: dict[str, Any] = {"type": "vless", "tag": "proxy", "server": host, "server_port": port, "uuid": uuid}
+    if security in ("tls", "reality"):
+        reality = None
+        if security == "reality":
+            pbk = q.get("pbk") or q.get("publicKey") or ""
+            if not pbk:
+                return None
+            reality = {"public_key": pbk, "short_id": q.get("sid", "")}
+        ob["tls"] = tls_block(
+            sni, reality=reality, insecure=insecure,
+            fingerprint=q.get("fp"), alpn=q.get("alpn"),
+        )
+    net = q.get("type")
+    tr = transport_block(net, q.get("path"), q.get("host"), q.get("serviceName") or q.get("servicename"))
+    if tr:
+        ob["transport"] = tr
+    # flow (xtls-rprx-vision) допустим только для tcp (+tls/reality)
+    flow = q.get("flow")
+    if flow and (net in (None, "", "tcp")) and security in ("tls", "reality"):
+        ob["flow"] = flow
+
+    return Config("vless", host, port, link, unquote(u.fragment or ""), ob, insecure)
+
+
+def parse_vmess(link: str) -> Config | None:
+    data = b64decode_pad(link[len("vmess://"):])
+    if not data:
+        return None
+    try:
+        j = json.loads(data)
+    except json.JSONDecodeError:
+        return None
+    host = str(j.get("add") or "").strip()
+    uuid = str(j.get("id") or "").strip()
+    try:
+        port = int(str(j.get("port") or 443))
+    except ValueError:
+        return None
+    if not host or not uuid:
+        return None
+
+    net = str(j.get("net") or "tcp")
+    tls_on = str(j.get("tls") or "").lower() in ("tls", "reality", "1", "true")
+    sni = str(j.get("sni") or j.get("host") or host)
+    insecure = str(j.get("allowInsecure") or j.get("verify_cert") or "").lower() in ("1", "true")
+
+    ob: dict[str, Any] = {
+        "type": "vmess", "tag": "proxy", "server": host, "server_port": port, "uuid": uuid,
+    }
+    scy = str(j.get("scy") or "auto").strip().lower()
+    ob["security"] = scy if scy in ("auto", "none", "zero", "aes-128-gcm", "chacha20-poly1305") else "auto"
+    try:
+        aid = int(str(j.get("aid") or 0))
+    except ValueError:
+        aid = 0
+    if aid:
+        ob["alter_id"] = aid
+    if tls_on:
+        ob["tls"] = tls_block(sni, insecure=insecure, fingerprint=str(j.get("fp") or "") or None,
+                              alpn=str(j.get("alpn") or "") or None)
+    tr = transport_block(net, str(j.get("path") or "/"), str(j.get("host") or ""),
+                         str(j.get("path") or "") if net in ("grpc", "gun") else None)
+    if tr:
+        ob["transport"] = tr
+
+    return Config("vmess", host, port, link, str(j.get("ps") or ""), ob, insecure)
+
+
+def parse_trojan(link: str) -> Config | None:
+    u = urlparse(link)
+    host, port = u.hostname, u.port or 443
+    password = unquote(u.username or "")
+    if not host or not password:
+        return None
+    q = {k: v[0] for k, v in parse_qs(u.query).items()}
+    sni = q.get("sni") or q.get("peer") or host
+    insecure = is_true(q.get("allowInsecure")) or is_true(q.get("insecure"))
+    ob: dict[str, Any] = {
+        "type": "trojan", "tag": "proxy", "server": host, "server_port": port, "password": password,
+        "tls": tls_block(sni, insecure=insecure, fingerprint=q.get("fp"), alpn=q.get("alpn")),
+    }
+    tr = transport_block(q.get("type"), q.get("path"), q.get("host"), q.get("serviceName"))
+    if tr:
+        ob["transport"] = tr
+    return Config("trojan", host, port, link, unquote(u.fragment or ""), ob, insecure)
+
+
+SS_METHODS = {
+    "aes-128-gcm", "aes-192-gcm", "aes-256-gcm", "chacha20-ietf-poly1305", "xchacha20-ietf-poly1305",
+    "aes-128-ctr", "aes-192-ctr", "aes-256-ctr", "rc4-md5", "none",
+    "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm", "2022-blake3-chacha20-poly1305",
+}
+
+
+def parse_ss(link: str) -> Config | None:
+    body = link[len("ss://"):]
+    fragment = ""
+    if "#" in body:
+        body, fragment = body.split("#", 1)
+        fragment = unquote(fragment)
+    query = ""
+    if "?" in body:
+        body, query = body.split("?", 1)
+    q = {k: v[0] for k, v in parse_qs(query).items()}
+    if q.get("plugin"):  # SIP003-плагины sing-box не поддерживает
+        return None
+
+    body = body.rstrip("/")
+    if "@" in body:
+        userinfo, hostpart = body.rsplit("@", 1)
+        if "%3A" in userinfo.upper() or (":" in userinfo and "=" not in userinfo):
+            method, _, password = userinfo.partition(":")
+            method, password = unquote(method), unquote(password)
+        else:
+            decoded = b64decode_pad(unquote(userinfo))
+            if ":" not in decoded:
+                return None
+            method, _, password = decoded.partition(":")
+    else:
+        decoded = b64decode_pad(unquote(body))
+        if "@" not in decoded:
+            return None
+        creds, hostpart = decoded.rsplit("@", 1)
+        method, _, password = creds.partition(":")
+    if ":" not in hostpart:
+        return None
+    host, _, port_s = hostpart.rpartition(":")
+    host = host.strip("[]")
+    method = method.strip().lower()
+    try:
+        port = int(port_s)
+    except ValueError:
+        return None
+    if not host or not method or port <= 0:
+        return None
+    if method not in SS_METHODS:
+        # нестандартные методы пробуем как есть: sing-box сам скажет, что не так
+        pass
+    ob = {"type": "shadowsocks", "tag": "proxy", "server": host, "server_port": port,
+          "method": method, "password": password}
+    return Config("ss", host, port, link, fragment, ob, False)
+
+
+def parse_hysteria2(link: str) -> Config | None:
+    u = urlparse(link)
+    host, port = u.hostname, u.port or 443
+    password = unquote(u.username or "") or unquote(u.password or "")
+    if not host or not password:
+        return None
+    q = {k: v[0] for k, v in parse_qs(u.query).items()}
+    sni = q.get("sni") or q.get("peer") or host
+    insecure = is_true(q.get("insecure"))
+    ob = {
+        "type": "hysteria2", "tag": "proxy", "server": host, "server_port": port, "password": password,
+        "tls": tls_block(sni, insecure=insecure, alpn=q.get("alpn")),
+    }
+    return Config("hysteria2", host, port, link, unquote(u.fragment or ""), ob, insecure)
+
+
+PARSERS = {
+    "vless": parse_vless,
+    "vmess": parse_vmess,
+    "trojan": parse_trojan,
+    "ss": parse_ss,
+    "hysteria2": parse_hysteria2,
+}
+
+
+def parse_link(link: str) -> Config | None:
+    link = link.strip()
+    for scheme in SCHEMES:
+        if link.startswith(scheme):
+            proto = "hysteria2" if scheme.startswith("hy2") else scheme[:-3]
+            try:
+                return PARSERS[proto](link)
+            except Exception:  # noqa: BLE001 - битая ссылка не должна ронять прогон
+                return None
+    return None
+
+
+# ---------------------------------------------------------------- сбор ссылок
+
+
+def looks_like_link(line: str) -> bool:
+    return line.startswith(SCHEMES)
+
+
+def fetch(url: str, timeout: int = 20) -> str:
+    req = Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+    return raw.decode("utf-8", "replace")
+
+
+def collect_links(raw_dir: Path) -> tuple[list[str], int]:
+    """Возвращает (ссылки, сколько источников не удалось прочитать)."""
+    links: list[str] = []
+    failures = 0
+    if not raw_dir.exists():
+        return links, failures
+
+    for path in sorted(raw_dir.glob("*.txt")):
+        if path.name.lower() == "sources.txt":
+            continue
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = line.strip()
+            if looks_like_link(line):
+                links.append(line)
+
+    sources = raw_dir / "sources.txt"
+    if sources.exists():
+        for line in sources.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = line.strip()
+            if not line.startswith(("http://", "https://")):
+                continue
+            try:
+                body = fetch(line).strip()
+            except Exception as exc:  # noqa: BLE001
+                log(f"  ! источник недоступен: {line} ({exc})")
+                failures += 1
+                continue
+            if "://" not in body:
+                body = b64decode_pad(body)
+            for item in body.splitlines():
+                item = item.strip()
+                if looks_like_link(item):
+                    links.append(item)
+    return links, failures
+
+
+def dedupe(configs: Iterable[Config]) -> list[Config]:
+    seen: set[str] = set()
+    out: list[Config] = []
+    for c in configs:
+        k = c.key
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(c)
+    return out
+
+
+def cap_per_host(configs: list[Config], limit: int = 2) -> list[Config]:
+    count: dict[str, int] = {}
+    out: list[Config] = []
+    for c in configs:
+        h = c.host.lower()
+        if count.get(h, 0) >= limit:
+            continue
+        count[h] = count.get(h, 0) + 1
+        out.append(c)
+    return out
+
+
+# ---------------------------------------------------------------- проверка
+
+
+def free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def wait_port(port: int, proc: subprocess.Popen, timeout: float = 5.0) -> bool:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            return False
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.25):
+                return True
+        except OSError:
+            time.sleep(0.05)
+    return False
+
+
+def curl_through(port: int, url: str, timeout: float) -> tuple[int, float, str]:
+    cmd = [
+        "curl", "--socks5-hostname", f"127.0.0.1:{port}", "-sS", "-L",
+        "--max-time", str(timeout), "--connect-timeout", str(timeout),
+        "-o", "-", "-w", "\n__STATS__%{http_code} %{time_total}",
+        url,
+    ]
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 5, errors="replace")
+    except subprocess.TimeoutExpired:
+        return 0, 0.0, ""
+    out = res.stdout or ""
+    if "__STATS__" not in out:
+        return 0, 0.0, ""
+    body, _, stats = out.rpartition("__STATS__")
+    parts = stats.split()
+    if len(parts) < 2:
+        return 0, 0.0, ""
+    try:
+        return int(parts[0]), float(parts[1]), body
+    except ValueError:
+        return 0, 0.0, ""
+
+
+def test_one(cfg: Config, singbox: str, workdir: Path, timeout: float, idx: int) -> dict[str, Any]:
+    port = free_port()
+    cfg_path = workdir / f"c{idx}.json"
+    payload = {
+        "log": {"level": "error", "disabled": True},
+        "inbounds": [{
+            "type": "socks", "tag": "in", "listen": "127.0.0.1", "listen_port": port,
+        }],
+        "outbounds": [cfg.outbound],
+    }
+    cfg_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    creationflags = 0
+    if os.name == "nt":
+        creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+    proc = subprocess.Popen(
+        [singbox, "run", "-c", str(cfg_path)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=creationflags,
+    )
+    result: dict[str, Any] = {
+        "ok": False, "latency_ms": None, "country": "", "exit_ip": "", "error": "",
+    }
+    try:
+        if not wait_port(port, proc):
+            result["error"] = "не поднялся"
+            return result
+
+        code, elapsed, body = curl_through(port, TRACE_URL, timeout)
+        if code == 200 and "ip=" in body:
+            ip = ""
+            loc = ""
+            for line in body.splitlines():
+                if line.startswith("ip="):
+                    ip = line[3:].strip()
+                elif line.startswith("loc="):
+                    loc = line[4:].strip()
+            result.update(ok=True, latency_ms=round(elapsed * 1000), country=loc, exit_ip=ip)
+            return result
+
+        code2, elapsed2, _ = curl_through(port, FALLBACK_URL, timeout)
+        if code2 in (200, 204):
+            result.update(ok=True, latency_ms=round(elapsed2 * 1000))
+            return result
+
+        result["error"] = f"http {code or 'timeout'}"
+        return result
+    finally:
+        try:
+            proc.kill()
+            proc.wait(timeout=3)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            cfg_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+# ---------------------------------------------------------------- вывод
+
+
+def fmt_link_block(links: list[str]) -> str:
+    return "\n".join(links)
+
+
+def write_outputs(
+    out_dir: Path,
+    working: list[dict[str, Any]],
+    tested: int,
+    total_found: int,
+    sources_failed: int,
+    readme: Path | None,
+    repo: str,
+) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "sub").mkdir(exist_ok=True)
+    (out_dir / "data").mkdir(exist_ok=True)
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    links = [w["link"] for w in working]
+
+    (out_dir / "links.txt").write_text(fmt_link_block(links) + ("\n" if links else ""), encoding="utf-8")
+    sub = base64.b64encode(fmt_link_block(links).encode("utf-8")).decode("ascii") if links else ""
+    (out_dir / "sub" / "all.txt").write_text(sub, encoding="utf-8")
+
+    status = {
+        "generated_at": now,
+        "repo": repo,
+        "found": total_found,
+        "tested": tested,
+        "alive": len(working),
+        "sources_failed": sources_failed,
+        "results": working,
+    }
+    (out_dir / "data" / "status.json").write_text(
+        json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    if readme and readme.exists():
+        update_readme(readme, status)
+
+
+def update_readme(readme: Path, status: dict[str, Any]) -> None:
+    start, end = "<!-- STATS:START -->", "<!-- STATS:END -->"
+    text = readme.read_text(encoding="utf-8")
+    if start not in text or end not in text:
+        return
+
+    rows = []
+    for i, r in enumerate(status["results"][:25], 1):
+        name = (r.get("name") or "").replace("|", "/")[:40]
+        rows.append(
+            f"| {i} | {r['protocol']} | `{r['host']}:{r['port']}` | {r['latency_ms']} ms | "
+            f"{r.get('country') or '—'} | {name or '—'} |"
+        )
+    table = "\n".join(rows) if rows else "| — | *пока нет рабочих конфигов* | | | | |"
+
+    block = f"""{start}
+**Обновлено:** {status['generated_at']} (UTC) · **найдено:** {status['found']} · \
+**проверено:** {status['tested']} · **рабочих:** **{status['alive']}**
+
+| # | Протокол | Сервер | Задержка | Страна | Название |
+|---|---|---|---|---|---|
+{table}
+
+Подписка: [`output/sub/all.txt`](output/sub/all.txt) · \
+Ссылки: [`output/links.txt`](output/links.txt) · \
+Данные: [`output/data/status.json`](output/data/status.json)
+{end}"""
+    text = text[: text.index(start)] + block + text[text.index(end) + len(end):]
+    readme.write_text(text, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- main
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Проверка VPN-конфигов через sing-box")
+    ap.add_argument("--raw", default="configs/raw", help="папка с .txt ссылками")
+    ap.add_argument("--out", default="output", help="папка для результатов")
+    ap.add_argument("--singbox", default=shutil.which("sing-box") or "sing-box", help="путь к sing-box")
+    ap.add_argument("--max-test", type=int, default=400, help="сколько конфигов проверять за прогон")
+    ap.add_argument("--max-results", type=int, default=100, help="сколько рабочих оставить")
+    ap.add_argument("--workers", type=int, default=16, help="параллельных проверок")
+    ap.add_argument("--timeout", type=float, default=8.0, help="таймаут проверки, сек")
+    ap.add_argument("--allow-insecure", action="store_true", help="не отбрасывать конфиги без проверки TLS")
+    ap.add_argument("--dry-run", action="store_true", help="только разобрать ссылки, без сети")
+    ap.add_argument("--readme", default="README.md", help="README для авто-таблицы (пустая строка — отключить)")
+    ap.add_argument("--repo", default="", help="owner/repo для ссылок")
+    args = ap.parse_args(argv)
+
+    raw_dir = Path(args.raw)
+    out_dir = Path(args.out)
+    readme_path = Path(args.readme) if args.readme else None
+
+    log("== Сбор ссылок ==")
+    raw_links, failed = collect_links(raw_dir)
+    log(f"  найдено строк-ссылок: {len(raw_links)} (источников с ошибкой: {failed})")
+
+    configs: list[Config] = []
+    bad = 0
+    insecure = 0
+    for link in raw_links:
+        cfg = parse_link(link)
+        if cfg is None:
+            bad += 1
+            continue
+        if cfg.insecure and not args.allow_insecure:
+            insecure += 1
+            continue
+        configs.append(cfg)
+
+    configs = dedupe(configs)
+    configs = cap_per_host(configs, limit=2)
+    log(f"  разобрано: {len(configs)} уникальных (битых: {bad}, отброшено небезопасных TLS: {insecure})")
+
+    if args.dry_run:
+        by_proto: dict[str, int] = {}
+        for c in configs:
+            by_proto[c.protocol] = by_proto.get(c.protocol, 0) + 1
+        log("  по протоколам: " + ", ".join(f"{k}={v}" for k, v in sorted(by_proto.items())))
+        if configs:
+            log("  пример outbound:\n" + json.dumps(configs[0].outbound, ensure_ascii=False, indent=2))
+        return 0
+
+    if not configs:
+        log("Нет конфигов для проверки — выхожу.")
+        write_outputs(out_dir, [], 0, len(raw_links), failed, readme_path, args.repo)
+        return 0
+
+    singbox = args.singbox
+    if not (Path(singbox).exists() or shutil.which(singbox)):
+        log(f"! sing-box не найден: {singbox}")
+        return 2
+
+    sample = configs
+    if len(sample) > args.max_test:
+        rng = random.Random(int(time.time() // 10800))
+        sample = rng.sample(sample, args.max_test)
+        log(f"  из {len(configs)} проверяю случайные {len(sample)}")
+
+    log(f"== Проверка {len(sample)} конфигов (workers={args.workers}, timeout={args.timeout}s) ==")
+    started = time.time()
+    alive: list[dict[str, Any]] = []
+    done = 0
+
+    with tempfile.TemporaryDirectory(prefix="vpncheck-") as tmp:
+        workdir = Path(tmp)
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+            futures = {
+                pool.submit(test_one, cfg, singbox, workdir, args.timeout, i): cfg
+                for i, cfg in enumerate(sample)
+            }
+            for fut in as_completed(futures):
+                cfg = futures[fut]
+                done += 1
+                try:
+                    res = fut.result()
+                except Exception as exc:  # noqa: BLE001
+                    res = {"ok": False, "error": str(exc)}
+                if res.get("ok"):
+                    alive.append({
+                        "protocol": cfg.protocol,
+                        "host": cfg.host,
+                        "port": cfg.port,
+                        "name": cfg.name,
+                        "latency_ms": res["latency_ms"],
+                        "country": res.get("country", ""),
+                        "exit_ip": res.get("exit_ip", ""),
+                        "link": cfg.link,
+                    })
+                if done % 25 == 0 or done == len(sample):
+                    log(f"  {done}/{len(sample)} · рабочих: {len(alive)}")
+
+    alive.sort(key=lambda r: r["latency_ms"] or 10**9)
+    alive = alive[: args.max_results]
+    log(f"== Готово за {time.time() - started:.0f} c: рабочих {len(alive)} ==")
+
+    write_outputs(out_dir, alive, len(sample), len(raw_links), failed, readme_path, args.repo)
+    log(f"  записано: {out_dir / 'links.txt'}, {out_dir / 'sub' / 'all.txt'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

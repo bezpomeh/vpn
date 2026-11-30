@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+sing-box
+sing-box.exe
+*.zip
+*.tar.gz
+work/
+.idea/
+.vscode/

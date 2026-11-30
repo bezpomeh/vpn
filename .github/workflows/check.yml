@@ -1,0 +1,82 @@
+name: check-configs
+
+on:
+  schedule:
+    # каждые 3 часа (UTC). GitHub может задержать запуск на 10-30 минут — это нормально.
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      max_test:
+        description: "Сколько конфигов проверять за прогон"
+        required: false
+        default: "400"
+      timeout:
+        description: "Таймаут одной проверки, сек"
+        required: false
+        default: "8"
+  push:
+    branches: [main]
+    paths:
+      - "configs/raw/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vpn-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Установка sing-box
+        run: |
+          set -euo pipefail
+          tag=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | jq -r .tag_name)
+          ver=${tag#v}
+          echo "sing-box $tag"
+          curl -fsSL -o sb.tar.gz \
+            "https://github.com/SagerNet/sing-box/releases/download/${tag}/sing-box-${ver}-linux-amd64.tar.gz"
+          tar -xzf sb.tar.gz
+          sudo install -m 755 "sing-box-${ver}-linux-amd64/sing-box" /usr/local/bin/sing-box
+          sing-box version
+
+      - name: Проверка конфигов
+        env:
+          MAX_TEST: ${{ github.event.inputs.max_test || '400' }}
+          TIMEOUT: ${{ github.event.inputs.timeout || '8' }}
+        run: |
+          python3 scripts/check.py \
+            --singbox /usr/local/bin/sing-box \
+            --raw configs/raw \
+            --out output \
+            --max-test "$MAX_TEST" \
+            --timeout "$TIMEOUT" \
+            --repo "${{ github.repository }}"
+
+      - name: Коммит результатов
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output README.md
+          if git diff --cached --quiet; then
+            echo "Изменений нет"
+          else
+            git commit -m "chore: обновление рабочих конфигов [skip ci]"
+            git push
+          fi
+
+      - name: Сохранить отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: status
+          path: output/data/status.json
+          if-no-files-found: ignore
