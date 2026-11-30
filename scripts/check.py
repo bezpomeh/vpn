@@ -140,6 +140,7 @@ class Config:
     name: str = ""
     outbound: dict[str, Any] = field(default_factory=dict)
     insecure: bool = False
+    source: str = ""
 
     @property
     def key(self) -> str:
@@ -359,9 +360,16 @@ def fetch(url: str, timeout: int = 20) -> str:
     return raw.decode("utf-8", "replace")
 
 
-def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[str], list[str]]:
-    """Возвращает (ссылки, адреса недоступных источников)."""
-    links: list[str] = []
+def _source_label(url: str) -> str:
+    """Короткое имя источника для отчёта."""
+    p = urlparse(url)
+    tail = p.path.rstrip("/").rsplit("/", 1)[-1] or p.netloc
+    return f"{p.netloc}/{tail}"[:60]
+
+
+def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[tuple[str, str]], list[str]]:
+    """Возвращает ((ссылка, источник), адреса недоступных источников)."""
+    links: list[tuple[str, str]] = []
     failed_urls: list[str] = []
 
     for name in extra_files:
@@ -372,7 +380,7 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
         for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
             line = line.strip()
             if looks_like_link(line):
-                links.append(line)
+                links.append((line, path.name))
 
     if not raw_dir.exists():
         return links, failed_urls
@@ -383,7 +391,7 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
         for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
             line = line.strip()
             if looks_like_link(line):
-                links.append(line)
+                links.append((line, path.name))
 
     sources = raw_dir / "sources.txt"
     if sources.exists():
@@ -395,13 +403,14 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
             if body is None:
                 failed_urls.append(url)
                 continue
+            label = _source_label(url)
             body = body.strip()
             if "://" not in body:
                 body = b64decode_pad(body)
             for item in body.splitlines():
                 item = item.strip()
                 if looks_like_link(item):
-                    links.append(item)
+                    links.append((item, label))
     return links, failed_urls
 
 
@@ -427,6 +436,29 @@ def dedupe(configs: Iterable[Config]) -> list[Config]:
             continue
         seen.add(k)
         out.append(c)
+    return out
+
+
+def sample_by_source(configs: list[Config], budget: int, seed: int) -> list[Config]:
+    """Равные квоты по источникам: один источник на 27k ссылок не съедает весь бюджет."""
+    if budget <= 0:
+        return []
+    if len(configs) <= budget:
+        return configs
+    groups: dict[str, list[Config]] = {}
+    for c in configs:
+        groups.setdefault(c.source or "?", []).append(c)
+    rng = random.Random(seed)
+    for g in groups.values():
+        rng.shuffle(g)
+    out: list[Config] = []
+    while len(out) < budget and groups:
+        for src in list(groups):
+            if len(out) >= budget:
+                break
+            out.append(groups[src].pop())
+            if not groups[src]:
+                del groups[src]
     return out
 
 
@@ -679,7 +711,7 @@ def main(argv: list[str] | None = None) -> int:
     configs: list[Config] = []
     bad = 0
     insecure = 0
-    for link in raw_links:
+    for link, src in raw_links:
         cfg = parse_link(link)
         if cfg is None:
             bad += 1
@@ -687,6 +719,7 @@ def main(argv: list[str] | None = None) -> int:
         if cfg.insecure and not args.allow_insecure:
             insecure += 1
             continue
+        cfg.source = src
         configs.append(cfg)
 
     configs = dedupe(configs)
@@ -741,9 +774,7 @@ def main(argv: list[str] | None = None) -> int:
     known_keys = {c.key for c in known}
     pool = [c for c in configs if c.key not in known_keys]
     budget = max(0, args.max_test - len(known))
-    if len(pool) > budget:
-        rng = random.Random(int(time.time() // 10800))
-        pool = rng.sample(pool, budget)
+    pool = sample_by_source(pool, budget, int(time.time() // 10800))
     sample = known + pool
     log(f"  к проверке: {len(sample)} (известных {len(known)}, новых {len(pool)} из {len(configs)})")
 
@@ -772,6 +803,7 @@ def main(argv: list[str] | None = None) -> int:
                         "host": cfg.host,
                         "port": cfg.port,
                         "name": cfg.name,
+                        "source": cfg.source,
                         "latency_ms": res["latency_ms"],
                         "country": res.get("country", ""),
                         "exit_ip": res.get("exit_ip", ""),
@@ -783,6 +815,12 @@ def main(argv: list[str] | None = None) -> int:
     alive.sort(key=lambda r: r["latency_ms"] or 10**9)
     alive = alive[: args.max_results]
     log(f"== Готово за {time.time() - started:.0f} c: рабочих {len(alive)} ==")
+    by_src: dict[str, int] = {}
+    for r in alive:
+        by_src[r.get("source", "?")] = by_src.get(r.get("source", "?"), 0) + 1
+    if by_src:
+        log("  по источникам: " + ", ".join(f"{k}={v}" for k, v in
+                                           sorted(by_src.items(), key=lambda kv: -kv[1])[:6]))
 
     write_outputs(out_dir, alive, len(sample), len(raw_links), failed_urls, readme_path, args.repo,
                   headers, sub_file)
