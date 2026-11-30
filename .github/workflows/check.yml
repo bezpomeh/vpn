@@ -18,6 +18,7 @@ on:
     branches: [main]
     paths:
       - "configs/raw/**"
+      - "checked_wl.txt"
       - "scripts/**"
       - ".github/workflows/**"
 
@@ -56,6 +57,7 @@ jobs:
           python3 scripts/check.py \
             --singbox /usr/local/bin/sing-box \
             --raw configs/raw \
+            --extra checked_wl.txt \
             --out output \
             --max-test "$MAX_TEST" \
             --timeout "$TIMEOUT" \

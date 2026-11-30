@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import base64
 import binascii
+import hashlib
 import json
 import os
 import random
@@ -142,16 +143,8 @@ class Config:
 
     @property
     def key(self) -> str:
-        o = self.outbound
-        parts = [o.get("type", ""), str(o.get("server", "")), str(o.get("server_port", ""))]
-        for k in ("uuid", "password", "method"):
-            if o.get(k):
-                parts.append(str(o[k]))
-        tls = o.get("tls") or {}
-        parts.append(str(tls.get("server_name", "")))
-        tr = o.get("transport") or {}
-        parts.append(str(tr.get("type", "")) + str(tr.get("path", "")))
-        return "|".join(parts)
+        payload = json.dumps(self.outbound, sort_keys=True, ensure_ascii=False)
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     @property
     def where(self) -> str:
@@ -366,10 +359,21 @@ def fetch(url: str, timeout: int = 20) -> str:
     return raw.decode("utf-8", "replace")
 
 
-def collect_links(raw_dir: Path) -> tuple[list[str], int]:
+def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[str], int]:
     """Возвращает (ссылки, сколько источников не удалось прочитать)."""
     links: list[str] = []
     failures = 0
+
+    for name in extra_files:
+        path = Path(name)
+        if not path.exists():
+            log(f"  ! нет файла: {path}")
+            continue
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = line.strip()
+            if looks_like_link(line):
+                links.append(line)
+
     if not raw_dir.exists():
         return links, failures
 
@@ -414,14 +418,15 @@ def dedupe(configs: Iterable[Config]) -> list[Config]:
     return out
 
 
-def cap_per_host(configs: list[Config], limit: int = 2) -> list[Config]:
+def cap_per_host(configs: list[Config], limit: int = 3) -> list[Config]:
+    """Не больше `limit` проверок на один хост:порт за прогон (чтобы не бить один сервер)."""
     count: dict[str, int] = {}
     out: list[Config] = []
     for c in configs:
-        h = c.host.lower()
-        if count.get(h, 0) >= limit:
+        key = f"{c.host.lower()}:{c.port}"
+        if count.get(key, 0) >= limit:
             continue
-        count[h] = count.get(h, 0) + 1
+        count[key] = count.get(key, 0) + 1
         out.append(c)
     return out
 
@@ -614,8 +619,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--raw", default="configs/raw", help="папка с .txt ссылками")
     ap.add_argument("--out", default="output", help="папка для результатов")
     ap.add_argument("--singbox", default=shutil.which("sing-box") or "sing-box", help="путь к sing-box")
+    ap.add_argument("--extra", action="append", default=[], metavar="FILE",
+                    help="дополнительный файл со ссылками (можно несколько)")
     ap.add_argument("--max-test", type=int, default=400, help="сколько конфигов проверять за прогон")
     ap.add_argument("--max-results", type=int, default=100, help="сколько рабочих оставить")
+    ap.add_argument("--per-host", type=int, default=3, help="макс. проверок на один хост:порт")
     ap.add_argument("--workers", type=int, default=16, help="параллельных проверок")
     ap.add_argument("--timeout", type=float, default=8.0, help="таймаут проверки, сек")
     ap.add_argument("--allow-insecure", action="store_true", help="не отбрасывать конфиги без проверки TLS")
@@ -629,7 +637,7 @@ def main(argv: list[str] | None = None) -> int:
     readme_path = Path(args.readme) if args.readme else None
 
     log("== Сбор ссылок ==")
-    raw_links, failed = collect_links(raw_dir)
+    raw_links, failed = collect_links(raw_dir, args.extra)
     log(f"  найдено строк-ссылок: {len(raw_links)} (источников с ошибкой: {failed})")
 
     configs: list[Config] = []
@@ -646,7 +654,7 @@ def main(argv: list[str] | None = None) -> int:
         configs.append(cfg)
 
     configs = dedupe(configs)
-    configs = cap_per_host(configs, limit=2)
+    configs = cap_per_host(configs, limit=args.per_host)
     log(f"  разобрано: {len(configs)} уникальных (битых: {bad}, отброшено небезопасных TLS: {insecure})")
 
     if args.dry_run:
