@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 from urllib.request import Request, urlopen
 
 TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"
@@ -587,6 +587,65 @@ def fmt_link_block(links: list[str]) -> str:
     return "\n".join(links)
 
 
+COUNTRY_NAMES: dict[str, str] = {
+    "US": "США", "CA": "Канада", "GB": "Великобритания", "DE": "Германия", "NL": "Нидерланды",
+    "FR": "Франция", "IT": "Италия", "ES": "Испания", "PT": "Португалия", "IE": "Ирландия",
+    "BE": "Бельгия", "LU": "Люксембург", "CH": "Швейцария", "AT": "Австрия", "CZ": "Чехия",
+    "SK": "Словакия", "PL": "Польша", "HU": "Венгрия", "RO": "Румыния", "BG": "Болгария",
+    "GR": "Греция", "HR": "Хорватия", "SI": "Словения", "RS": "Сербия", "BA": "Босния",
+    "MK": "Македония", "AL": "Албания", "ME": "Черногория", "MD": "Молдова", "UA": "Украина",
+    "BY": "Беларусь", "LT": "Литва", "LV": "Латвия", "EE": "Эстония", "FI": "Финляндия",
+    "SE": "Швеция", "NO": "Норвегия", "DK": "Дания", "IS": "Исландия", "RU": "Россия",
+    "KZ": "Казахстан", "UZ": "Узбекистан", "KG": "Киргизия", "TJ": "Таджикистан",
+    "TM": "Туркменистан", "AZ": "Азербайджан", "AM": "Армения", "GE": "Грузия", "TR": "Турция",
+    "IL": "Израиль", "AE": "ОАЭ", "SA": "Саудовская Аравия", "QA": "Катар", "KW": "Кувейт",
+    "BH": "Бахрейн", "OM": "Оман", "JO": "Иордания", "LB": "Ливан", "CY": "Кипр",
+    "MT": "Мальта", "EG": "Египет", "MA": "Марокко", "DZ": "Алжир", "TN": "Тунис",
+    "ZA": "ЮАР", "NG": "Нигерия", "KE": "Кения", "GH": "Гана", "ET": "Эфиопия",
+    "IN": "Индия", "PK": "Пакистан", "BD": "Бангладеш", "LK": "Шри-Ланка", "NP": "Непал",
+    "CN": "Китай", "HK": "Гонконг", "TW": "Тайвань", "MO": "Макао", "JP": "Япония",
+    "KR": "Южная Корея", "SG": "Сингапур", "MY": "Малайзия", "TH": "Таиланд", "VN": "Вьетнам",
+    "ID": "Индонезия", "PH": "Филиппины", "KH": "Камбоджа", "LA": "Лаос", "MM": "Мьянма",
+    "MN": "Монголия", "AU": "Австралия", "NZ": "Новая Зеландия", "BR": "Бразилия",
+    "AR": "Аргентина", "CL": "Чили", "CO": "Колумбия", "PE": "Перу", "VE": "Венесуэла",
+    "EC": "Эквадор", "BO": "Боливия", "PY": "Парагвай", "UY": "Уругвай", "MX": "Мексика",
+    "GT": "Гватемала", "CR": "Коста-Рика", "PA": "Панама", "DO": "Доминикана",
+    "PR": "Пуэрто-Рико", "CU": "Куба", "JM": "Ямайка", "TT": "Тринидад", "SV": "Сальвадор",
+    "HN": "Гондурас", "NI": "Никарагуа",
+}
+
+
+def country_label(code: str) -> str:
+    """'US' -> '🇺🇸 США'"""
+    code = (code or "").strip().upper()
+    if len(code) != 2 or not code.isalpha():
+        return "🌐 Неизвестно"
+    flag = "".join(chr(0x1F1E6 + ord(ch) - 65) for ch in code)
+    return f"{flag} {COUNTRY_NAMES.get(code, code)}"
+
+
+def rename_link(link: str, name: str) -> str:
+    """Подставляет новое имя в ссылку, сохраняя совместимость с клиентами."""
+    frag = "#" + quote(name, safe="")
+    if link.startswith("vmess://"):
+        try:
+            data = json.loads(b64decode_pad(link[len("vmess://"):]))
+            data["ps"] = name
+            raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            return "vmess://" + base64.b64encode(raw.encode("utf-8")).decode("ascii")
+        except Exception:  # noqa: BLE001
+            return link
+    if link.startswith("ss://") and "@" not in link.split("#", 1)[0]:
+        cfg = parse_ss(link)
+        if cfg:
+            method = cfg.outbound.get("method", "")
+            password = cfg.outbound.get("password", "")
+            cred = base64.urlsafe_b64encode(f"{method}:{password}".encode()).decode().rstrip("=")
+            host = f"[{cfg.host}]" if ":" in cfg.host else cfg.host
+            return f"ss://{cred}@{host}:{cfg.port}{frag}"
+    return link.split("#", 1)[0] + frag
+
+
 def write_text_file(path: Path, text: str) -> None:
     """Пишет файл в UTF-8 с LF-переводами (одинаково на Windows и Linux)."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -814,6 +873,10 @@ def main(argv: list[str] | None = None) -> int:
 
     alive.sort(key=lambda r: r["latency_ms"] or 10**9)
     alive = alive[: args.max_results]
+    for i, r in enumerate(alive, 1):
+        pretty = f"{country_label(r.get('country', ''))} | Без помех №{i}"
+        r["name"] = pretty
+        r["link"] = rename_link(r["link"], pretty)
     log(f"== Готово за {time.time() - started:.0f} c: рабочих {len(alive)} ==")
     by_src: dict[str, int] = {}
     for r in alive:
