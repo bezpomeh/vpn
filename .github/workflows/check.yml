@@ -17,8 +17,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "configs/raw/**"
-      - "checked_wl.txt"
+      - "configs/**"
       - "scripts/**"
       - ".github/workflows/**"
 
@@ -51,15 +50,19 @@ jobs:
 
       - name: Проверка конфигов
         env:
-          MAX_TEST: ${{ github.event.inputs.max_test || '400' }}
+          MAX_TEST: ${{ github.event.inputs.max_test || '600' }}
           TIMEOUT: ${{ github.event.inputs.timeout || '8' }}
         run: |
           python3 scripts/check.py \
             --singbox /usr/local/bin/sing-box \
             --raw configs/raw \
-            --extra checked_wl.txt \
             --out output \
+            --sub-file checked_wl.txt \
+            --headers configs/sub-headers.txt \
+            --previous output/data/status.json \
             --max-test "$MAX_TEST" \
+            --max-results 150 \
+            --workers 20 \
             --timeout "$TIMEOUT" \
             --repo "${{ github.repository }}"
 
@@ -67,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output README.md
+          git add checked_wl.txt output README.md
           if git diff --cached --quiet; then
             echo "Изменений нет"
           else

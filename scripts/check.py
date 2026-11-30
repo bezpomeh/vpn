@@ -369,7 +369,7 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
         if not path.exists():
             log(f"  ! нет файла: {path}")
             continue
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
             line = line.strip()
             if looks_like_link(line):
                 links.append(line)
@@ -380,23 +380,22 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
     for path in sorted(raw_dir.glob("*.txt")):
         if path.name.lower() == "sources.txt":
             continue
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
             line = line.strip()
             if looks_like_link(line):
                 links.append(line)
 
     sources = raw_dir / "sources.txt"
     if sources.exists():
-        for line in sources.read_text(encoding="utf-8", errors="replace").splitlines():
-            line = line.strip()
-            if not line.startswith(("http://", "https://")):
-                continue
-            try:
-                body = fetch(line).strip()
-            except Exception as exc:  # noqa: BLE001
-                log(f"  ! источник недоступен: {line} ({exc})")
+        urls = [ln.strip() for ln in sources.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+                if ln.strip().startswith(("http://", "https://"))]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda u: _fetch_safe(u), urls))
+        for url, body in results:
+            if body is None:
                 failures += 1
                 continue
+            body = body.strip()
             if "://" not in body:
                 body = b64decode_pad(body)
             for item in body.splitlines():
@@ -404,6 +403,14 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
                 if looks_like_link(item):
                     links.append(item)
     return links, failures
+
+
+def _fetch_safe(url: str) -> tuple[str, str | None]:
+    try:
+        return url, fetch(url)
+    except Exception as exc:  # noqa: BLE001
+        log(f"  ! источник недоступен: {url} ({exc})")
+        return url, None
 
 
 def dedupe(configs: Iterable[Config]) -> list[Config]:
@@ -543,6 +550,13 @@ def fmt_link_block(links: list[str]) -> str:
     return "\n".join(links)
 
 
+def write_text_file(path: Path, text: str) -> None:
+    """Пишет файл в UTF-8 с LF-переводами (одинаково на Windows и Linux)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def write_outputs(
     out_dir: Path,
     working: list[dict[str, Any]],
@@ -551,6 +565,8 @@ def write_outputs(
     sources_failed: int,
     readme: Path | None,
     repo: str,
+    headers: list[str] | None = None,
+    sub_file: Path | None = None,
 ) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "sub").mkdir(exist_ok=True)
@@ -558,10 +574,19 @@ def write_outputs(
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     links = [w["link"] for w in working]
+    body = "\n".join(links)
 
-    (out_dir / "links.txt").write_text(fmt_link_block(links) + ("\n" if links else ""), encoding="utf-8")
-    sub = base64.b64encode(fmt_link_block(links).encode("utf-8")).decode("ascii") if links else ""
-    (out_dir / "sub" / "all.txt").write_text(sub, encoding="utf-8")
+    head = ""
+    if headers:
+        head = "\n".join(headers) + "\n"
+    content = head + body + ("\n" if body else "")
+
+    write_text_file(out_dir / "links.txt", body + ("\n" if body else ""))
+    write_text_file(out_dir / "sub" / "all.txt",
+                    base64.b64encode(content.encode("utf-8")).decode("ascii"))
+    write_text_file(out_dir / "sub" / "plain.txt", content)
+    if sub_file:
+        write_text_file(sub_file, content)
 
     status = {
         "generated_at": now,
@@ -572,9 +597,8 @@ def write_outputs(
         "sources_failed": sources_failed,
         "results": working,
     }
-    (out_dir / "data" / "status.json").write_text(
-        json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    write_text_file(out_dir / "data" / "status.json",
+                    json.dumps(status, ensure_ascii=False, indent=2))
 
     if readme and readme.exists():
         update_readme(readme, status)
@@ -582,7 +606,7 @@ def write_outputs(
 
 def update_readme(readme: Path, status: dict[str, Any]) -> None:
     start, end = "<!-- STATS:START -->", "<!-- STATS:END -->"
-    text = readme.read_text(encoding="utf-8")
+    text = readme.read_text(encoding="utf-8-sig")
     if start not in text or end not in text:
         return
 
@@ -608,7 +632,7 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
 Данные: [`output/data/status.json`](output/data/status.json)
 {end}"""
     text = text[: text.index(start)] + block + text[text.index(end) + len(end):]
-    readme.write_text(text, encoding="utf-8")
+    write_text_file(readme, text)
 
 
 # ---------------------------------------------------------------- main
@@ -630,6 +654,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="только разобрать ссылки, без сети")
     ap.add_argument("--readme", default="README.md", help="README для авто-таблицы (пустая строка — отключить)")
     ap.add_argument("--repo", default="", help="owner/repo для ссылок")
+    ap.add_argument("--headers", default="configs/sub-headers.txt",
+                    help="файл с шапкой подписки (#profile-title и т.п.)")
+    ap.add_argument("--sub-file", default="",
+                    help="куда писать подписку целиком (например, checked_wl.txt)")
+    ap.add_argument("--previous", default="",
+                    help="status.json прошлого прогона: рабочие конфиги сохраняются")
     args = ap.parse_args(argv)
 
     raw_dir = Path(args.raw)
@@ -666,9 +696,34 @@ def main(argv: list[str] | None = None) -> int:
             log("  пример outbound:\n" + json.dumps(configs[0].outbound, ensure_ascii=False, indent=2))
         return 0
 
-    if not configs:
+    headers: list[str] = []
+    if args.headers:
+        hp = Path(args.headers)
+        if hp.exists():
+            headers = [ln.rstrip() for ln in hp.read_text(encoding="utf-8-sig").splitlines() if ln.strip()]
+        else:
+            log(f"  ! нет файла заголовков: {hp}")
+    sub_file = Path(args.sub_file) if args.sub_file else None
+
+    known: list[Config] = []
+    if args.previous:
+        pp = Path(args.previous)
+        if pp.exists():
+            try:
+                prev = json.loads(pp.read_text(encoding="utf-8-sig"))
+                for item in prev.get("results", []):
+                    c = parse_link(str(item.get("link") or ""))
+                    if c and (args.allow_insecure or not c.insecure):
+                        known.append(c)
+            except (OSError, json.JSONDecodeError):
+                pass
+            known = dedupe(known)
+            log(f"  рабочих из прошлого прогона: {len(known)}")
+
+    if not configs and not known:
         log("Нет конфигов для проверки — выхожу.")
-        write_outputs(out_dir, [], 0, len(raw_links), failed, readme_path, args.repo)
+        write_outputs(out_dir, [], 0, len(raw_links), failed, readme_path, args.repo,
+                      headers, sub_file)
         return 0
 
     singbox = args.singbox
@@ -676,11 +731,15 @@ def main(argv: list[str] | None = None) -> int:
         log(f"! sing-box не найден: {singbox}")
         return 2
 
-    sample = configs
-    if len(sample) > args.max_test:
+    # известные рабочие проверяем всегда, остальной бюджет — случайная выборка из новых
+    known_keys = {c.key for c in known}
+    pool = [c for c in configs if c.key not in known_keys]
+    budget = max(0, args.max_test - len(known))
+    if len(pool) > budget:
         rng = random.Random(int(time.time() // 10800))
-        sample = rng.sample(sample, args.max_test)
-        log(f"  из {len(configs)} проверяю случайные {len(sample)}")
+        pool = rng.sample(pool, budget)
+    sample = known + pool
+    log(f"  к проверке: {len(sample)} (известных {len(known)}, новых {len(pool)} из {len(configs)})")
 
     log(f"== Проверка {len(sample)} конфигов (workers={args.workers}, timeout={args.timeout}s) ==")
     started = time.time()
@@ -719,8 +778,10 @@ def main(argv: list[str] | None = None) -> int:
     alive = alive[: args.max_results]
     log(f"== Готово за {time.time() - started:.0f} c: рабочих {len(alive)} ==")
 
-    write_outputs(out_dir, alive, len(sample), len(raw_links), failed, readme_path, args.repo)
-    log(f"  записано: {out_dir / 'links.txt'}, {out_dir / 'sub' / 'all.txt'}")
+    write_outputs(out_dir, alive, len(sample), len(raw_links), failed, readme_path, args.repo,
+                  headers, sub_file)
+    log(f"  записано: {out_dir / 'links.txt'}, {out_dir / 'sub' / 'all.txt'}"
+        + (f", {sub_file}" if sub_file else ""))
     return 0
 
 

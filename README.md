@@ -16,23 +16,31 @@
 
 ## Подписка
 
-Скопируй ссылку в клиент (v2rayN, NekoBox, Hiddify, sing-box, Streisand и т.п.):
+Основная подписка (с шапкой `#profile-title` и т.д.):
 
 ```
-https://raw.githubusercontent.com/bezpomeh/vpn/main/output/sub/all.txt
+https://raw.githubusercontent.com/bezpomeh/vpn/main/checked_wl.txt
 ```
 
-Обычный список ссылок (без base64): [`output/links.txt`](output/links.txt)
+То же в base64 (для клиентов, которые требуют такой формат):
+[`output/sub/all.txt`](output/sub/all.txt)
+
+Только ссылки без шапки: [`output/links.txt`](output/links.txt)
+
+Шапка подписки задаётся в [`configs/sub-headers.txt`](configs/sub-headers.txt) — правь там,
+скрипт подставит её в начало файла при каждом прогоне.
 
 ## Как это работает
 
-1. `scripts/check.py` читает ссылки из `configs/raw/*.txt`.
+1. `scripts/check.py` тянет подписки из `configs/raw/sources.txt` и ссылки из `configs/raw/*.txt`.
 2. Каждая ссылка превращается в outbound-конфиг sing-box.
-3. Поднимается sing-box **только с локальным SOCKS-входом** на `127.0.0.1` — TUN и системный
+3. Сначала перепроверяются конфиги, которые были рабочими в прошлом прогоне, затем — случайная
+   выборка новых (всего до `--max-test`, по умолчанию 600). Живые накапливаются между прогонами.
+4. Поднимается sing-box **только с локальным SOCKS-входом** на `127.0.0.1` — TUN и системный
    прокси не используются, трафик машины не затрагивается.
-4. Через этот SOCKS делается один запрос на `cloudflare.com/cdn-cgi/trace`:
+5. Через этот SOCKS делается один запрос на `cloudflare.com/cdn-cgi/trace`:
    проверяется код ответа, задержка, страна и IP выхода.
-5. Процесс убивается, рабочие ссылки сортируются по задержке и записываются в `output/`.
+6. Рабочие ссылки сортируются по задержке и записываются в `checked_wl.txt` и `output/`.
 
 Настройки прогона: `--max-test` (сколько проверять), `--max-results` (сколько оставить),
 `--workers` (параллельность), `--timeout`, `--allow-insecure`.

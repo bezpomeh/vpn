@@ -1,0 +1,4 @@
+#profile-title: Без помех | VPN
+#announce: Интернет должен быть доступен для всех!
+#profile-update-interval: 2
+#support-url: https://t.me/bez_pomeh_proxy

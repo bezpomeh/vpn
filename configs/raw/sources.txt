@@ -1,5 +1,17 @@
-# Ссылки на подписки (http/https), по одной на строку.
-# Скрипт скачает их и разберёт: обычный список ссылок или base64-подписку.
-#
-# Пример:
-# https://example.com/api/v1/client/subscribe?token=XXXX
+# Источники для проверки (по одному URL на строку).
+# Строки, начинающиеся с #, игнорируются.
+
+https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_full.txt
+https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/sub
+https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/wl
+https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt
+https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_bs.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-SNI-RU-all.txt
+https://raw.githubusercontent.com/AirLinkVPN1/AirLinkVPN/refs/heads/main/rkn_white_list
+https://gist.githubusercontent.com/TurboPushka-tg/631489603d868d633d65f704de08ced1/raw/1ac46d59572b7cab4b60b2a98158bf3e32209dd3/VPN%2520configs
+https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/refs/heads/main/configs/proxy_configs.txt
+https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt
+https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl
+https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
