@@ -624,6 +624,23 @@ def country_label(code: str) -> str:
     return f"{flag} {COUNTRY_NAMES.get(code, code)}"
 
 
+# Из РФ эти страны работают лучше всего: их конфиги идут в подписке первыми
+# и первыми же отправляются на РФ-проверку (экономит запросы к check-host.net).
+PREFERRED_COUNTRIES: frozenset[str] = frozenset({"DE", "NL", "FI"})
+# США из РФ работают заметно хуже: не выбрасываем, но ставим в конец списка.
+LOW_PRIORITY_COUNTRIES: frozenset[str] = frozenset({"US"})
+
+
+def country_rank(code: str) -> int:
+    """0 — приоритетные страны, 1 — остальные, 2 — низкий приоритет (США)."""
+    code = (code or "").strip().upper()
+    if code in PREFERRED_COUNTRIES:
+        return 0
+    if code in LOW_PRIORITY_COUNTRIES:
+        return 2
+    return 1
+
+
 def rename_link(link: str, name: str) -> str:
     """Подставляет новое имя в ссылку, сохраняя совместимость с клиентами."""
     frag = "#" + quote(name, safe="")
@@ -786,12 +803,18 @@ def write_outputs(
     if sub_file:
         write_text_file(sub_file, content)
 
+    by_country: dict[str, int] = {}
+    for w in working:
+        code = (w.get("country") or "?").strip().upper() or "?"
+        by_country[code] = by_country.get(code, 0) + 1
+
     status = {
         "generated_at": now,
         "repo": repo,
         "found": total_found,
         "tested": tested,
         "alive": len(working),
+        "by_country": dict(sorted(by_country.items(), key=lambda kv: -kv[1])),
         "ru_checked": (ru_stats or {}).get("checked", 0),
         "ru_ok": (ru_stats or {}).get("ok", 0),
         "ru_unknown": (ru_stats or {}).get("unknown", 0),
@@ -1010,7 +1033,10 @@ def main(argv: list[str] | None = None) -> int:
                     log(f"  {done}/{len(sample)} · рабочих: {len(alive)}")
 
     if args.ru_check != "off" and alive:
-        alive.sort(key=lambda r: r["latency_ms"] or 10**9)
+        # Сначала приоритетные страны: на РФ-проверку уходит ограниченное
+        # число запросов, и тратить их на США незачем — они и так в хвосте.
+        alive.sort(key=lambda r: (country_rank(r.get("country", "")),
+                                  r["latency_ms"] or 10**9))
         cache_path = out_dir / "data" / "ru_cache.json"
         cache: dict[str, Any] = {}
         if cache_path.exists():
@@ -1078,6 +1104,7 @@ def main(argv: list[str] | None = None) -> int:
 
     alive.sort(key=lambda r: (
         0 if r.get("ru_tcp") is True else 1 if r.get("ru_tcp") is None else 2,
+        country_rank(r.get("country", "")),
         r["latency_ms"] or 10**9,
     ))
     alive = alive[: args.max_results]
@@ -1092,6 +1119,13 @@ def main(argv: list[str] | None = None) -> int:
     if by_src:
         log("  по источникам: " + ", ".join(f"{k}={v}" for k, v in
                                            sorted(by_src.items(), key=lambda kv: -kv[1])[:6]))
+    by_country: dict[str, int] = {}
+    for r in alive:
+        code = (r.get("country") or "?").strip().upper() or "?"
+        by_country[code] = by_country.get(code, 0) + 1
+    if by_country:
+        log("  по странам: " + ", ".join(f"{k}={v}" for k, v in
+                                        sorted(by_country.items(), key=lambda kv: -kv[1])[:8]))
 
     write_outputs(out_dir, alive, len(sample), len(raw_links), failed_urls, readme_path, args.repo,
                   headers, sub_file, ru_stats)

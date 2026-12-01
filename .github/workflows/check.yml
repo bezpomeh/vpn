@@ -67,11 +67,11 @@ jobs:
             --workers 40 \
             --timeout "$TIMEOUT" \
             --ru-check check-host \
-            --ru-max 250 \
+            --ru-max 150 \
             --ru-pause 1.2 \
             --ru-workers 1 \
-            --ru-fetch-workers 6 \
-            --ru-ttl 6 \
+            --ru-fetch-workers 1 \
+            --ru-ttl 12 \
             --repo "${{ github.repository }}"
 
       - name: Коммит результатов
