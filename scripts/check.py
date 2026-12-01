@@ -660,8 +660,9 @@ def ru_tcp_check(
     targets: Iterable[str],
     node: str,
     workers: int = 3,
-    wait_seconds: int = 120,
+    wait_seconds: int = 180,
     pause: float = 0.0,
+    fetch_workers: int = 6,
 ) -> tuple[dict[str, bool | None], dict[str, Any]]:
     """TCP-доступность host:port с российского узла check-host.net.
 
@@ -730,7 +731,7 @@ def ru_tcp_check(
             return target, None
 
         pending = [t for t in ids if t not in resolved]
-        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, fetch_workers)) as pool:
             for target, res in pool.map(fetch, pending):
                 if res is not None:
                     resolved[target] = res
@@ -890,6 +891,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="часов, сколько действителен результат РФ-проверки")
     ap.add_argument("--ru-pause", type=float, default=0.0,
                     help="пауза между заявками к check-host.net, сек")
+    ap.add_argument("--ru-fetch-workers", type=int, default=6,
+                    help="параллельных запросов результатов к check-host.net")
     args = ap.parse_args(argv)
 
     raw_dir = Path(args.raw)
@@ -1033,8 +1036,9 @@ def main(argv: list[str] | None = None) -> int:
 
         log(f"== Проверка из РФ ({args.ru_check}, {args.ru_node}): "
             f"новых {len(pending)}, остальное из кэша ==")
-        results, ch_stats = ru_tcp_check(pending, args.ru_node, args.ru_workers,
-                                     pause=args.ru_pause)
+        results, ch_stats = ru_tcp_check(
+        pending, args.ru_node, workers=args.ru_workers,
+        pause=args.ru_pause, fetch_workers=args.ru_fetch_workers)
         for r in alive:
             key = f"{r['host']}:{r['port']}"
             val = results.get(key)

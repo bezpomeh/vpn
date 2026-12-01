@@ -68,6 +68,7 @@ jobs:
             --ru-max 250 \
             --ru-pause 1.2 \
             --ru-workers 1 \
+            --ru-fetch-workers 6 \
             --ru-ttl 6 \
             --repo "${{ github.repository }}"
 
