@@ -11,11 +11,11 @@ on:
       max_test:
         description: "Сколько конфигов проверять за прогон"
         required: false
-        default: "400"
+        default: "5000"
       timeout:
         description: "Таймаут одной проверки, сек"
         required: false
-        default: "8"
+        default: "6"
   push:
     branches: [main]
     paths:
