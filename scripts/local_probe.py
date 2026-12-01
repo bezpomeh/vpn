@@ -147,6 +147,20 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_pull:
         pull(repo)
 
+    cache: dict[str, dict[str, object]] = {}
+    if cache_path.exists():
+        try:
+            loaded = json.loads(cache_path.read_text(encoding="utf-8-sig"))
+            if isinstance(loaded, dict):
+                cache = {k: v for k, v in loaded.items() if isinstance(v, dict)}
+        except (OSError, json.JSONDecodeError):
+            cache = {}
+    prev_ok = {k for k, v in cache.items() if v.get("ok")}
+    prev_newest = max(
+        (v["ts"] for v in cache.values() if isinstance(v.get("ts"), (int, float))),
+        default=0.0,
+    )
+
     configs = load_subscription(repo / args.sub)
     if not configs:
         log("подписка пуста — проверять нечего")
@@ -174,8 +188,20 @@ def main(argv: list[str] | None = None) -> int:
                 res = {"ok": False, "error": str(exc)}
             ok = bool(res.get("ok"))
             ok_count += 1 if ok else 0
-            results[cfg.where] = {
+            # Считаем неудачи подряд: антивирус или разовый сбой сети не должны
+            # сразу помечать рабочий конфиг мёртвым (см. LOCAL_FAILS_TO_DEMOTE).
+            prev = cache.get(cfg.key) or cache.get(cfg.where)
+            if ok:
+                fails = 0
+            elif isinstance(prev, dict) and prev.get("ok") is False:
+                fails = int(prev.get("fails") or 0) + 1
+            else:
+                fails = 1
+            # Ключ — отпечаток самого конфига, а не host:port: разные конфиги
+            # на одном адресе (другие SNI/путь/ключи) должны проверяться отдельно.
+            results[cfg.key] = {
                 "ok": ok,
+                "fails": fails,
                 "ts": round(time.time(), 1),
                 "latency_ms": res.get("latency_ms"),
                 "country": res.get("country") or "",
@@ -183,19 +209,6 @@ def main(argv: list[str] | None = None) -> int:
             if done % 50 == 0 or done == len(configs):
                 log(f"  {done}/{len(configs)} · рабочих {ok_count}")
 
-    cache: dict[str, dict[str, object]] = {}
-    if cache_path.exists():
-        try:
-            loaded = json.loads(cache_path.read_text(encoding="utf-8-sig"))
-            if isinstance(loaded, dict):
-                cache = {k: v for k, v in loaded.items() if isinstance(v, dict)}
-        except (OSError, json.JSONDecodeError):
-            cache = {}
-    prev_ok = {k for k, v in cache.items() if v.get("ok")}
-    prev_newest = max(
-        (v["ts"] for v in cache.values() if isinstance(v.get("ts"), (int, float))),
-        default=0.0,
-    )
     cache.update(results)
 
     cutoff = time.time() - args.keep_hours * 3600

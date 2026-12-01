@@ -639,6 +639,9 @@ OTHER_COUNTRIES_RESERVE = 0.15
 # чтобы разовый сбой домашней сети не выкидывал хорошие конфиги надолго.
 LOCAL_TRUE_TTL_HOURS = 24.0
 LOCAL_FALSE_TTL_HOURS = 6.0
+# Сколько неудач подряд нужно, чтобы опустить конфиг. Антивирус (ESET) и разовые
+# сбои сети тоже дают «не открылось», и один случай не должен портить подписку.
+LOCAL_FAILS_TO_DEMOTE = 2
 
 
 def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str, Any]:
@@ -656,14 +659,22 @@ def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str,
     now = time.time()
     newest = 0.0
     for r in live:
-        item = data.get(f"{r['host']}:{r['port']}")
+        # Точный ключ конфига: у разных конфигов бывает один host:port,
+        # но разные параметры (SNI, path, ключи). Старый кэш хранил host:port,
+        # поэтому он работает как запасной вариант до истечения TTL.
+        item = data.get(r["key"]) if r.get("key") else None
+        if not isinstance(item, dict):
+            item = data.get(f"{r['host']}:{r['port']}")
         value: bool | None = None
         if isinstance(item, dict) and isinstance(item.get("ts"), (int, float)):
             ts = float(item["ts"])
             newest = max(newest, ts)
             ttl = (LOCAL_TRUE_TTL_HOURS if item.get("ok") else LOCAL_FALSE_TTL_HOURS) * 3600
             if now - ts < ttl:
-                value = bool(item.get("ok"))
+                if item.get("ok"):
+                    value = True
+                elif int(item.get("fails") or 1) >= LOCAL_FAILS_TO_DEMOTE:
+                    value = False
         r["local"] = value
 
     stats["ok"] = sum(1 for r in live if r.get("local") is True)
@@ -1071,6 +1082,7 @@ def main(argv: list[str] | None = None) -> int:
                     res = {"ok": False, "error": str(exc)}
                 if res.get("ok"):
                     alive.append({
+                        "key": cfg.key,
                         "protocol": cfg.protocol,
                         "host": cfg.host,
                         "port": cfg.port,
