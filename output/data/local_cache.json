@@ -1,0 +1,1004 @@
+{
+ "104.16.242.124:8443": {
+  "country": "DE",
+  "latency_ms": 992,
+  "ok": true,
+  "ts": 1796125247.5
+ },
+ "104.16.250.250:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125213.1
+ },
+ "104.18.220.84:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125236.8
+ },
+ "104.21.93.170:2087": {
+  "country": "DE",
+  "latency_ms": 399,
+  "ok": true,
+  "ts": 1796125246.2
+ },
+ "104.24.181.93:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125244.4
+ },
+ "104.24.225.89:443": {
+  "country": "",
+  "latency_ms": 354,
+  "ok": true,
+  "ts": 1796125305.7
+ },
+ "104.27.109.16:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125208.0
+ },
+ "104.27.97.42:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125312.6
+ },
+ "108.181.122.170:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125212.1
+ },
+ "13.141.36.22:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125303.4
+ },
+ "13.141.36.43:443": {
+  "country": "NL",
+  "latency_ms": 765,
+  "ok": true,
+  "ts": 1796125288.8
+ },
+ "13.141.37.75:443": {
+  "country": "NL",
+  "latency_ms": 1394,
+  "ok": true,
+  "ts": 1796125241.5
+ },
+ "130.78.25.95:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125224.5
+ },
+ "135.126.21.107:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125222.6
+ },
+ "136.148.83.70:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125268.9
+ },
+ "136.148.83.71:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125273.9
+ },
+ "141.193.213.21:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125291.0
+ },
+ "141.98.101.181:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125328.6
+ },
+ "144.31.109.227:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125281.5
+ },
+ "144.31.174.2:2083": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125247.5
+ },
+ "150.241.75.79:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125254.0
+ },
+ "151.241.19.29:19999": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "151.241.19.36:19999": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "152.53.1.57:8388": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125326.9
+ },
+ "152.53.182.222:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125245.4
+ },
+ "153.56.231.182:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125256.8
+ },
+ "154.197.64.252:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125269.3
+ },
+ "159.194.213.167:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125297.4
+ },
+ "161.33.20.255:8880": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125326.4
+ },
+ "165.231.157.163:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125311.8
+ },
+ "165.231.157.164:8443": {
+  "country": "FI",
+  "latency_ms": 489,
+  "ok": true,
+  "ts": 1796125303.5
+ },
+ "168.113.187.116:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125260.8
+ },
+ "172.105.212.91:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125331.2
+ },
+ "172.64.229.129:2052": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125248.3
+ },
+ "172.64.88.98:443": {
+  "country": "DE",
+  "latency_ms": 776,
+  "ok": true,
+  "ts": 1796125248.7
+ },
+ "172.67.141.182:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125306.2
+ },
+ "176.108.245.73:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125266.7
+ },
+ "176.114.83.136:443": {
+  "country": "FI",
+  "latency_ms": 172,
+  "ok": true,
+  "ts": 1796125249.7
+ },
+ "177.202.118.19:3103": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125279.2
+ },
+ "178.83.185.156:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "185.134.203.106:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125222.6
+ },
+ "185.246.223.36:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125259.9
+ },
+ "185.86.147.45:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125313.2
+ },
+ "188.225.44.208:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125293.9
+ },
+ "193.148.253.75:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125299.4
+ },
+ "193.202.113.122:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125329.3
+ },
+ "193.29.139.168:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "193.29.139.198:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "194.48.250.194:2053": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125224.5
+ },
+ "195.206.235.72:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125299.6
+ },
+ "195.238.126.84:9039": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125334.1
+ },
+ "196.196.204.137:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125281.7
+ },
+ "196.198.111.166:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125315.9
+ },
+ "196.240.125.12:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125260.4
+ },
+ "196.240.125.13:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125290.1
+ },
+ "196.240.125.14:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125233.6
+ },
+ "196.240.125.18:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125261.3
+ },
+ "196.240.125.246:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125263.4
+ },
+ "2.26.251.236:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125246.1
+ },
+ "201.51.11.65:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125286.9
+ },
+ "209.200.246.148:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125321.2
+ },
+ "209.38.42.238:1270": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125222.5
+ },
+ "212.41.28.104:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125238.0
+ },
+ "213.165.58.176:443": {
+  "country": "FI",
+  "latency_ms": 588,
+  "ok": true,
+  "ts": 1796125261.4
+ },
+ "213.176.92.168:10444": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125277.1
+ },
+ "213.183.63.60:9030": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125337.4
+ },
+ "213.183.63.60:9085": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125331.0
+ },
+ "216.106.187.170:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125229.3
+ },
+ "216.172.144.199:40643": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125212.9
+ },
+ "217.30.10.44:9063": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125331.5
+ },
+ "218.237.185.234:4652": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125332.7
+ },
+ "21fe89t.de19.h1clayd.click:443": {
+  "country": "",
+  "latency_ms": 776,
+  "ok": true,
+  "ts": 1796125304.6
+ },
+ "23.106.155.178:802": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125318.1
+ },
+ "23.230.52.119:42878": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125256.4
+ },
+ "23.27.11.86:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125334.0
+ },
+ "3.64.255.83:443": {
+  "country": "DE",
+  "latency_ms": 382,
+  "ok": true,
+  "ts": 1796125201.5
+ },
+ "31.59.117.196:9443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125222.6
+ },
+ "31.76.240.210:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125250.2
+ },
+ "31.76.39.214:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125335.5
+ },
+ "31.76.45.163:443": {
+  "country": "DE",
+  "latency_ms": 1428,
+  "ok": true,
+  "ts": 1796125226.3
+ },
+ "31b300t.nl18.h1clayd.click:443": {
+  "country": "NL",
+  "latency_ms": 5592,
+  "ok": true,
+  "ts": 1796125305.5
+ },
+ "38.60.224.173:32153": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125316.8
+ },
+ "40.233.14.223:61263": {
+  "country": "MX",
+  "latency_ms": 767,
+  "ok": true,
+  "ts": 1796125310.8
+ },
+ "43.165.132.209:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125333.6
+ },
+ "45.137.40.79:3008": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125235.0
+ },
+ "45.15.152.197:443": {
+  "country": "FI",
+  "latency_ms": 514,
+  "ok": true,
+  "ts": 1796125289.7
+ },
+ "45.15.166.133:443": {
+  "country": "DE",
+  "latency_ms": 281,
+  "ok": true,
+  "ts": 1796125278.6
+ },
+ "45.151.30.201:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125291.6
+ },
+ "45.80.69.225:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125297.2
+ },
+ "45.92.143.1:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125271.0
+ },
+ "45.92.143.2:443": {
+  "country": "FI",
+  "latency_ms": 2432,
+  "ok": true,
+  "ts": 1796125277.9
+ },
+ "46.149.68.20:2101": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125316.5
+ },
+ "46.62.152.237:8009": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125262.6
+ },
+ "47.74.49.154:5555": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125323.1
+ },
+ "47.91.29.60:5555": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125323.6
+ },
+ "5.23.53.44:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125286.3
+ },
+ "50.7.122.245:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125225.5
+ },
+ "50.7.210.70:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125235.0
+ },
+ "50.7.221.229:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125212.1
+ },
+ "50.7.41.56:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125338.8
+ },
+ "5da0f2t.de40.h1clayd.shop:443": {
+  "country": "DE",
+  "latency_ms": 5309,
+  "ok": true,
+  "ts": 1796125308.1
+ },
+ "77.90.161.15:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125235.0
+ },
+ "78.17.93.181:6789": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125320.5
+ },
+ "79.182.70.192:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125300.8
+ },
+ "8.209.253.213:5555": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125323.5
+ },
+ "8.211.174.191:5555": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125320.8
+ },
+ "8.216.9.15:5555": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125321.0
+ },
+ "8.216.9.41:5555": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125322.3
+ },
+ "81.163.22.114:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125249.2
+ },
+ "82.202.139.118:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125287.1
+ },
+ "82.38.31.156:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "82.38.31.162:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.165:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "82.38.31.182:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125210.1
+ },
+ "82.38.31.183:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.191:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125210.1
+ },
+ "82.38.31.192:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.193:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "82.38.31.195:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125210.1
+ },
+ "82.38.31.201:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796124884.7
+ },
+ "82.38.31.202:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796124827.1
+ },
+ "82.38.31.204:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.205:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "82.38.31.211:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125210.1
+ },
+ "82.38.31.212:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.214:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.215:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.216:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "82.38.31.218:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.5
+ },
+ "82.38.31.219:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.220:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125210.1
+ },
+ "82.38.31.35:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "82.38.31.47:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "82.38.31.48:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125210.1
+ },
+ "82.38.31.49:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125210.1
+ },
+ "82.38.31.61:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125189.0
+ },
+ "82.38.31.62:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "82.38.31.66:8080": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125199.6
+ },
+ "85d9e9g.pl17.h1clayd.shop:443": {
+  "country": "",
+  "latency_ms": 3412,
+  "ok": true,
+  "ts": 1796125278.7
+ },
+ "87.228.33.73:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125302.4
+ },
+ "89.124.92.143:443": {
+  "country": "",
+  "latency_ms": 536,
+  "ok": true,
+  "ts": 1796125212.2
+ },
+ "89.125.234.92:443": {
+  "country": "FI",
+  "latency_ms": 5267,
+  "ok": true,
+  "ts": 1796125291.9
+ },
+ "89.163.239.238:2053": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125233.0
+ },
+ "89.169.52.71:443": {
+  "country": "DE",
+  "latency_ms": 2090,
+  "ok": true,
+  "ts": 1796125241.8
+ },
+ "89.36.95.69:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125239.3
+ },
+ "91.107.182.189:993": {
+  "country": "DE",
+  "latency_ms": 301,
+  "ok": true,
+  "ts": 1796125262.0
+ },
+ "91.107.185.86:16893": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125243.4
+ },
+ "91.192.158.251:2066": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125279.4
+ },
+ "92.242.165.10:2083": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125250.4
+ },
+ "95e489t.pl17.h1clayd.shop:443": {
+  "country": "DE",
+  "latency_ms": 5602,
+  "ok": true,
+  "ts": 1796125309.4
+ },
+ "9d8461g.nl18.h1clayd.click:443": {
+  "country": "NL",
+  "latency_ms": 5636,
+  "ok": true,
+  "ts": 1796125284.7
+ },
+ "baza221.wba-pn.ru:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125288.3
+ },
+ "data1.inboxlv.app:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125222.5
+ },
+ "eu02.123450908.xyz:2052": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125266.4
+ },
+ "ev.zoom.us:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125306.4
+ },
+ "fi2.stich.my:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125289.5
+ },
+ "gems.shhgang.top:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125254.2
+ },
+ "gpuger1.inboxlv.app:443": {
+  "country": "",
+  "latency_ms": 338,
+  "ok": true,
+  "ts": 1796125216.2
+ },
+ "irfsa.ir:443": {
+  "country": "",
+  "latency_ms": 423,
+  "ok": true,
+  "ts": 1796125313.1
+ },
+ "kclx.eu.org:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125310.4
+ },
+ "leviko-ru0379.shopingggg.ir:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125269.0
+ },
+ "mama.beryi.pro:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125309.6
+ },
+ "n3.fernstatic.com:9443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125232.9
+ },
+ "netherlands.vpnserverhub.com:443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125262.8
+ },
+ "news.bushyjenz.cyou:42878": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125304.1
+ },
+ "nl.alpheratzz.org:8443": {
+  "country": "",
+  "latency_ms": null,
+  "ok": false,
+  "ts": 1796125254.3
+ },
+ "one.alpheratzz.org:8443": {
+  "country": "FI",
+  "latency_ms": 5594,
+  "ok": true,
+  "ts": 1796125287.7
+ }
+}
