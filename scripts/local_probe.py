@@ -30,7 +30,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check import NO_WINDOW, Config, parse_link, test_one, write_text_file  # noqa: E402
+from check import (  # noqa: E402
+    LOCAL_FAILS_TO_DEMOTE, LOCAL_TARGET_MIN, NO_WINDOW, Config, parse_link, test_one,
+    write_text_file,
+)
 
 
 def log(msg: str) -> None:
@@ -67,12 +70,13 @@ def pull(repo: Path) -> None:
         git(repo, "rebase", "--abort")
 
 
-def push_cache(repo: Path, rel_path: str) -> None:
-    """Коммитит и пушит только файл кэша. Ветку не трогает, если изменений нет."""
-    git(repo, "add", rel_path)
+def push_files(repo: Path, rel_paths: list[str]) -> None:
+    """Коммитит и пушит только указанные файлы. Ветку не трогает, если изменений нет."""
+    for rel in rel_paths:
+        git(repo, "add", rel)
     code, _ = git(repo, "diff", "--cached", "--quiet")
     if code == 0:
-        log("изменений в кэше нет, коммит не нужен")
+        log("изменений нет, коммит не нужен")
         return
     stamp = datetime.now().strftime("%d.%m %H:%M")
     git(repo, "commit", "-m", f"chore: локальная проверка {stamp} [skip ci]")
@@ -85,6 +89,22 @@ def push_cache(repo: Path, rel_path: str) -> None:
         log(f"push не прошёл (попытка {attempt}): {out.strip()[:200]}")
         time.sleep(10)
     log("! не удалось отправить кэш, попробуем в следующий раз")
+
+
+def write_heartbeat(path: Path, working: int, checked: int) -> None:
+    """Маленький файл-«пульс»: по нему облако понимает, что ПК включён."""
+    write_text_file(path, json.dumps(
+        {"ts": round(time.time(), 1), "working": working, "checked": checked},
+        ensure_ascii=False,
+    ))
+
+
+def heartbeat_ts(path: Path) -> float:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        return float(data.get("ts") or 0.0)
+    except (OSError, json.JSONDecodeError, TypeError, ValueError):
+        return 0.0
 
 
 def load_subscription(path: Path) -> list[Config]:
@@ -100,6 +120,30 @@ def load_subscription(path: Path) -> list[Config]:
         if cfg is not None:
             configs.append(cfg)
     return configs
+
+
+def load_candidates(repo: Path, candidates_rel: str, sub_rel: str) -> tuple[list[Config], str]:
+    """Живые кандидаты от облачного прогона; запасной вариант — текущая подписка."""
+    for rel in (candidates_rel, sub_rel):
+        path = repo / rel
+        if not path.exists():
+            continue
+        cfgs = load_subscription(path)
+        if cfgs:
+            return cfgs, path.name
+    return [], ""
+
+
+def urgency(cfg: Config, cache: dict, now: float,
+            refresh_hours: float, retry_hours: float) -> int:
+    """0 — новый, 1 — рабочий на освежение, 2 — мёртвый на повтор, 9 — пропустить."""
+    item = cache.get(cfg.key)
+    if not isinstance(item, dict) or not isinstance(item.get("ts"), (int, float)):
+        return 0
+    age = now - float(item["ts"])
+    if item.get("ok"):
+        return 1 if age >= refresh_hours * 3600 else 9
+    return 2 if age >= retry_hours * 3600 else 9
 
 
 def find_singbox(explicit: str | None, repo: Path) -> str | None:
@@ -120,11 +164,17 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Локальная проверка подписки через свою сеть")
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent),
                     help="корень репозитория")
-    ap.add_argument("--sub", default="checked_wl.txt", help="файл подписки")
+    ap.add_argument("--sub", default="checked_wl.txt", help="файл подписки (запасной источник)")
+    ap.add_argument("--candidates", default="output/data/candidates.txt",
+                    help="все живые конфиги от облачного прогона")
     ap.add_argument("--singbox", default=None, help="путь к sing-box.exe")
     ap.add_argument("--workers", type=int, default=12, help="параллельных проверок")
     ap.add_argument("--timeout", type=float, default=6.0, help="таймаут проверки, сек")
-    ap.add_argument("--max", type=int, default=0, help="проверить не больше N первых конфигов")
+    ap.add_argument("--max", type=int, default=0, help="проверить не больше N конфигов")
+    ap.add_argument("--refresh-hours", type=float, default=2.0,
+                    help="как часто перепроверять рабочие конфиги")
+    ap.add_argument("--retry-hours", type=float, default=12.0,
+                    help="через сколько часов повторять нерабочие конфиги")
     ap.add_argument("--keep-hours", type=float, default=24.0,
                     help="сколько часов хранить результаты в кэше")
     ap.add_argument("--no-push", action="store_true", help="не коммитить и не пушить")
@@ -138,6 +188,8 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = repo / "output"
     cache_path = out_dir / "data" / "local_cache.json"
     rel_cache = cache_path.relative_to(repo).as_posix()
+    hb_path = out_dir / "data" / "local_heartbeat.json"
+    rel_hb = hb_path.relative_to(repo).as_posix()
 
     singbox = find_singbox(args.singbox, repo)
     if not singbox:
@@ -156,17 +208,31 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, json.JSONDecodeError):
             cache = {}
     prev_ok = {k for k, v in cache.items() if v.get("ok")}
-    prev_newest = max(
-        (v["ts"] for v in cache.values() if isinstance(v.get("ts"), (int, float))),
-        default=0.0,
-    )
 
-    configs = load_subscription(repo / args.sub)
+    configs, source_name = load_candidates(repo, args.candidates, args.sub)
     if not configs:
-        log("подписка пуста — проверять нечего")
+        log("нет ни кандидатов, ни подписки — проверять нечего")
         return 1
+
+    now_ts = time.time()
+    prev_hb = heartbeat_ts(hb_path)
+    queue = [(urgency(cfg, cache, now_ts, args.refresh_hours, args.retry_hours), cfg)
+             for cfg in configs]
+    todo = [cfg for u, cfg in sorted(queue, key=lambda x: x[0]) if u < 9]
+    cached_ok = sum(1 for v in cache.values() if isinstance(v, dict) and v.get("ok"))
+    log(f"кандидатов {len(configs)} ({source_name}), к проверке {len(todo)}, "
+        f"рабочих в кэше {cached_ok} (цель {LOCAL_TARGET_MIN})")
+    if not todo:
+        log("всё свежее — проверять нечего")
+        if args.no_push:
+            return 0
+        write_heartbeat(hb_path, cached_ok, 0)
+        if now_ts - prev_hb >= 1.5 * 3600:
+            push_files(repo, [rel_hb])
+        return 0
     if args.max > 0:
-        configs = configs[: args.max]
+        todo = todo[: args.max]
+    configs = todo
     log(f"проверяю {len(configs)} конфигов через сеть пользователя")
 
     results: dict[str, dict[str, object]] = {}
@@ -191,16 +257,22 @@ def main(argv: list[str] | None = None) -> int:
             # Считаем неудачи подряд: антивирус или разовый сбой сети не должны
             # сразу помечать рабочий конфиг мёртвым (см. LOCAL_FAILS_TO_DEMOTE).
             prev = cache.get(cfg.key) or cache.get(cfg.where)
+            prev = prev if isinstance(prev, dict) else {}
+            prev_ok = bool(prev.get("ok"))
+            prev_age = now_ts - float(prev.get("ts") or 0)
             if ok:
                 fails = 0
-            elif isinstance(prev, dict) and prev.get("ok") is False:
-                fails = int(prev.get("fails") or 0) + 1
-            else:
+            elif not prev or prev_age > args.retry_hours * 3600:
                 fails = 1
+            else:
+                fails = int(prev.get("fails") or 0) + 1
+            # «Рабочий» статус держим до двух неудач подряд: одна осечка
+            # (ESET, обрыв Wi-Fi) не должна выкидывать конфиг из подписки.
+            sticky = ok or (prev_ok and fails < LOCAL_FAILS_TO_DEMOTE)
             # Ключ — отпечаток самого конфига, а не host:port: разные конфиги
             # на одном адресе (другие SNI/путь/ключи) должны проверяться отдельно.
             results[cfg.key] = {
-                "ok": ok,
+                "ok": sticky,
                 "fails": fails,
                 "ts": round(time.time(), 1),
                 "latency_ms": res.get("latency_ms"),
@@ -218,18 +290,25 @@ def main(argv: list[str] | None = None) -> int:
     }
     write_text_file(cache_path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
 
-    log(f"готово за {time.time() - started:.0f} c: рабочих {ok_count} из {len(configs)}, "
-        f"в кэше {len(cache)} записей")
+    working = sum(1 for v in cache.values() if isinstance(v, dict) and v.get("ok"))
+    log(f"готово за {time.time() - started:.0f} c: рабочих в этом прогоне "
+        f"{ok_count} из {len(configs)}, всего рабочих в кэше {working} "
+        f"(цель {LOCAL_TARGET_MIN})")
+    if working < LOCAL_TARGET_MIN:
+        log(f"  ! до цели не хватает {LOCAL_TARGET_MIN - working} — продолжим "
+            "в следующие запуски, когда облако пришлёт новых кандидатов")
 
-    # Коммитим не каждый прогон: только когда изменился набор рабочих конфигов
-    # или кэш давно не обновлялся (чтобы TTL в облаке не считал его протухшим).
-    new_ok = {k for k, v in cache.items() if v.get("ok")}
-    changed = new_ok != prev_ok
-    stale = time.time() - prev_newest > 6 * 3600
     if args.no_push:
         return 0
-    if changed or stale:
-        push_cache(repo, rel_cache)
+    write_heartbeat(hb_path, working, len(configs))
+
+    # Коммитим, когда изменился набор рабочих конфигов или давно не обновлялся
+    # «пульс» (по нему облако понимает, что ПК включён).
+    new_ok = {k for k, v in cache.items() if v.get("ok")}
+    changed = new_ok != prev_ok
+    hb_old = time.time() - prev_hb >= 1.5 * 3600
+    if changed or hb_old:
+        push_files(repo, [rel_cache, rel_hb])
     else:
         log("набор рабочих конфигов не изменился — коммит пропускаю")
     return 0
