@@ -631,6 +631,42 @@ PREFERRED_COUNTRIES: frozenset[str] = frozenset({"DE", "NL", "FI"})
 LOW_PRIORITY_COUNTRIES: frozenset[str] = frozenset({"US"})
 # Доля подписки, зарезервированная под остальные страны (15% от 200 = 30).
 OTHER_COUNTRIES_RESERVE = 0.15
+# Локальная проверка с домашнего ПК: «работает» живёт дольше, чем «не работает»,
+# чтобы разовый сбой домашней сети не выкидывал хорошие конфиги надолго.
+LOCAL_TRUE_TTL_HOURS = 24.0
+LOCAL_FALSE_TTL_HOURS = 6.0
+
+
+def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str, Any]:
+    """Проставляет каждому конфигу r["local"]: True/False/None по кэшу домашней проверки."""
+    stats: dict[str, Any] = {"ok": 0, "false": 0, "checked": 0, "newest_ts": 0.0}
+    data: dict[str, Any] = {}
+    if cache_path.exists():
+        try:
+            loaded = json.loads(cache_path.read_text(encoding="utf-8-sig"))
+            if isinstance(loaded, dict):
+                data = loaded
+        except (OSError, json.JSONDecodeError):
+            data = {}
+
+    now = time.time()
+    newest = 0.0
+    for r in live:
+        item = data.get(f"{r['host']}:{r['port']}")
+        value: bool | None = None
+        if isinstance(item, dict) and isinstance(item.get("ts"), (int, float)):
+            ts = float(item["ts"])
+            newest = max(newest, ts)
+            ttl = (LOCAL_TRUE_TTL_HOURS if item.get("ok") else LOCAL_FALSE_TTL_HOURS) * 3600
+            if now - ts < ttl:
+                value = bool(item.get("ok"))
+        r["local"] = value
+
+    stats["ok"] = sum(1 for r in live if r.get("local") is True)
+    stats["false"] = sum(1 for r in live if r.get("local") is False)
+    stats["checked"] = stats["ok"] + stats["false"]
+    stats["newest_ts"] = newest
+    return stats
 
 
 def country_rank(code: str) -> int:
@@ -784,6 +820,7 @@ def write_outputs(
     headers: list[str] | None = None,
     sub_file: Path | None = None,
     ru_stats: dict[str, Any] | None = None,
+    local_stats: dict[str, Any] | None = None,
 ) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "sub").mkdir(exist_ok=True)
@@ -822,6 +859,8 @@ def write_outputs(
         "ru_unknown": (ru_stats or {}).get("unknown", 0),
         "ru_submitted": (ru_stats or {}).get("submitted", 0),
         "ru_transport_errors": (ru_stats or {}).get("errors", []),
+        "local_ok": (local_stats or {}).get("ok", 0),
+        "local_checked": (local_stats or {}).get("checked", 0),
         "sources_failed": len(sources_failed),
         "sources_failed_urls": sources_failed,
         "results": working,
@@ -866,10 +905,17 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
             ru_line += f"; ещё {ru_unknown} ждут проверки в следующих прогонах"
         ru_line += ".\n\n"
 
+    local_checked = status.get("local_checked") or 0
+    local_line = ""
+    if local_checked:
+        local_line = (f"**Проверка реальным подключением из РФ:** "
+                      f"{status.get('local_ok', 0)} из {local_checked} конфигов открылись "
+                      "с домашней сети автора.\n\n")
+
     block = f"""{start}
 {msk_line}
 
-{ru_line}Проверка повторяется каждые 2 часа — в клиенте достаточно нажать «Обновить».
+{ru_line}{local_line}Проверка повторяется каждые 2 часа — в клиенте достаточно нажать «Обновить».
 
 | # | Протокол | Сервер | Задержка | Страна | Название |
 |---|---|---|---|---|---|
@@ -1104,7 +1150,13 @@ def main(argv: list[str] | None = None) -> int:
         write_text_file(cache_path,
                         json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
 
+    local_stats = apply_local_cache(alive, out_dir / "data" / "local_cache.json")
+    if local_stats["checked"]:
+        log(f"== Домашняя проверка: работает {local_stats['ok']}, "
+            f"не работает {local_stats['false']} из {local_stats['checked']} ==")
+
     alive.sort(key=lambda r: (
+        0 if r.get("local") is True else 1 if r.get("local") is None else 2,
         0 if r.get("ru_tcp") is True else 1 if r.get("ru_tcp") is None else 2,
         country_rank(r.get("country", "")),
         r["latency_ms"] or 10**9,
@@ -1141,7 +1193,7 @@ def main(argv: list[str] | None = None) -> int:
                                         sorted(by_country.items(), key=lambda kv: -kv[1])[:8]))
 
     write_outputs(out_dir, alive, len(sample), len(raw_links), failed_urls, readme_path, args.repo,
-                  headers, sub_file, ru_stats)
+                  headers, sub_file, ru_stats, local_stats)
     log(f"  записано: {out_dir / 'links.txt'}, {out_dir / 'sub' / 'all.txt'}"
         + (f", {sub_file}" if sub_file else ""))
     return 0
