@@ -45,6 +45,11 @@ SCHEMES = ("vless://", "vmess://", "trojan://", "ss://", "hysteria2://", "hy2://
 
 # ---------------------------------------------------------------- утилиты
 
+# На Windows скрываем окна дочерних процессов. Из планировщика скрипт идёт
+# через pythonw (консоли нет), и каждый curl/git/sing-box иначе открывает
+# своё окно cmd — при 200 проверках это десятки мигающих окон.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+
 
 def log(msg: str) -> None:
     print(msg, flush=True)
@@ -505,7 +510,8 @@ def curl_through(port: int, url: str, timeout: float) -> tuple[int, float, str]:
         url,
     ]
     try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 5, errors="replace")
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 5,
+                             errors="replace", creationflags=NO_WINDOW)
     except subprocess.TimeoutExpired:
         return 0, 0.0, ""
     out = res.stdout or ""
@@ -533,9 +539,7 @@ def test_one(cfg: Config, singbox: str, workdir: Path, timeout: float, idx: int)
     }
     cfg_path.write_text(json.dumps(payload), encoding="utf-8")
 
-    creationflags = 0
-    if os.name == "nt":
-        creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    creationflags = NO_WINDOW
 
     proc = subprocess.Popen(
         [singbox, "run", "-c", str(cfg_path)],

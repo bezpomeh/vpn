@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -29,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check import Config, parse_link, test_one, write_text_file  # noqa: E402
+from check import NO_WINDOW, Config, parse_link, test_one, write_text_file  # noqa: E402
 
 
 def log(msg: str) -> None:
@@ -53,7 +54,8 @@ _LOG_PATH: Path | None = None
 def git(repo: Path, *args: str) -> tuple[int, str]:
     proc = subprocess.run(
         ["git", *args], cwd=repo, capture_output=True, text=True,
-        encoding="utf-8", errors="replace",
+        encoding="utf-8", errors="replace", creationflags=NO_WINDOW,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
     )
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
