@@ -2838,10 +2838,10 @@
  },
  "39ee98448ec0e2d5001e8b75b64ae617a70cdb155b4a916c3c429341c7fffd55": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": null,
-  "ok": true,
-  "ts": 1796142916.4
+  "ok": false,
+  "ts": 1796153715.7
  },
  "3a001204a3b6922128a45c0e027a04666e409f7a3003f3e4effd8f6595fb0619": {
   "country": "",
@@ -3658,10 +3658,10 @@
  },
  "4d6914311a33fa557deed559453f48e4eb111a93a3d6ee200982126456353c07": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": null,
-  "ok": true,
-  "ts": 1796142916.4
+  "ok": false,
+  "ts": 1796153715.7
  },
  "4dd1c21cc2736dd73f5a039a96b0bec330e6014727cf254f31eaa6d58de0a4f0": {
   "country": "",
@@ -3975,10 +3975,10 @@
  },
  "546217fc8c91d6fad8601c9c2b60d99fe5dd40096dff224e4b12572b0d51b061": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": null,
-  "ok": true,
-  "ts": 1796142929.0
+  "ok": false,
+  "ts": 1796153715.7
  },
  "54a2c8bdd9fc0269e83e3377bfa0dae555fdfde069da888bce3a3ea188677657": {
   "country": "",
@@ -4743,11 +4743,11 @@
   "ts": 1796128656.9
  },
  "670e9339d699689739db9b30e984d69635a00a753175fcb4acd94833721aa4ea": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
+  "country": "FI",
+  "fails": 0,
+  "latency_ms": 695,
   "ok": true,
-  "ts": 1796142916.4
+  "ts": 1796153704.3
  },
  "6719b15018110ec4a3190def18ae0bc7af73f7ab661f8d78d90bb11b93d354a6": {
   "country": "",
@@ -6238,10 +6238,10 @@
  },
  "87fe304c4526a69484867e5982fe1ffebda1fc16a3bb9dee249cf1276f5c4158": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": null,
-  "ok": true,
-  "ts": 1796142916.4
+  "ok": false,
+  "ts": 1796153715.7
  },
  "8825572f8f94c51caa61c920c091a99f75be6e26d9ca719b0e614ff88b3590b1": {
   "country": "",
@@ -7899,11 +7899,11 @@
   "ts": 1796128757.4
  },
  "b41e8bf1912f7798795fbb0b377eb3db919054c4cb920990bec95b235e9aed67": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
+  "country": "FI",
+  "fails": 0,
+  "latency_ms": 736,
   "ok": true,
-  "ts": 1796142916.4
+  "ts": 1796153704.4
  },
  "b426601eb6ef5d46a849af3467b1a0f62edeb43223c3c731ba464b258f3f1c28": {
   "country": "",
