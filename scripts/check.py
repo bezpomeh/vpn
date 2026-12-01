@@ -629,6 +629,8 @@ def country_label(code: str) -> str:
 PREFERRED_COUNTRIES: frozenset[str] = frozenset({"DE", "NL", "FI"})
 # США из РФ работают заметно хуже: не выбрасываем, но ставим в конец списка.
 LOW_PRIORITY_COUNTRIES: frozenset[str] = frozenset({"US"})
+# Доля подписки, зарезервированная под остальные страны (15% от 200 = 30).
+OTHER_COUNTRIES_RESERVE = 0.15
 
 
 def country_rank(code: str) -> int:
@@ -1107,7 +1109,18 @@ def main(argv: list[str] | None = None) -> int:
         country_rank(r.get("country", "")),
         r["latency_ms"] or 10**9,
     ))
-    alive = alive[: args.max_results]
+    limit = max(0, args.max_results)
+    # Приоритетные страны не должны вытеснять всех остальных полностью:
+    # оставляем под другие страны резерв, иначе подписка окажется завязана
+    # на провайдеров трёх стран и разом отвалится при их блокировке.
+    reserve = int(limit * OTHER_COUNTRIES_RESERVE)
+    preferred = [r for r in alive if country_rank(r.get("country", "")) == 0]
+    others = [r for r in alive if country_rank(r.get("country", "")) != 0]
+    picked = preferred[: max(0, limit - reserve)] + others[:reserve]
+    if len(picked) < limit:
+        rest = preferred[max(0, limit - reserve):] + others[reserve:]
+        picked += rest[: limit - len(picked)]
+    alive = picked
     for i, r in enumerate(alive, 1):
         pretty = f"{country_label(r.get('country', ''))} | Без помех №{i}"
         r["name"] = pretty
