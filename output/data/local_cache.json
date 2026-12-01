@@ -190,10 +190,10 @@
  },
  "07cfdb89787078b4765c96e5c0dff340bcbf680e88316b509ec0ceeb79854f4a": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 737,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132318.8
+  "ts": 1796142940.4
  },
  "087ccaf61975876bdd4bf6fbb81b753109514c2d9c326683a145d4e9432bd364": {
   "country": "",
@@ -203,11 +203,11 @@
   "ts": 1796128795.8
  },
  "08a3c50f1cb08db796e2fd3d9bb02298fd300bc1e76678acedbebd18850a49b1": {
-  "country": "IT",
-  "fails": 0,
-  "latency_ms": 415,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132255.3
+  "ts": 1796142929.0
  },
  "08aabf83214e453f65e5bbdbafd4a8fe1969beaad1352b01c5450d20e327ef60": {
   "country": "",
@@ -580,10 +580,10 @@
  },
  "10ab814579779a61c414c75f4c8ac6fe9595471f97dcffffca0ba10f827704f0": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 1704,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132168.1
+  "ts": 1796142929.0
  },
  "10e6dc1063fdecc788740308ce9e135228593b2ef9a18fca8414fe2471cdd4c9": {
   "country": "",
@@ -1090,11 +1090,11 @@
   "ts": 1796139402.6
  },
  "1890712a223dca3937831c1d6976ce5a03c0bc6d88b76aac0b03559e91135e52": {
-  "country": "US",
+  "country": "",
   "fails": 0,
-  "latency_ms": 5812,
+  "latency_ms": 982,
   "ok": true,
-  "ts": 1796132311.1
+  "ts": 1796142936.4
  },
  "19094c9011418161820ef504d9f0ece39f3abf6eaf6d3edd1af288dd1ae411e1": {
   "country": "",
@@ -1531,11 +1531,11 @@
   "ts": 1796125304.6
  },
  "223c5aafff3a4528d38ff2e0530cf78401d9472cde3b37142d84e8c0b539817e": {
-  "country": "SE",
-  "fails": 0,
-  "latency_ms": 1969,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132247.0
+  "ts": 1796142929.0
  },
  "2268370c19dfafabe3914a75e8540c6e2f119c27a6598a4c57a3a8a0c1c5ec5f": {
   "country": "",
@@ -1788,10 +1788,10 @@
  },
  "29961a16ee32d2414b767311f4f55d21f2f77ed97a4860ad2196ee69d85cc0dd": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 2493,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132159.6
+  "ts": 1796142916.4
  },
  "2999e6d1f6328d729e8220198be4f3c2275f1cd8d7841d12b385fa32cd621de3": {
   "country": "",
@@ -2298,11 +2298,11 @@
   "ts": 1796139382.1
  },
  "3911a4240bbbc0c3991fa028d6f59c42251c8a57526350b86d2012316981cff1": {
-  "country": "NL",
-  "fails": 0,
-  "latency_ms": 904,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132150.6
+  "ts": 1796142914.8
  },
  "3945b78f1b8558342242ebe3993bff44bba3bca42d1680e650213252999b5adf": {
   "country": "",
@@ -2326,11 +2326,11 @@
   "ts": 1796128860.3
  },
  "39ee98448ec0e2d5001e8b75b64ae617a70cdb155b4a916c3c429341c7fffd55": {
-  "country": "NL",
-  "fails": 0,
-  "latency_ms": 255,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132104.4
+  "ts": 1796142916.4
  },
  "3a001204a3b6922128a45c0e027a04666e409f7a3003f3e4effd8f6595fb0619": {
   "country": "",
@@ -3006,11 +3006,11 @@
   "ts": 1796132195.4
  },
  "4d6914311a33fa557deed559453f48e4eb111a93a3d6ee200982126456353c07": {
-  "country": "NL",
-  "fails": 0,
-  "latency_ms": 4240,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132143.8
+  "ts": 1796142916.4
  },
  "4dd1c21cc2736dd73f5a039a96b0bec330e6014727cf254f31eaa6d58de0a4f0": {
   "country": "",
@@ -3149,10 +3149,10 @@
  },
  "50c91d1ac8effc72e387f87f3a8bc26803b28e40f8decdc48eed58c640ef0d80": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 482,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132249.3
+  "ts": 1796142929.0
  },
  "50e44d825cc57b8298a7cf94e5ac5df225b0c1e1e2d315a9b56cb28e4482091b": {
   "country": "FI",
@@ -3268,10 +3268,10 @@
  },
  "546217fc8c91d6fad8601c9c2b60d99fe5dd40096dff224e4b12572b0d51b061": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 332,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132234.6
+  "ts": 1796142929.0
  },
  "54a2c8bdd9fc0269e83e3377bfa0dae555fdfde069da888bce3a3ea188677657": {
   "country": "",
@@ -3317,10 +3317,10 @@
  },
  "55ae14331fb45f9436ea81368caa52d786f127ef5f339305086ce9927d4ab541": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 5808,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132282.5
+  "ts": 1796142934.1
  },
  "55b8f49892a5b46fed1ad35bbad2811c30694ce55cd2e99375eb8bbc7c940bb8": {
   "country": "",
@@ -3847,11 +3847,11 @@
   "ts": 1796128656.9
  },
  "670e9339d699689739db9b30e984d69635a00a753175fcb4acd94833721aa4ea": {
-  "country": "FI",
-  "fails": 0,
-  "latency_ms": 5535,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132109.7
+  "ts": 1796142916.4
  },
  "6719b15018110ec4a3190def18ae0bc7af73f7ab661f8d78d90bb11b93d354a6": {
   "country": "",
@@ -4274,11 +4274,11 @@
   "ts": 1796132199.7
  },
  "7423f1ab94523b7f04ebfa7a364c14fd7d1bf049afd6e737b9c074186a178f5c": {
-  "country": "FI",
-  "fails": 0,
-  "latency_ms": 1562,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132269.6
+  "ts": 1796142931.6
  },
  "74dd32b6f814d65c50b978de4dbe97954c8c250ba0ed9224961c0d18efa127b2": {
   "country": "",
@@ -4965,11 +4965,11 @@
   "ts": 1796128883.4
  },
  "85540405d6f420901d9083707a2119b8d26a0851ea4d2a4e471670a05620d99e": {
-  "country": "HK",
-  "fails": 0,
-  "latency_ms": 3450,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132240.4
+  "ts": 1796142929.0
  },
  "855a7d9ff2f36c7559141745fc92741b64805d54f129ac94dc56ba0cc2754c40": {
   "country": "",
@@ -5089,11 +5089,11 @@
   "ts": 1796139316.1
  },
  "87fe304c4526a69484867e5982fe1ffebda1fc16a3bb9dee249cf1276f5c4158": {
-  "country": "NL",
-  "fails": 0,
-  "latency_ms": 239,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132104.4
+  "ts": 1796142916.4
  },
  "8835aa49be5ff3c1689dd3e125205e10dd4438fc00da62e6bec9ccdc226c8b75": {
   "country": "",
@@ -5245,11 +5245,11 @@
   "ts": 1796129056.1
  },
  "8e15813997ca6f767eb0736edbb33d6ce1f8b6299199f76024b61560f56da264": {
-  "country": "FI",
-  "fails": 0,
-  "latency_ms": 1972,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132141.5
+  "ts": 1796142916.4
  },
  "8e5da238885b2dbb303f4faa104a023a5c9c1ba536c92812459f9d918816aa82": {
   "country": "",
@@ -5799,11 +5799,11 @@
   "ts": 1796132267.7
  },
  "9e9192eb9231f669800427cfc47dbd771d2983c9ebba377a41e36ed5371c6268": {
-  "country": "FI",
-  "fails": 0,
-  "latency_ms": 3461,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132157.3
+  "ts": 1796142916.4
  },
  "9ea3959620597e061274c03c41b541ac2da7b4f981567b0d2097941df614ced8": {
   "country": "",
@@ -6045,10 +6045,10 @@
  },
  "a84b10cd08e3f19edaf501bd602cee609079bdd3979ee4ceed97bb253043b11b": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 2063,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132265.0
+  "ts": 1796142919.2
  },
  "a883e6e722342855441430b63f1d4023468b86cdaa80004b4001149c9991757e": {
   "country": "",
@@ -6143,10 +6143,10 @@
  },
  "abdaad044c34f80d694d717f6695e4f9b58897f2a0833be8c9a024c468f499ab": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 4008,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132273.6
+  "ts": 1796142929.6
  },
  "ac030526bcedcd2aee44972a2db1826e21ce9a54b4dda1c8adec40764481ce5b": {
   "country": "",
@@ -6409,10 +6409,10 @@
  },
  "b41e8bf1912f7798795fbb0b377eb3db919054c4cb920990bec95b235e9aed67": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 3199,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132136.8
+  "ts": 1796142916.4
  },
  "b48172209661ddd3feae4d082f465ecf04afd240ec83865eea6cec120912bf7d": {
   "country": "",
@@ -6674,10 +6674,10 @@
  },
  "bbfbc39496c184803643610ddb52f2944e8b1e3db52cbffc13cba67170e828b7": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 3162,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132149.4
+  "ts": 1796142916.4
  },
  "bc003fb0f4d63a915e3aed6db538ef391b2271dfc47860adf44f8caf632618e8": {
   "country": "",
@@ -6736,11 +6736,11 @@
   "ts": 1796129148.8
  },
  "bcde2918765f7307e9900e1f0e32adb44cf8ca1c86da988c330dec6fca2d15cc": {
-  "country": "JP",
+  "country": "",
   "fails": 0,
-  "latency_ms": 5512,
+  "latency_ms": 5765,
   "ok": true,
-  "ts": 1796132257.4
+  "ts": 1796142928.7
  },
  "bd3946e5b0ebdc42acf4cff79c9f83a3c11dbcfd92ff01371a89a62cec582d2a": {
   "country": "",
@@ -6806,11 +6806,11 @@
   "ts": 1796128718.7
  },
  "bee8b4beacb593da39564211b1bcbd25999c044b9e26892b0f0f14a0b9597b0d": {
-  "country": "US",
+  "country": "",
   "fails": 0,
-  "latency_ms": 5844,
+  "latency_ms": 978,
   "ok": true,
-  "ts": 1796132307.6
+  "ts": 1796142936.4
  },
  "bfaf1ad8bd175abe4ea2088dd4e6294411fc326020500902f72ea92605faff94": {
   "country": "",
@@ -6821,10 +6821,10 @@
  },
  "bfd8eda507e69516878574fa284d93620d5a9e1f0116d6ae416743524a92ba35": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 3784,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132164.4
+  "ts": 1796142917.1
  },
  "bff6b0419853d6bd8de4f45e31d69842500d4449ecac819965cab6b3fb631c27": {
   "country": "",
@@ -6961,10 +6961,10 @@
  },
  "c55d7aad58d5c27931adc5a2f20b9a223e51fec8731ec98680a52257116e42dc": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 585,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132254.1
+  "ts": 1796142929.0
  },
  "c56b305f945c01778cf0a31625ddb33ca5cc2523e01ced9dc9024f006cf767e9": {
   "country": "",
@@ -7219,11 +7219,11 @@
   "ts": 1796132277.9
  },
  "ce0ccbe33b3b13d3dc8f825a3b841592f7c6a915125ce36a7820ec5af2b3d00d": {
-  "country": "JP",
-  "fails": 0,
-  "latency_ms": 3589,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132280.7
+  "ts": 1796142936.4
  },
  "ce2c1d189b97cbdf5808f2394ea640b26a9e595c7f1dab8d0da28d72d3f0bb32": {
   "country": "",
@@ -7430,10 +7430,10 @@
  },
  "d44b7ed5368dd4837b4378ee625f4566fbe0285674377d43dc7440673dba9d31": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": null,
-  "ok": true,
-  "ts": 1796132116.2
+  "ok": false,
+  "ts": 1796142916.4
  },
  "d482950d471931bee0e485e8fca9830bcd57501762dffb325952ce2fe62b241c": {
   "country": "",
@@ -7478,11 +7478,11 @@
   "ts": 1796128591.7
  },
  "d626534dcfb15227da2477fa04d3790a4dd62fba70f78d70a54328dfeeb23de7": {
-  "country": "PL",
-  "fails": 0,
-  "latency_ms": 286,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132213.7
+  "ts": 1796142929.0
  },
  "d640eeded2b3f7dcef0afed3631666f962da5dccf1cd8b768712c6735b68e2c1": {
   "country": "",
@@ -7633,10 +7633,10 @@
  },
  "dab2c8b54c250659677db97380016114bc8bdd7e3d76a3d52240f962be1c08fb": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 871,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132318.0
+  "ts": 1796142941.4
  },
  "data1.inboxlv.app:443": {
   "country": "",
@@ -7983,9 +7983,9 @@
  "e6b27d8286bcbf987ab1005183db808e2051574d0bf7847cb4249ab716eb3288": {
   "country": "JP",
   "fails": 0,
-  "latency_ms": 3860,
+  "latency_ms": 4362,
   "ok": true,
-  "ts": 1796132278.6
+  "ts": 1796142933.5
  },
  "e74e0fb30e229c8400cb221d23eaeded16aca74cee450a2d04358da6386f9992": {
   "country": "",
@@ -8032,9 +8032,9 @@
  "e8bcf015a311d44a506d8e50938ebc28f645d1225f5b759be4a15bb31dd05c5c": {
   "country": "NL",
   "fails": 0,
-  "latency_ms": 299,
+  "latency_ms": 323,
   "ok": true,
-  "ts": 1796132114.9
+  "ts": 1796142904.7
  },
  "e8ffb6a96b8e3d355e39742a2de49e83dd854c14b8eead98a3d40c0e138400f6": {
   "country": "",
@@ -8350,11 +8350,11 @@
   "ts": 1796132172.9
  },
  "f3980e2d08c66b5995e54785d3cf4f562451378d2199eed71c1f0920c8eac402": {
-  "country": "US",
-  "fails": 0,
-  "latency_ms": 5714,
+  "country": "",
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132315.3
+  "ts": 1796142941.4
  },
  "f3f138e2fbf1f7e8ed328b863f1e309eb4ab6b3bb5053c1aa9cea9dbb010aa9a": {
   "country": "",
@@ -8386,10 +8386,10 @@
  },
  "f4a5cd3baa4a4041217d865c8dcebc8b938f21b1636d7d8d1644929bafd4b0d0": {
   "country": "",
-  "fails": 0,
-  "latency_ms": 3491,
+  "fails": 1,
+  "latency_ms": null,
   "ok": true,
-  "ts": 1796132165.3
+  "ts": 1796142927.2
  },
  "f4e010f37cb6abfc5a0e0001ca31b27e33262a8bca761599a60d4a74eb33bf43": {
   "country": "FI",
