@@ -1273,7 +1273,7 @@ def main(argv: list[str] | None = None) -> int:
     if local_strict:
         # Только конфиги, открывшиеся в домашней сети. Пока их меньше цели,
         # подписка короче — домашняя проверка продолжит набирать рабочие.
-        alive = alive[:limit]
+        alive = [r for r in alive if r.get("local") is True][:limit]
         if len(alive) < LOCAL_TARGET_MIN:
             log(f"  ! рабочих дома {len(alive)} из цели {LOCAL_TARGET_MIN}: "
                 "домашняя проверка продолжит набирать")
