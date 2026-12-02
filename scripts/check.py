@@ -696,7 +696,11 @@ def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str,
                 fresh = now - float(ok_ts) < LOCAL_PUBLISH_FRESH_HOURS * 3600
                 fast = (not isinstance(latency, (int, float))
                         or latency <= LOCAL_MAX_LATENCY_MS)
-                if fresh and fast and now - ts < LOCAL_TRUE_TTL_HOURS * 3600:
+                # Последняя проверка должна быть успешной: конфиг, который уже
+                # один раз не открылся, в подписку не берём (sticky-статус
+                # остаётся в кэше только как защита от единичного сбоя).
+                last_ok = int(item.get("fails") or 0) == 0
+                if fresh and fast and last_ok and now - ts < LOCAL_TRUE_TTL_HOURS * 3600:
                     value = True
                     r["local_latency_ms"] = latency
                     r["local_ok_ts"] = float(ok_ts)
@@ -742,6 +746,8 @@ def load_local_working(cache_path: Path, now: float,
         if not isinstance(ok_ts, (int, float)):
             ok_ts = ts
         if now - float(ok_ts) >= LOCAL_PUBLISH_FRESH_HOURS * 3600:
+            continue
+        if int(item.get("fails") or 0) != 0:
             continue
         latency = item.get("latency_ms")
         if isinstance(latency, (int, float)) and latency > LOCAL_MAX_LATENCY_MS:
