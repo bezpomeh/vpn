@@ -260,6 +260,10 @@ def main(argv: list[str] | None = None) -> int:
             prev = prev if isinstance(prev, dict) else {}
             prev_ok = bool(prev.get("ok"))
             prev_age = now_ts - float(prev.get("ts") or 0)
+            latency = res.get("latency_ms")
+            if latency is None and isinstance(prev.get("latency_ms"), (int, float)):
+                latency = prev["latency_ms"]
+            country = res.get("country") or str(prev.get("country") or "")
             if ok:
                 fails = 0
             elif not prev or prev_age > args.retry_hours * 3600:
@@ -275,8 +279,8 @@ def main(argv: list[str] | None = None) -> int:
                 "ok": sticky,
                 "fails": fails,
                 "ts": round(time.time(), 1),
-                "latency_ms": res.get("latency_ms"),
-                "country": res.get("country") or "",
+                "latency_ms": latency,
+                "country": country,
                 # Ссылку храним, чтобы облако могло вернуть рабочий конфиг в
                 # подписку, даже если не перепроверило его в этом прогоне.
                 "link": cfg.link,
