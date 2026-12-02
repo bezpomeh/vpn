@@ -639,6 +639,13 @@ OTHER_COUNTRIES_RESERVE = 0.15
 # чтобы разовый сбой домашней сети не выкидывал хорошие конфиги надолго.
 LOCAL_TRUE_TTL_HOURS = 24.0
 LOCAL_FALSE_TTL_HOURS = 6.0
+# В подписку как «работает дома» идёт только свежее подтверждение: конфиг,
+# который последний раз реально открылся больше 2.5 ч назад, уже нельзя
+# считать рабочим — за это время он мог умереть, а старый «ok» остался.
+LOCAL_PUBLISH_FRESH_HOURS = 2.5
+# Дольше этого — не «работает», а «еле ползёт»: такие конфиги не занимают
+# домашние места, их заменяют проверенные облаком.
+LOCAL_MAX_LATENCY_MS = 2000
 # Сколько неудач подряд нужно, чтобы опустить конфиг. Антивирус (ESET) и разовые
 # сбои сети тоже дают «не открылось», и один случай не должен портить подписку.
 LOCAL_FAILS_TO_DEMOTE = 2
@@ -679,12 +686,23 @@ def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str,
         if isinstance(item, dict) and isinstance(item.get("ts"), (int, float)):
             ts = float(item["ts"])
             newest = max(newest, ts)
-            ttl = (LOCAL_TRUE_TTL_HOURS if item.get("ok") else LOCAL_FALSE_TTL_HOURS) * 3600
-            if now - ts < ttl:
-                if item.get("ok"):
+            if item.get("ok"):
+                # Время последнего настоящего успеха: ts обновляется и при
+                # неудаче, поэтому по нему нельзя судить, работает ли конфиг.
+                ok_ts = item.get("ok_ts")
+                if not isinstance(ok_ts, (int, float)):
+                    ok_ts = ts
+                latency = item.get("latency_ms")
+                fresh = now - float(ok_ts) < LOCAL_PUBLISH_FRESH_HOURS * 3600
+                fast = (not isinstance(latency, (int, float))
+                        or latency <= LOCAL_MAX_LATENCY_MS)
+                if fresh and fast and now - ts < LOCAL_TRUE_TTL_HOURS * 3600:
                     value = True
-                elif int(item.get("fails") or 1) >= LOCAL_FAILS_TO_DEMOTE:
-                    value = False
+                    r["local_latency_ms"] = latency
+                    r["local_ok_ts"] = float(ok_ts)
+            elif (now - ts < LOCAL_FALSE_TTL_HOURS * 3600
+                  and int(item.get("fails") or 1) >= LOCAL_FAILS_TO_DEMOTE):
+                value = False
         r["local"] = value
 
     stats["ok"] = sum(1 for r in live if r.get("local") is True)
@@ -720,6 +738,14 @@ def load_local_working(cache_path: Path, now: float,
         ts = item.get("ts")
         if not isinstance(ts, (int, float)) or now - float(ts) >= LOCAL_TRUE_TTL_HOURS * 3600:
             continue
+        ok_ts = item.get("ok_ts")
+        if not isinstance(ok_ts, (int, float)):
+            ok_ts = ts
+        if now - float(ok_ts) >= LOCAL_PUBLISH_FRESH_HOURS * 3600:
+            continue
+        latency = item.get("latency_ms")
+        if isinstance(latency, (int, float)) and latency > LOCAL_MAX_LATENCY_MS:
+            continue
         link = str(item.get("link") or "").strip()
         if not link:
             continue
@@ -734,6 +760,8 @@ def load_local_working(cache_path: Path, now: float,
             "name": cfg.name,
             "source": "local",
             "latency_ms": item.get("latency_ms"),
+            "local_latency_ms": latency,
+            "local_ok_ts": float(ok_ts),
             "country": item.get("country") or "",
             "exit_ip": "",
             "link": link,
@@ -1285,12 +1313,36 @@ def main(argv: list[str] | None = None) -> int:
     cand_links = list(merged.values())[:CANDIDATES_LIMIT]
     write_text_file(cand_path, ("\n".join(cand_links) + "\n") if cand_links else "")
 
+    def endpoint(r: dict[str, Any]) -> str:
+        return f"{r['host']}:{r['port']}"
+
+    def take_unique(items: list[dict[str, Any]], count: int,
+                    used: set[str]) -> list[dict[str, Any]]:
+        """Берёт не больше count конфигов, по одному на каждый host:port."""
+        out: list[dict[str, Any]] = []
+        for r in items:
+            if len(out) >= count:
+                break
+            ep = endpoint(r)
+            if ep in used:
+                continue
+            used.add(ep)
+            out.append(r)
+        return out
+
     limit = max(0, args.max_results)
     # 1) Сначала — конфиги, которые реально открылись в домашней сети, но не
-    #    больше цели: остальные места по запросу отдаются облачным, чтобы
-    #    подписка не зависела только от одной сети.
+    #    больше цели: остальные места отдаются облачным, чтобы подписка не
+    #    зависела только от одной сети. Сортируем по задержке, а не по стране:
+    #    пользователю важнее быстрый сервер. Один host:port — один слот.
     home_cap = min(limit, LOCAL_TARGET_MIN)
-    picked = [r for r in alive if r.get("local") is True][:home_cap]
+    used_ep: set[str] = set()
+    home = [r for r in alive if r.get("local") is True]
+    home.sort(key=lambda r: (
+        r["local_latency_ms"] if isinstance(r.get("local_latency_ms"), (int, float)) else 10**9,
+        r["latency_ms"] or 10**9,
+    ))
+    picked = take_unique(home, home_cap, used_ep)
     home_count = len(picked)
     # 2) Остаток добираем облачными: подтверждённые из РФ, затем непроверенные;
     #    «не работает дома» не берём. Под другие страны — резерв.
@@ -1301,10 +1353,10 @@ def main(argv: list[str] | None = None) -> int:
         reserve = int(need * OTHER_COUNTRIES_RESERVE)
         preferred = [r for r in fill if country_rank(r.get("country", "")) == 0]
         others = [r for r in fill if country_rank(r.get("country", "")) != 0]
-        add = preferred[: max(0, need - reserve)] + others[:reserve]
+        add = (take_unique(preferred, max(0, need - reserve), used_ep)
+               + take_unique(others, reserve, used_ep))
         if len(add) < need:
-            rest = preferred[max(0, need - reserve):] + others[reserve:]
-            add += rest[: need - len(add)]
+            add += take_unique(preferred + others, need - len(add), used_ep)
         picked += add
     alive = picked
     # В статусе показываем, сколько домашних попало именно в подписку.

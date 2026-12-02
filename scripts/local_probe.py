@@ -264,12 +264,21 @@ def main(argv: list[str] | None = None) -> int:
             if latency is None and isinstance(prev.get("latency_ms"), (int, float)):
                 latency = prev["latency_ms"]
             country = res.get("country") or str(prev.get("country") or "")
+            prev_ok_ts = prev.get("ok_ts")
+            if not isinstance(prev_ok_ts, (int, float)):
+                prev_ok_ts = float(prev.get("ts") or 0) if prev_ok else 0.0
             if ok:
                 fails = 0
+                # Время последнего настоящего успеха. ts обновляется и при
+                # неудаче, поэтому облако смотрит именно на ok_ts: старый
+                # «работает» не должен попадать в подписку как свежий.
+                ok_ts = round(time.time(), 1)
             elif not prev or prev_age > args.retry_hours * 3600:
                 fails = 1
+                ok_ts = round(float(prev_ok_ts), 1)
             else:
                 fails = int(prev.get("fails") or 0) + 1
+                ok_ts = round(float(prev_ok_ts), 1)
             # «Рабочий» статус держим до двух неудач подряд: одна осечка
             # (ESET, обрыв Wi-Fi) не должна выкидывать конфиг из подписки.
             sticky = ok or (prev_ok and fails < LOCAL_FAILS_TO_DEMOTE)
@@ -279,6 +288,7 @@ def main(argv: list[str] | None = None) -> int:
                 "ok": sticky,
                 "fails": fails,
                 "ts": round(time.time(), 1),
+                "ok_ts": ok_ts,
                 "latency_ms": latency,
                 "country": country,
                 # Ссылку храним, чтобы облако могло вернуть рабочий конфиг в
