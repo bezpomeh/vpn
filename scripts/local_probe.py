@@ -171,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=12, help="параллельных проверок")
     ap.add_argument("--timeout", type=float, default=6.0, help="таймаут проверки, сек")
     ap.add_argument("--max", type=int, default=0, help="проверить не больше N конфигов")
-    ap.add_argument("--refresh-hours", type=float, default=2.0,
+    ap.add_argument("--refresh-hours", type=float, default=1.0,
                     help="как часто перепроверять рабочие конфиги")
     ap.add_argument("--retry-hours", type=float, default=12.0,
                     help="через сколько часов повторять нерабочие конфиги")
