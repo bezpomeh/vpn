@@ -277,6 +277,9 @@ def main(argv: list[str] | None = None) -> int:
                 "ts": round(time.time(), 1),
                 "latency_ms": res.get("latency_ms"),
                 "country": res.get("country") or "",
+                # Ссылку храним, чтобы облако могло вернуть рабочий конфиг в
+                # подписку, даже если не перепроверило его в этом прогоне.
+                "link": cfg.link,
             }
             if done % 50 == 0 or done == len(configs):
                 log(f"  {done}/{len(configs)} · рабочих {ok_count}")

@@ -650,17 +650,21 @@ LOCAL_TARGET_MIN = 100
 CANDIDATES_LIMIT = 1200
 
 
+def read_json_dict(path: Path) -> dict[str, Any]:
+    if path.exists():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8-sig"))
+            if isinstance(loaded, dict):
+                return loaded
+        except (OSError, json.JSONDecodeError):
+            pass
+    return {}
+
+
 def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str, Any]:
     """Проставляет каждому конфигу r["local"]: True/False/None по кэшу домашней проверки."""
     stats: dict[str, Any] = {"ok": 0, "false": 0, "checked": 0, "newest_ts": 0.0}
-    data: dict[str, Any] = {}
-    if cache_path.exists():
-        try:
-            loaded = json.loads(cache_path.read_text(encoding="utf-8-sig"))
-            if isinstance(loaded, dict):
-                data = loaded
-        except (OSError, json.JSONDecodeError):
-            data = {}
+    data = read_json_dict(cache_path)
 
     now = time.time()
     newest = 0.0
@@ -700,6 +704,41 @@ def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str,
     stats["online"] = bool(newest) and (now - newest) < LOCAL_ONLINE_HOURS * 3600
     stats["target"] = LOCAL_TARGET_MIN
     return stats
+
+
+def load_local_working(cache_path: Path, now: float,
+                       allow_insecure: bool = False) -> list[dict[str, Any]]:
+    """Рабочие в домашней сети конфиги из кэша — как записи результата.
+
+    Нужно, чтобы конфиг, который открывается дома, но в этот раз не попал в
+    облачную выборку (или не прошёл облачный тест), не выпадал из подписки.
+    """
+    out: list[dict[str, Any]] = []
+    for key, item in read_json_dict(cache_path).items():
+        if not isinstance(item, dict) or not item.get("ok"):
+            continue
+        ts = item.get("ts")
+        if not isinstance(ts, (int, float)) or now - float(ts) >= LOCAL_TRUE_TTL_HOURS * 3600:
+            continue
+        link = str(item.get("link") or "").strip()
+        if not link:
+            continue
+        cfg = parse_link(link)
+        if cfg is None or (cfg.insecure and not allow_insecure):
+            continue
+        out.append({
+            "key": key,
+            "protocol": cfg.protocol,
+            "host": cfg.host,
+            "port": cfg.port,
+            "name": cfg.name,
+            "source": "local",
+            "latency_ms": item.get("latency_ms"),
+            "country": item.get("country") or "",
+            "exit_ip": "",
+            "link": link,
+        })
+    return out
 
 
 def country_rank(code: str) -> int:
@@ -943,13 +982,14 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
     local_checked = status.get("local_checked") or 0
     local_line = ""
     if status.get("local_mode") == "strict":
-        local_line = (f"**В подписке только конфиги, которые открылись в домашней сети автора:** "
-                      f"{status.get('local_ok', 0)} шт. "
-                      f"(цель — не меньше {status.get('local_target', LOCAL_TARGET_MIN)}).\n\n")
+        local_line = (f"**Проверка в условиях реальных блокировок:** "
+                      f"{status.get('local_ok', 0)} конфигов в подписке подтверждены "
+                      f"реальным подключением (цель — не меньше "
+                      f"{status.get('local_target', LOCAL_TARGET_MIN)}).\n\n")
     elif local_checked:
-        local_line = (f"**Проверка реальным подключением из РФ:** "
-                      f"{status.get('local_ok', 0)} из {local_checked} конфигов открылись "
-                      "с домашней сети автора.\n\n")
+        local_line = (f"**Проверка в условиях реальных блокировок:** "
+                      f"{status.get('local_ok', 0)} из {local_checked} конфигов "
+                      "подтверждены реальным подключением.\n\n")
 
     block = f"""{start}
 {msk_line}
@@ -1120,12 +1160,30 @@ def main(argv: list[str] | None = None) -> int:
                 if done % 250 == 0 or done == len(sample):
                     log(f"  {done}/{len(sample)} · рабочих: {len(alive)}")
 
+    local_cache_path = out_dir / "data" / "local_cache.json"
     alive.sort(key=lambda r: (country_rank(r.get("country", "")),
                               r["latency_ms"] or 10**9))
-    local_stats = apply_local_cache(alive, out_dir / "data" / "local_cache.json")
+    local_stats = apply_local_cache(alive, local_cache_path)
     if local_stats["checked"]:
         log(f"== Домашняя проверка: работает {local_stats['ok']}, "
             f"не работает {local_stats['false']} из {local_stats['checked']} ==")
+    # ПК включён: возвращаем в пул конфиги, которые дома работают, но облако
+    # в этот раз не перепроверило (иначе они тихо выпадают из подписки).
+    if local_stats.get("online"):
+        seen = {r["key"] for r in alive}
+        extra = 0
+        for rec in load_local_working(local_cache_path, time.time(), args.allow_insecure):
+            if rec["key"] in seen:
+                continue
+            rec["local"] = True
+            alive.append(rec)
+            seen.add(rec["key"])
+            extra += 1
+        if extra:
+            local_stats["ok"] += extra
+            local_stats["checked"] += extra
+            log(f"  + из дома добавлено {extra} рабочих конфигов, "
+                "которые облако не перепроверило")
     # Свежая домашняя проверка = ПК включён. Тогда подписка собирается только
     # из конфигов, которые реально открылись в сети пользователя, а проверка
     # из РФ не нужна: домашний результат точнее и уже есть.
