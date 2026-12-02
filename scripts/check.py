@@ -1286,8 +1286,11 @@ def main(argv: list[str] | None = None) -> int:
     write_text_file(cand_path, ("\n".join(cand_links) + "\n") if cand_links else "")
 
     limit = max(0, args.max_results)
-    # 1) Сначала — конфиги, которые реально открылись в домашней сети.
-    picked = [r for r in alive if r.get("local") is True][:limit]
+    # 1) Сначала — конфиги, которые реально открылись в домашней сети, но не
+    #    больше цели: остальные места по запросу отдаются облачным, чтобы
+    #    подписка не зависела только от одной сети.
+    home_cap = min(limit, LOCAL_TARGET_MIN)
+    picked = [r for r in alive if r.get("local") is True][:home_cap]
     home_count = len(picked)
     # 2) Остаток добираем облачными: подтверждённые из РФ, затем непроверенные;
     #    «не работает дома» не берём. Под другие страны — резерв.
