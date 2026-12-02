@@ -979,17 +979,13 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
             ru_line += f"; ещё {ru_unknown} ждут проверки в следующих прогонах"
         ru_line += ".\n\n"
 
-    local_checked = status.get("local_checked") or 0
+    local_ok = status.get("local_ok") or 0
     local_line = ""
-    if status.get("local_mode") == "strict":
+    if local_ok:
         local_line = (f"**Проверка в условиях реальных блокировок:** "
-                      f"{status.get('local_ok', 0)} конфигов в подписке подтверждены "
-                      f"реальным подключением (цель — не меньше "
-                      f"{status.get('local_target', LOCAL_TARGET_MIN)}).\n\n")
-    elif local_checked:
-        local_line = (f"**Проверка в условиях реальных блокировок:** "
-                      f"{status.get('local_ok', 0)} из {local_checked} конфигов "
-                      "подтверждены реальным подключением.\n\n")
+                      f"{local_ok} конфигов подтверждены реальным подключением "
+                      f"(цель — не меньше {status.get('local_target', LOCAL_TARGET_MIN)}), "
+                      "остальные места занимают проверенные облаком.\n\n")
 
     block = f"""{start}
 {msk_line}
@@ -1184,16 +1180,14 @@ def main(argv: list[str] | None = None) -> int:
             local_stats["checked"] += extra
             log(f"  + из дома добавлено {extra} рабочих конфигов, "
                 "которые облако не перепроверило")
-    # Свежая домашняя проверка = ПК включён. Тогда подписка собирается только
-    # из конфигов, которые реально открылись в сети пользователя, а проверка
-    # из РФ не нужна: домашний результат точнее и уже есть.
-    local_strict = bool(local_stats.get("online") and local_stats.get("ok"))
-    local_stats["mode"] = "strict" if local_strict else "off"
-    if local_strict:
-        log(f"== ПК на связи: подписка только из рабочих дома — "
-            f"{local_stats['ok']} (цель {LOCAL_TARGET_MIN}) ==")
+    # Домашние рабочие конфиги идут первыми, но не вытесняют остальные:
+    # цель — минимум LOCAL_TARGET_MIN, остальные места занимает облако.
+    local_stats["mode"] = "mixed" if local_stats.get("ok") else "off"
+    if local_stats.get("ok"):
+        log(f"== Домашняя проверка: {local_stats['ok']} рабочих в сети пользователя "
+            f"(цель {LOCAL_TARGET_MIN}); остальные места — облачные ==")
 
-    if args.ru_check != "off" and alive and not local_strict:
+    if args.ru_check != "off" and alive:
         cache_path = out_dir / "data" / "ru_cache.json"
         cache: dict[str, Any] = {}
         if cache_path.exists():
@@ -1270,26 +1264,29 @@ def main(argv: list[str] | None = None) -> int:
     write_text_file(cand_path, ("\n".join(cand_links) + "\n") if cand_links else "")
 
     limit = max(0, args.max_results)
-    if local_strict:
-        # Только конфиги, открывшиеся в домашней сети. Пока их меньше цели,
-        # подписка короче — домашняя проверка продолжит набирать рабочие.
-        alive = [r for r in alive if r.get("local") is True][:limit]
-        if len(alive) < LOCAL_TARGET_MIN:
-            log(f"  ! рабочих дома {len(alive)} из цели {LOCAL_TARGET_MIN}: "
-                "домашняя проверка продолжит набирать")
-    else:
-        alive = [r for r in alive if r.get("ru_tcp") is not False]
-        # Приоритетные страны не должны вытеснять всех остальных полностью:
-        # оставляем под другие страны резерв, иначе подписка окажется завязана
-        # на провайдеров трёх стран и разом отвалится при их блокировке.
-        reserve = int(limit * OTHER_COUNTRIES_RESERVE)
-        preferred = [r for r in alive if country_rank(r.get("country", "")) == 0]
-        others = [r for r in alive if country_rank(r.get("country", "")) != 0]
-        picked = preferred[: max(0, limit - reserve)] + others[:reserve]
-        if len(picked) < limit:
-            rest = preferred[max(0, limit - reserve):] + others[reserve:]
-            picked += rest[: limit - len(picked)]
-        alive = picked
+    # 1) Сначала — конфиги, которые реально открылись в домашней сети.
+    picked = [r for r in alive if r.get("local") is True][:limit]
+    home_count = len(picked)
+    # 2) Остаток добираем облачными: подтверждённые из РФ, затем непроверенные;
+    #    «не работает дома» не берём. Под другие страны — резерв.
+    if len(picked) < limit:
+        need = limit - len(picked)
+        fill = [r for r in alive
+                if r.get("local") is None and r.get("ru_tcp") is not False]
+        reserve = int(need * OTHER_COUNTRIES_RESERVE)
+        preferred = [r for r in fill if country_rank(r.get("country", "")) == 0]
+        others = [r for r in fill if country_rank(r.get("country", "")) != 0]
+        add = preferred[: max(0, need - reserve)] + others[:reserve]
+        if len(add) < need:
+            rest = preferred[max(0, need - reserve):] + others[reserve:]
+            add += rest[: need - len(add)]
+        picked += add
+    alive = picked
+    # В статусе показываем, сколько домашних попало именно в подписку.
+    local_stats["ok"] = home_count
+    if alive and home_count < LOCAL_TARGET_MIN:
+        log(f"  ! рабочих дома {home_count} из цели {LOCAL_TARGET_MIN}: "
+            "домашняя проверка продолжит набирать")
     for i, r in enumerate(alive, 1):
         pretty = f"{country_label(r.get('country', ''))} | Без помех №{i}"
         r["name"] = pretty
