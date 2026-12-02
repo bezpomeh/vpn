@@ -1259,8 +1259,30 @@ def main(argv: list[str] | None = None) -> int:
     ))
     # Кандидаты для домашней проверки: все живые конфиги, а не только
     # опубликованные 200 — иначе не набрать 100 рабочих в сети пользователя.
+    # Прежних кандидатов не выбрасываем: облако могло не перепроверить их в
+    # этом прогоне, а дома они работают. Сначала живые, затем прежние рабочие.
     cand_path = out_dir / "data" / "candidates.txt"
-    cand_links = [r["link"] for r in alive[:CANDIDATES_LIMIT]]
+    merged: dict[str, str] = {}
+    for r in alive:
+        merged.setdefault(r["key"], r["link"])
+    local_data = read_json_dict(local_cache_path)
+    prev_cand: list[tuple[str, str]] = []
+    if cand_path.exists():
+        for line in cand_path.read_text(encoding="utf-8-sig").splitlines():
+            line = line.strip()
+            if not line.startswith(SCHEMES):
+                continue
+            cfg = parse_link(line)
+            if cfg is not None:
+                prev_cand.append((cfg.key, line))
+    prev_cand.sort(key=lambda kv: 0 if (
+        isinstance(local_data.get(kv[0]), dict)
+        and local_data[kv[0]].get("ok")) else 1)
+    for key, line in prev_cand:
+        if len(merged) >= CANDIDATES_LIMIT:
+            break
+        merged.setdefault(key, line)
+    cand_links = list(merged.values())[:CANDIDATES_LIMIT]
     write_text_file(cand_path, ("\n".join(cand_links) + "\n") if cand_links else "")
 
     limit = max(0, args.max_results)
