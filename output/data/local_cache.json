@@ -65,11 +65,11 @@
  "01191cd569121e45a5855e65aea3c1848ac281a43b23383eb07668efca851ea2": {
   "country": "JP",
   "fails": 0,
-  "latency_ms": 5092,
+  "latency_ms": 5238,
   "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.16.10.9:443?path=%2Ftyxyws&security=tls&encryption=none&fm=%7B%22tcp%22%3A%5B%7B%22type%22%3A%22fragment%22%2C%22settings%22%3A%7B%22packets%22%3A%22tlshello%22%2C%22lengths%22%3A%5B%220%22%2C%22104%22%2C%221%22%5D%2C%22delays%22%3A%5B%220%22%5D%2C%22maxSplit%22%3A%220%22%7D%7D%2C%7B%22type%22%3A%22fragment%22%2C%22settings%22%3A%7B%22packets%22%3A%221-1%22%2C%22lengths%22%3A%5B%22114%22%2C%221%22%5D%2C%22delays%22%3A%5B%221%22%5D%2C%22maxSplit%22%3A%2211%22%7D%7D%5D%7D&insecure=0&host=jp3.yohototo.top&fp=unsafe&type=ws&allowInsecure=0&sni=jp3.yohototo.top#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96191",
   "ok": true,
-  "ok_ts": 1796308581.6,
-  "ts": 1796308581.6
+  "ok_ts": 1796313331.6,
+  "ts": 1796313331.6
  },
  "011dacc0088a92990dcc2b25c62a759b5660d7b2b4bda9af373d3d71dd79f2b1": {
   "country": "",
@@ -355,12 +355,12 @@
  },
  "03dabd256428b1fcf504285ea169c76cec50386a19e80620997b92c35fedfaf4": {
   "country": "",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 427,
   "link": "hysteria2://a18ef18e-293a-11ef-b76e-f23c91cfbbc9@09661312-tmm5c0-u1dafb-1ro8s.hk3.hyhuawei.com:443#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%238003%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
   "ok_ts": 1796308606.8,
-  "ts": 1796308606.8
+  "ts": 1796313320.7
  },
  "03e598c0a257d8919e7dba37bd59f3b61949d2f54a2cf49218805dcd5853439c": {
   "country": "",
@@ -442,14 +442,6 @@
   "ok_ts": 0.0,
   "ts": 1796303265.9
  },
- "04b6c1dd4aa0755c9ec17edbf13fd2922bd535f419d975e3d389e93b11734f90": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "trojan://QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ@gta.xelviro.ir:2087?alpn=http/1.1&fp=firefox&host=gtavi.xelviro.ir&path=/wss&security=tls&sni=gtavi.xelviro.ir&type=ws#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9640",
-  "ok": false,
-  "ts": 1796225945.6
- },
  "05024be1f1700e6cd7d3c7479a621db855df14c487fc247db2976a39db52d486": {
   "country": "",
   "fails": 1,
@@ -510,14 +502,6 @@
   "link": "trojan://QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ@gta.xelviro.ir:2087?alpn=http/1.1&fp=chrome&host=gtavi.xelviro.ir&path=/wss&security=tls&sni=gtavi.xelviro.ir&type=ws#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9650",
   "ok": false,
   "ts": 1796236577.1
- },
- "05eee3fee68f676536574690f8652de7b3d006fe052cdb092bb3b069dd1e1305": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@ww13.levikogjgfdd.ir:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231651%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225892.6
  },
  "0624eedda22db7bc82f1b117a581ad7eb2cd7a97339552bcdc47a810ba5bdfa2": {
   "country": "",
@@ -905,11 +889,11 @@
  "0a12bf1b3e620d7a38a3e04625d69423e51ed8243dbb6b930c6015bf3ce9fea3": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 614,
+  "latency_ms": 5783,
   "link": "hysteria2://d6e1207c-f41a-11ef-9495-f23c91cfbbc9@8ba8a203-tpneo0-tzzpok-1sllg.hk3.hyhuawei.com:443?sni=8ba8a203-tpneo0-tzzpok-1sllg.hk3.hyhuawei.com#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%238046%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308605.6,
-  "ts": 1796308605.6
+  "ok_ts": 1796313318.1,
+  "ts": 1796313318.1
  },
  "0a3b981439595672332739288fc7673c659821a2873ee15a105a4990e14b44bc": {
   "country": "",
@@ -1091,11 +1075,11 @@
  "0b945e09d850257a42f51505fb90b5f1e18df22c388ad92707aab3c9dc3ed103": {
   "country": "FI",
   "fails": 0,
-  "latency_ms": 1987,
-  "link": "vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@104.20.0.89:2053?encryption=none&host=farsnewsir.pages.dev&security=tls&sni=farsnewsir.pages.dev&type=ws&fp=edge#%F0%9F%87%AB%F0%9F%87%AE%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9618",
+  "latency_ms": 976,
+  "link": "vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@104.20.0.89:2053?encryption=none&host=farsnewsir.pages.dev&security=tls&sni=farsnewsir.pages.dev&type=ws&fp=edge#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9620",
   "ok": true,
-  "ok_ts": 1796308583.4,
-  "ts": 1796308583.4
+  "ok_ts": 1796313330.8,
+  "ts": 1796313330.8
  },
  "0bb68183aa712afda6ae8368aa65d22ecc5fc52ddffcf323378523451ac044ca": {
   "country": "",
@@ -1256,14 +1240,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306410.4
- },
- "0d4cb26342cb85dc377cc065a7d216572dcde3027751bf21bc939307ec310afc": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://076799f8-d922-4bf1-805d-e758e6eb925f@172.104.55.246:443?type=tcp&security=tls&fp=chrome&sni=free.server.darknetlk.com#🇸🇬 23 - SG - VLESS/TLS/UTLS - 443",
-  "ok": false,
-  "ts": 1796225810.2
  },
  "0d861082add82ab00103aa24e27c11663b7efe13d6f121abbfbeef164388bad0": {
   "country": "",
@@ -1488,22 +1464,6 @@
   "ok_ts": 0.0,
   "ts": 1796303013.2
  },
- "0f47dd79e5337f07bc30fdac129009bca96e88f10e8ddb30a89b29cad0f754de": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://8895be79-9817-4011-b81a-14a35a3d328e@104.18.40.171:443?&security=tls&sni=wallweb-boi.pages.dev&type=ws&headerType=none&host=wallweb-boi.pages.dev&path=%2F#104.18.40.171%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225944.0
- },
- "0f523435b6e1600de686886966cab108dc9c563e5b7b11f31587eeffb86f8a2a": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://218fd696-e3a2-4c33-b397-a5f13a82969e@216.227.161.95:7443?type=grpc&security=reality&fp=firefox&pbk=uNqGvaJEIFTFQvAxsTDhetPxkIWzJuBtxXsK0yFMYzM&sid=48d5cf47&sni=media3.abvphelp.cc&mode=gun&serviceName=grpc#%F0%9F%87%BA%F0%9F%87%B8%20%5BVL%5D%20%D0%A1%D0%A8%D0%90%20%23419%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225882.5
- },
  "0f537627632873584fece95f62c6e4602dca4ade7e806a32bc5190d001d50f8c": {
   "country": "",
   "fails": 1,
@@ -1615,11 +1575,11 @@
  "10561b7a84d9d69a25df68229609697bb2f7c24b55ff7a84e1df22891fd45a3b": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 382,
+  "latency_ms": 5768,
   "link": "hysteria2://44e76f8c-7362-11ec-bb74-f23c9164ca5d@3c9aeca5-tpp9c0-tq2wks-zn8y.hk3.hyhuawei.com:443#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%237944%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308602.0,
-  "ts": 1796308602.0
+  "ok_ts": 1796313312.0,
+  "ts": 1796313312.0
  },
  "108c4459bb7bd2153863925ac1982264f47d87b174b1756bee028601907011c1": {
   "country": "EE",
@@ -1807,14 +1767,6 @@
   "ok_ts": 0.0,
   "ts": 1796312189.9
  },
- "123402692a9263a464a7a276fd1101548b67b59b336a5d3c26737355b555d5fb": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://09cf3270-bf1a-42fd-b70b-4b41a6ca25a3@ru3.jetservaki.fit:443?encryption=none&pbk=nCK1qJAKqZ9B6Rw_Sc-MXjTi4eL0xFj-oJydCPWA2jY&security=reality&serviceName=grpc&sid=35029f8f54e0a537&sni=ru3.jetservaki.fit&type=grpc&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%23467%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225896.8
- },
  "123c557f278c242e7f434ee7529b645230d3bcd9d085d8efc84b5d91f0c9b39a": {
   "country": "",
   "fails": 1,
@@ -1885,14 +1837,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796303050.0
- },
- "12a733153e31c0c30774e2fc42968d70485d152589f08c7257daf97314a8f9b5": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://89424034-d8de-4173-98b6-ef0a85b8c98f@f3bca5t.se5.h1clayd.shop:443?encryption=none&pbk=-3k0Z06HvmiT66CZAqOuJU30Bedk3FPppb8RscbnCFo&security=reality&sid=7a1d77c38b46e553&sni=f3bca5t.se5.h1clayd.shop&spx=%2F&type=tcp&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%233300%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225832.7
  },
  "12fe50c1e5aa2346f5a8bb7a81525fdab845f1acc5b70b8b25dc4fd9b37b9778": {
   "country": "",
@@ -1965,14 +1909,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796308553.3
- },
- "136a7f3e28f3e71d7af7d31f51d0fe4c16b1f3a4f1e04920ef155c5a5ffb0127": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://60637790-bcdc-4b2e-bdba-1843c5b4ca2f@92.6.167.167:8443?security=tls&fp=chrome&sni=oral.angelmh.cv#Бесплатный VPN tg:VLESSFORU 🇬🇧%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225967.2
  },
  "13c382a782403cc5ffdefc87ceafe6e5db91880ededb102a88bb404c5dda4822": {
   "country": "",
@@ -2110,12 +2046,12 @@
  },
  "1527b03f5842816650ee49e384308f130503910a0db302531337b65b45fdb65e": {
   "country": "JP",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": 4865,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.16.10.22:443?security=tls&type=ws&path=%2Ftyxyws&host=jp3.yohototo.top&packetEncoding=xudp&sni=jp3.yohototo.top&fp=android#104.16.10.22%20-%20By%20q31r",
-  "ok": true,
+  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.16.10.22:443?security=tls&type=ws&path=%2Ftyxyws&host=jp3.yohototo.top&packetEncoding=xudp&sni=jp3.yohototo.top&fp=android#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9642",
+  "ok": false,
   "ok_ts": 1796302717.7,
-  "ts": 1796308580.8
+  "ts": 1796313337.2
  },
  "1540be05e9d666e4a384214f2443b7d1cde98256b213be94b6859f7745062542": {
   "country": "",
@@ -2153,14 +2089,6 @@
   "ok_ts": 0.0,
   "ts": 1796306981.8
  },
- "156686d3c365f7531f6676119fa59ffa057f168eed5d6bb8044c7ffe71427b6b": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://60637790-bcdc-4b2e-bdba-1843c5b4ca2f@92.6.167.167:8443?encryption=none&fp=firefox&security=tls&sni=oral.angelmh.cv&type=tcp#🇺🇸 США 177 Servers.com, Inc.%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225967.3
- },
  "158f47a41731885bccb6aa2ba6225fc143d5137dfb78befd926d3ea9f5b713c0": {
   "country": "",
   "fails": 1,
@@ -2182,11 +2110,11 @@
  "1598ae2aeac0e51c6b5c22422cd520105d4c545526d9b5f747ba26fd6f5df26f": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 2125,
+  "latency_ms": 952,
   "link": "hy2://92bd8c68-6434-11ee-b644-f23c91cfbbc9@211220a2-tpneo0-u7lsyt-1khwf.hk3.hyhuawei.com:443?sni=211220a2-tpneo0-u7lsyt-1khwf.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308668.8,
-  "ts": 1796308668.8
+  "ok_ts": 1796313329.1,
+  "ts": 1796313329.1
  },
  "1598bef28321f9fcde9dfd7e3f4d4a568b0c037f556189f2c4de1f5bc0abdaa5": {
   "country": "",
@@ -2320,14 +2248,6 @@
   "link": "vless://bf20cf5a-30c1-4022-9bcb-ba798ad51531@ip13.shabkhosh.sbs:443?sni=wallweb7.pages.dev&type=ws&host=wallweb7.pages.dev&path=/fp=chrome&security=tls#104.17.147.22%20-%20By%20q31r",
   "ok": false,
   "ts": 1796236591.9
- },
- "16a54ec19247a6c1f90d06fa9577e1bab462ca92fb4b7fcd2812f724bc43e79c": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://58cdc3b0-6ea8-000c-9329-6b93919b6d7d@edge-ru3.dataload-cdn.ru:443?encryption=none&flow=xtls-rprx-vision&headerType=none&pbk=3Ah0evSg4EGH8hknXfH7C1mhPsMown5yTyQtq5oKw1k&security=reality&sid=3cb5fdc94a98e1e6&sni=eh.vk.ru&type=tcp&fp=firefox#%F0%9F%87%A6%F0%9F%87%B2%20Armenia%20%5B%2ACIDR%5D",
-  "ok": false,
-  "ts": 1796225959.0
  },
  "16a84311f6638727d5c73d89d1433be188a5eef53b6340036b2dd7d2ed02e540": {
   "country": "",
@@ -2642,12 +2562,12 @@
  },
  "189fb2cec7734edf8be2e04e4bc8635296b351e8e79242fd5e092ec353d10844": {
   "country": "HK",
-  "fails": 1,
-  "latency_ms": 3046,
-  "link": "hysteria2://alvin9999.com@42.200.173.148:34567?sni=quick.634570.xyz#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
+  "fails": 0,
+  "latency_ms": 2887,
+  "link": "hysteria2://alvin9999.com@42.200.173.148:34567?sni=quick.634570.xyz#%F0%9F%87%AD%F0%9F%87%B0%20%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9630",
   "ok": true,
-  "ok_ts": 1796302774.1,
-  "ts": 1796308588.4
+  "ok_ts": 1796313334.0,
+  "ts": 1796313334.0
  },
  "18bac3891ba6ec3675197633a24710d53c3205e885d827cc2ef878d02c53b2ae": {
   "country": "",
@@ -2760,11 +2680,11 @@
  "19dd1016421eb5d2cda06ebaa9ec7e114127bfccfc975c080a12c66bf1b9aaaa": {
   "country": "FI",
   "fails": 0,
-  "latency_ms": 3447,
+  "latency_ms": 1567,
   "link": "vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@104.20.0.89:2053?encryption=none&host=farsnewsir.pages.dev&security=tls&sni=farsnewsir.pages.dev&type=ws&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%232264%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308578.7,
-  "ts": 1796308578.7
+  "ok_ts": 1796313305.8,
+  "ts": 1796313305.8
  },
  "19dddcce8522125e2b9a13afb8ee205da2c216843f143390f06c129812578a17": {
   "country": "",
@@ -2804,12 +2724,12 @@
  },
  "1a1984a314085e7b90f585cb082cf1e7a3c9a996953b11d9717bdab8fe35a8e0": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": 2717,
   "link": "vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@bdc5a0t.lt5.h1clayd.shop:443?encryption=none&headerType=none&pbk=I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo&security=reality&sid=0b7a02ad3ef5b4e3&sni=bdc5a0t.lt5.h1clayd.shop&type=tcp&fp=random#%F0%9F%87%B1%F0%9F%87%B9%20Lithuania%20%5B%2ACIDR%5D",
-  "ok": true,
+  "ok": false,
   "ok_ts": 1796302605.8,
-  "ts": 1796308581.1
+  "ts": 1796313345.5
  },
  "1a1b59c5abf0b830af589f7a9101c989ff874089f02157ed2bbb2939953631d2": {
   "country": "",
@@ -2909,14 +2829,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796312188.2
- },
- "1b3b77e1183be44e80ed3055c873a5f6cef270b46d1c39589bf486f5830fe11d": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://881ae950-6a86-491e-aa90-7087d243637c@45.145.56.134:443?encryption=none&fp=firefox&security=tls&sni=de5.omgcloud.ru&type=grpc#%F0%9F%87%B8%F0%9F%87%A8%20Seychelles%20-%2045.145.56.134%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796226103.9
  },
  "1b5aad006d99026636b8cc2a3e0f85b25c2ba6fadf7af992dd643c449ac89ee3": {
   "country": "",
@@ -3160,12 +3072,12 @@
  },
  "1e1a239187a25ce46d4625b2037e8863dcadc5360e32ae3528db8d8262a9f41a": {
   "country": "JP",
-  "fails": 1,
-  "latency_ms": 5608,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.24.31.89:443?security=tls&type=ws&path=%2Ftyxyws&host=jp3.yohototo.top&packetEncoding=xudp&sni=jp3.yohototo.top&fp=qq#104.24.31.89%20-%20By%20q31r",
+  "fails": 0,
+  "latency_ms": 5003,
+  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.24.31.89:443?security=tls&type=ws&path=%2Ftyxyws&host=jp3.yohototo.top&packetEncoding=xudp&sni=jp3.yohototo.top&fp=qq#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9646",
   "ok": true,
-  "ok_ts": 1796302689.7,
-  "ts": 1796308581.0
+  "ok_ts": 1796313336.2,
+  "ts": 1796313336.2
  },
  "1e1bfd967f91b70dfa6b41bb2ac53771d209297bf64f01cd172961c344e0888b": {
   "country": "",
@@ -3336,14 +3248,6 @@
   "ok_ts": 0.0,
   "ts": 1796306252.6
  },
- "2079c2e03f0336d3b9793e3030f66751d4e36a45f9095552255a18ef1db4bbbe": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://cda7d564-b554-4a44-8007-c341284893ef@xray1-direct-mci1-fs-ce.freesocks.work:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=dl.google.com&fp=chrome&pbk=7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%2023.191.200.206%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225879.4
- },
  "2095a1f5a884dda0c5b29f3142ffca5014685b6889ee0f9f56f8813422ac8fd5": {
   "country": "",
   "fails": 1,
@@ -3370,14 +3274,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796304927.3
- },
- "210cde00e4dc47af173cfdf9b369d7f982e245a0f22d6e81427ae51b8a8cedf4": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "hysteria2://58cdc3b0-6ea8-4995-9329-6b93919b6d7d@edge-ru8.dataload-cdn.ru:8445?sni=edge-ru8.dataload-cdn.ru&security=tls#Бесплатный VPN tg:VLESSFORU 🇷🇺%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225963.9
  },
  "211d301d94d71412cf1aec13f06a3d92944b2091a17a58fb273bdac57fefc218": {
   "country": "",
@@ -3664,14 +3560,6 @@
   "ok": false,
   "ts": 1796236562.2
  },
- "243cbcdb7777d6af01b1700bafea75b9caaac92cb1c113528ca81bf6d4185df2": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://57f7772d-f5d6-4d8f-992d-5fa5e0d6da55@193.188.21.253:10444?encryption=none&flow=xtls-rprx-vision&pbk=0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo&security=reality&sid=8debcf36f1cc69ff&sni=video.yandex.ru&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%232010%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225975.3
- },
  "245f4deab29ac4268b68fc8dfad0e75083d38edeac89e7edc4db541ea6ceaa03": {
   "country": "",
   "fails": 1,
@@ -3907,11 +3795,11 @@
  "26b9f846d492d1f3f480c93840800d0cd3f6ddfbc0508e2e9399245a718be4dd": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 489,
+  "latency_ms": 869,
   "link": "hysteria2://203d1d64-3313-11ed-bb74-f23c9164ca5d@42895e4c-tpneo0-trpvht-1ey07.hk3.hyhuawei.com:443?sni=42895e4c-tpneo0-trpvht-1ey07.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308631.4,
-  "ts": 1796308631.4
+  "ok_ts": 1796313318.7,
+  "ts": 1796313318.7
  },
  "26bd931defeb6277f973f4a269b9e53174c9f6f78eaa50dacaaac9341cc15e8d": {
   "country": "",
@@ -4084,14 +3972,6 @@
   "ok_ts": 0.0,
   "ts": 1796308679.0
  },
- "283832954a5341e45a042080c2a0089a9f04eef42f38f2c585957692fb45bbab": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@162.159.130.234:443?host=vp19.1145678.xyz&path=%2Fimages%2Fclassify%2Fdh&security=tls&sni=vp19.1145678.xyz&type=ws#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%20162.159.130.234%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225940.9
- },
  "284d2883b9dbfeebc13cfe5895053a67c046a6c192e4e1aac0d09996c3a7f98f": {
   "country": "",
   "fails": 1,
@@ -4166,12 +4046,12 @@
  },
  "28fc6caba2be1135e35a54ab484a9a853f313073ce4d3fdb13617af165fb8672": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": 5779,
   "link": "vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@bdc5a0t.lt5.h1clayd.shop:443?type=raw&security=reality&fp=firefox&pbk=I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo&sid=0b7a02ad3ef5b4e3&sni=bdc5a0t.lt5.h1clayd.shop#%F0%9F%87%B1%F0%9F%87%B9%20Lithuania%20%5B%2ACIDR%5D",
-  "ok": true,
+  "ok": false,
   "ok_ts": 1796302835.6,
-  "ts": 1796308587.6
+  "ts": 1796313348.6
  },
  "29044719e0202cba95b040bbf21542b984d0f2278098bdb15f5deb80c4704470": {
   "country": "",
@@ -4618,12 +4498,12 @@
  },
  "2d6339790bedb016d08c97a4c76ab5e8b7cd30981c3baa53f2c8eda25d46f304": {
   "country": "PL",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 824,
   "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.144:443?encryption=none&security=tls&sni=zwykymhwhmmdddekki.fcloudservices.site&alpn=h2%2C&fp=firefox&type=tcp&headerType=none#%F0%9F%87%AB%F0%9F%87%AE%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96121",
   "ok": true,
   "ok_ts": 1796308568.5,
-  "ts": 1796308568.5
+  "ts": 1796313315.0
  },
  "2d66250ef4e7d3f9c292bc200d601f003c26c84d290949b59257671360b4f2a3": {
   "country": "",
@@ -4672,12 +4552,12 @@
  },
  "2dda9365d71019a9dc0ff8419423a378f9b7393f1977465456251f797b290b7f": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": 2049,
   "link": "vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@bdc5a0t.lt5.h1clayd.shop:443?encryption=none&headerType=none&pbk=I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo&security=reality&sid=0b7a02ad3ef5b4e3&sni=bdc5a0t.lt5.h1clayd.shop&type=tcp&fp=ios#%F0%9F%87%B1%F0%9F%87%B9%20Lithuania%20%5B%2ACIDR%5D%20t.me%2Frjsxrd",
-  "ok": true,
+  "ok": false,
   "ok_ts": 1796302691.3,
-  "ts": 1796308581.0
+  "ts": 1796313345.0
  },
  "2de3eb326011e59bbaf4e1e4159266facdf97caa08404c19903537f9bcee48e0": {
   "country": "",
@@ -4749,14 +4629,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302493.3
- },
- "2e2d2ee6397911cb741658daa3752c9035a404004f561d874b0510de0d207e5b": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://cc7e05d4-33de-4fc5-862b-391484e5ae28@79.182.58.170:443?encryption=none&flow=xtls-rprx-vision&pbk=PrRVlkkbXfTg7j4AzXrdVvkrqqKL7K3CLTRc27Jmrws&security=reality&sid=95c9f24dd9ad36d3&sni=c46805t.ee3.h1clayd.click&type=tcp&fp=ios#Бесплатный VPN tg:VLESSFORU 🇪🇪%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225954.2
  },
  "2e3950251863c1787c4686c85f637e96f7238a0ac2bf95375d42b49a8717ebad": {
   "country": "",
@@ -5118,12 +4990,12 @@
  },
  "323332b1396dc83285b6f615145e95cfa450db52adc5d748ac21af93066a1bc7": {
   "country": "FI",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 136,
   "link": "vless://a7c34591-cc3c-49fb-a270-6f4ef8e12de3@144.31.119.115:4443?security=reality&flow=xtls-rprx-vision&sni=bobaibiba.site&fp=chrome&pbk=s4PV1QA4WKqHma7AKJDTzzv5fJLg3b2BtmPVdk_0Qyg&sid=b6e0c5d0f2d5f45d#%F0%9F%87%AB%F0%9F%87%AE%20Finland%20-%20144.31.119.115%20-%20By%20q31r",
   "ok": true,
   "ok_ts": 1796308566.3,
-  "ts": 1796308566.3
+  "ts": 1796313314.0
  },
  "324e43e3feea89bf86e45eed84937002abba90d642ffaa83434256a8d48467df": {
   "country": "",
@@ -5160,14 +5032,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306231.8
- },
- "327612592954f8e01b60603907d536737b52fdbbd3d7b5252e48919dd78302d6": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://7bbb1f00-9445-4d05-98e4-e885b6627df5@84.245.18.199:26630?encryption=none&flow=xtls-rprx-vision&fp=firefox&security=tls&sni=nl2g.klen.team&type=tcp#🇳🇱 Нидерланды 31 RoyaleHosting BV%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225943.8
  },
  "328f40c9ed84ef27adc55accb1155adaa82652f1d99c55746f4bd6c5ea3e875d": {
   "country": "",
@@ -5248,14 +5112,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306644.3
- },
- "3309f22f461972d1635ee88e7b3a7b238a38191110cc6208fe2e36a70e058f5b": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://213224a4-6cd1-b7f4-8bbc-4f50e5ed847b@13.140.74.242:443?security=tls&sni=xray-ikmqcro3-rapid-river-6.cloady.io&type=ws&host=xray-ikmqcro3-rapid-river-6.cloady.io&path=%2Fc54a815e676d9acc&allowInsecure=0#%F0%9F%87%AE%F0%9F%87%B3%20India%20-%2013.140.74.242%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225852.3
  },
  "330a4b525546fbc5f7238689277758e924f4644da66e4e56426bf4482398c445": {
   "country": "",
@@ -5373,14 +5229,6 @@
   "ok_ts": 0.0,
   "ts": 1796303219.5
  },
- "34d645f5a8c9e70891bf473ecb5ec28f9e679a9f2b45b090fe6c7464c43dfa74": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.103:23576?security=reality&encryption=none&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=fuck.rkn&sid=01#🇳🇱 157 - NL - VLESS/REALITY/PBK/SID/VISION/UTLS - 23576",
-  "ok": false,
-  "ts": 1796225904.3
- },
  "35207cffd7a30f2bebcf315d63f3517cf622cb9d4ac2598bb2317f0cee2f4345": {
   "country": "",
   "fails": 1,
@@ -5408,14 +5256,6 @@
   "ok_ts": 0.0,
   "ts": 1796306704.1
  },
- "356d9f6559234a8e7a72f358e0be28eac635a062f4a46813c9b5e8c5fe7cb337": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@38.207.178.173:2087?headerType=none&host=jp3.yohototo.top&path=%2Ftyxyws&security=tls&sni=jp3.yohototo.top&type=ws&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231739%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226115.3
- },
  "356fa1508ce583cc1a4edec7aa4cbe433daec0cff1533d6226c815061b218562": {
   "country": "",
   "fails": 1,
@@ -5441,14 +5281,6 @@
   "link": "vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@lesson12.schoolpizorbz.xyz:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=lesson12.schoolpizorbz.xyz&fp=edge&pbk=pFmgbfd2eUSmge-8f0dF7Yjo8OFaZWuZ3UWC7EXjwmg&sid=ae3cdc4eca7374a8&type=tcp&headerType=none#%F0%9F%87%AB%F0%9F%87%AE%20Finland%20-%2031.76.8.195%20-%20By%20q31r",
   "ok": false,
   "ts": 1796240229.9
- },
- "358e375e3a843b861774a93ddb46815c589c5199fc3d83f2d9d248f066a3fb6f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.20:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&type=tcp&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231587%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225903.4
  },
  "35adbff54f1d12dbedb0d7409491bce238db0b72b65e13bc4f6099a69270d04f": {
   "country": "",
@@ -5512,14 +5344,6 @@
   "ok_ts": 0.0,
   "ts": 1796306224.2
  },
- "362bed321b0b45d0f6d9f4af88955f548b19656e4e7acade61c555de44da3346": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@162.159.130.234:2083?security=tls&sni=vp25.1145678.xyz&type=ws&host=vp25.1145678.xyz&path=%2Fcomics%2Fads%2Fthread&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%20162.159.130.234%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225936.6
- },
  "3636d2b499510cbfe1b89ace9fd112343edfdfd2d5fe732ac13d0a5c65f2b0ec": {
   "country": "",
   "fails": 1,
@@ -5564,14 +5388,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302308.8
- },
- "36ec191ba12a5e0ab6c7dd39203e7a4023b6fd277103ce5a6162e763aae5e547": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@717252g.nl8.h1clayd.click:443?security=reality&type=grpc&sni=717252g.nl8.h1clayd.click&fp=random&pbk=PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU&sid=d3bd772514c87d28&serviceName=204adda7e3da#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%20%5B%2ACIDR%5D",
-  "ok": false,
-  "ts": 1796225956.7
  },
  "37228d8e5aee93e257be4a40e23654b1ebff3b68f8cb48f89fb1d53633e3be84": {
   "country": "",
@@ -5689,14 +5505,6 @@
   "ok_ts": 0.0,
   "ts": 1796303106.9
  },
- "387275415f4ff80c8e059a6a5a47860919d0e44833c595d39e57575abe4ddd06": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://89424034-d8de-4173-98b6-ef0a85b8c98f@f3bca5t.se5.h1clayd.shop:443?encryption=none&pbk=-3k0Z06HvmiT66CZAqOuJU30Bedk3FPppb8RscbnCFo&security=reality&sid=7a1d77c38b46e553&sni=f3bca5t.se5.h1clayd.shop&spx=%2F&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%233298%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225810.2
- },
  "38837dcfbaa30324fe867ada6354cfd53cf85368727fb56f8370be37f5fea6ad": {
   "country": "",
   "fails": 1,
@@ -5718,11 +5526,11 @@
  "389beb6afb0a3e157bdc45a905c8af604a30ea4650ea5968041bbf3acd0dfbbc": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 428,
+  "latency_ms": 2099,
   "link": "hysteria2://19dd9c70-e4a5-11ed-8347-f23c9164ca5d@0c808228-tpneo0-tug19l-1go3q.hk3.hyhuawei.com:443?sni=0c808228-tpneo0-tug19l-1go3q.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308625.9,
-  "ts": 1796308625.9
+  "ok_ts": 1796313317.6,
+  "ts": 1796313317.6
  },
  "38da41176e9eca79aaf1ecd2b380555901491ec82964278603bf87838e99c94e": {
   "country": "",
@@ -5786,22 +5594,22 @@
   "ts": 1796236602.0
  },
  "398b89d01d740c8ff0af491c6f28654736c202b1f23bcfa68d6107f8afe17954": {
-  "country": "FI",
+  "country": "PL",
   "fails": 0,
-  "latency_ms": 1119,
-  "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.135:443?encryption=none&security=tls&sni=hhilnutrflfrukmlno.fcloudservices.site&alpn=h2%2Chttp%2F1.1&fp=firefox&type=tcp#%F0%9F%87%AB%F0%9F%87%AE%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%965",
+  "latency_ms": 639,
+  "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.135:443?encryption=none&security=tls&sni=hhilnutrflfrukmlno.fcloudservices.site&alpn=h2%2Chttp%2F1.1&fp=firefox&type=tcp#%F0%9F%87%AB%F0%9F%87%AE%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%964",
   "ok": true,
-  "ok_ts": 1796308568.4,
-  "ts": 1796308568.4
+  "ok_ts": 1796313303.6,
+  "ts": 1796313303.6
  },
  "39b6c8710611192938bd351d18e37f034c3ebcf4f7e2b283297332101ed4c628": {
   "country": "FR",
   "fails": 0,
-  "latency_ms": 5286,
+  "latency_ms": 5312,
   "link": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@edge.bookmai.com:443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=mother-earth.fyi#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20-%20153.52.84.241%20-%20By%20q31r",
   "ok": true,
-  "ok_ts": 1796308580.2,
-  "ts": 1796308580.2
+  "ok_ts": 1796313309.1,
+  "ts": 1796313309.1
  },
  "39d8c6baa3325b89216691c439e841bc170dbc48c4adb7f7cc065fc28bc96ba2": {
   "country": "",
@@ -5856,14 +5664,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306623.2
- },
- "3abda78de5ebfc9de6373851dcd19d45bc0a29fae81d768b85634027b757f3b8": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://6db92821-d309-479c-ab6c-fc55ab43261e@94.139.245.218:443?flow=xtls-rprx-vision&security=reality&sni=de3.stich.my&fp=firefox&pbk=Y07ggJqQKTBrqbeLvMqqX2FwR4bsYaC16qtMA1x4QhU&sid=305321c34191f1f3&encryption=none&type=tcp#🇩🇪 [WL] Сервер 101",
-  "ok": false,
-  "ts": 1796225971.7
  },
  "3ac73ca6a4dbb7304faad7d4fc085efe41969e6e7715ef60e78da80416a3c679": {
   "country": "",
@@ -5972,14 +5772,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306921.7
- },
- "3bf94ab83c406a8141ac7688f4a78a821895259357e8e967c7c1b983c9a1736e": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://ba52cc43-700d-4040-9444-29214c98e6e0@213.176.92.168:10444?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=video.yandex.ru&fp=firefox&pbk=0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo&sid=8debcf36f1cc69ff&spx=%2F#%F0%9F%87%AC%F0%9F%87%A7%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%E2%80%94%20London",
-  "ok": false,
-  "ts": 1796225913.8
  },
  "3c005171d835f53655cbbe036803830102e1671617274f21eac556bd64fb5743": {
   "country": "",
@@ -6159,14 +5951,6 @@
   "ok_ts": 0.0,
   "ts": 1796306629.3
  },
- "3d9fa37091d0e62eb742cdb5427897a5a5cf40c0887bd25ffe03c9423cfd276a": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://7e5e965f-8268-4ec2-87a6-4387152e11c3@uk.fusetea.ir:1001?encryption=none&headerType=none&pbk=HJyqV1zGKZdejNpPvIy_3C3fB7OcVbynjk76p6tuNwg&security=reality&sid=e7f0663d899bb67f&sni=app.stiga.com&type=tcp&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%233039%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225833.0
- },
  "3dcd913c92d1c2cf0b01b73486267775ef921f00560495acefb0651c6fc5545b": {
   "country": "",
   "fails": 1,
@@ -6345,14 +6129,6 @@
   "ok_ts": 0.0,
   "ts": 1796306440.6
  },
- "3f1eb13cb52751c26684a59b7116ebb88ca7288a4d8b7177510e9717f2b00846": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.206:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231554%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225884.4
- },
  "3f44bae6b117fe50d2592cad13677009ff1110afdbca61b02b5952734ff309ef": {
   "country": "",
   "fails": 1,
@@ -6401,11 +6177,11 @@
  "3f609752356fdf3804ac2e4249c0a3663e8a21837a7b14fb5d5783873a949318": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1725,
+  "latency_ms": 2461,
   "link": "hysteria2://a2313fba-74a6-11ed-a8bf-f23c91cfbbc9@31cde195-tpneo0-trg4wh-z65w.hk3.hyhuawei.com:443?sni=31cde195-tpneo0-trg4wh-z65w.hk3.hyhuawei.com#%F0%9F%87%AD%F0%9F%87%B0%20%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9612",
   "ok": true,
-  "ok_ts": 1796308652.0,
-  "ts": 1796308652.0
+  "ok_ts": 1796313329.6,
+  "ts": 1796313329.6
  },
  "3f6d94073263e253213243c108a9cf5cbeb5019999c9dc7245d64adc25b78951": {
   "country": "",
@@ -6436,11 +6212,11 @@
  "3fe8550b7f55c1b54894fc6a4a6028d206358b8b186693e40a3812d700b6bfc8": {
   "country": "JP",
   "fails": 0,
-  "latency_ms": 3363,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.24.0.1:443?host=jp3.yohototo.top&path=%2Ftyxyws&security=tls&sni=jp3.yohototo.top&type=ws#104.24.0.1%20-%20By%20q31r",
+  "latency_ms": 3510,
+  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.24.0.1:443?host=jp3.yohototo.top&path=%2Ftyxyws&security=tls&sni=jp3.yohototo.top&type=ws#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9641",
   "ok": true,
-  "ok_ts": 1796308582.8,
-  "ts": 1796308582.8
+  "ok_ts": 1796313311.4,
+  "ts": 1796313311.4
  },
  "40371fbd1d1d0e112dcb2c3d7a7e4d0eeb06c551bacbbdd3b79c91bb2301f67f": {
   "country": "",
@@ -6525,11 +6301,11 @@
  "40ad076f8bdac37f396144283cdf5d2263dc0b27ac7f3b188e958cc9066fbb00": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 386,
+  "latency_ms": 2912,
   "link": "hysteria2://94d40708-8273-11ea-8fc9-f23c913c8d2b@47a72acf-tpneo0-tqgoxo-mv7m.hk3.hyhuawei.com:443?sni=47a72acf-tpneo0-tqgoxo-mv7m.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308624.7,
-  "ts": 1796308624.7
+  "ok_ts": 1796313316.6,
+  "ts": 1796313316.6
  },
  "40bf5c465808e8e9e36a228d09cabadc0a84fd3817fa7379770e44ab6761d76e": {
   "country": "",
@@ -6561,11 +6337,11 @@
  "4104283ca89eabdd67d2c1924de5d4e903d8fb05c61d241cbb3a713b9f84e7fd": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 442,
+  "latency_ms": 1596,
   "link": "hysteria2://88f6e3c4-1d01-11ef-812c-f23c91cfbbc9@39c48c32-tlsio0-trdynx-1rk9y.hk3.hyhuawei.com:443?sni=39c48c32-tlsio0-trdynx-1rk9y.hk3.hyhuawei.com#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%237978%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308602.5,
-  "ts": 1796308602.5
+  "ok_ts": 1796313317.1,
+  "ts": 1796313317.1
  },
  "410d0bf9943dbfad3ed8c6172c89e56cbe6aa0621b7c6c22bbf4b2a1e9441c2b": {
   "country": "",
@@ -6610,14 +6386,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306838.9
- },
- "4179d1975b040859adf67fc4d241adb65325024693080ddfe899532c54de2c8d": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://5445f463-c444-47f7-aeb6-9800b6f89715@40.233.14.223:61263?security=reality&type=tcp&sni=www.cloudflare.com&fp=chrome&flow=xtls-rprx-vision&sid=1f2519bb96e5589c&pbk=U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU#%F0%9F%87%B2%F0%9F%87%BD%20Mexico%20-%2040.233.14.223%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796226100.6
  },
  "417be1525115a271a88f6ed8afbef99757b592f4e924d59a27826eac64fd5259": {
   "country": "",
@@ -6819,11 +6587,11 @@
  "442dce3e37920d0cff13ac564bc8f6a2178bee8f65d33c0b2e3be1f49e3ba308": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 627,
+  "latency_ms": 433,
   "link": "hysteria2://e3fdbd22-8c17-11ee-ace4-f23c913c8d2b@63374f23-tpneo0-tphxte-1h5u7.hk3.hyhuawei.com:443?sni=63374f23-tpneo0-tphxte-1h5u7.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308626.2,
-  "ts": 1796308626.2
+  "ok_ts": 1796313319.6,
+  "ts": 1796313319.6
  },
  "442ed78ada1c5a0348620e0fef59523d67771342414ee179de6bb695b116fe01": {
   "country": "",
@@ -6860,14 +6628,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302760.4
- },
- "44d80410457426b9d64516765af48414d1682b30f6b592d07175b77f4b9f0b5f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://f83fd704-d014-458b-8b52-0fd015309add@tpaa.sublinkplas.ir:12190?security=reality&encryption=none&pbk=33hVTwP-1rQYG0F92oXJ-o1zPo4Cc8n2Uml_i9tv6XM&headerType=none&fp=firefox&type=tcp&sni=delivery.mp.microsoft.com&sid=aa74a7a98e86f2ed#🇸🇪 504 - SE - VLESS/REALITY/PBK/SID/UTLS - 12190",
-  "ok": false,
-  "ts": 1796225805.5
  },
  "44dc5d5ebc4e13b92b265a42efdc6511f61e012cfb0c22e60ac089847be45705": {
   "country": "DE",
@@ -7209,22 +6969,14 @@
   "ok_ts": 0.0,
   "ts": 1796306656.7
  },
- "47be6fe42479363dbaf34be7750f88424d956fba777cb230a94adf13c6efb846": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.29:23576?encryption=none&flow=xtls-rprx-vision&headerType=none&host=v2rayNplus-v2rayNplus-v2rayNplus&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp&fp=ios#%F0%9F%87%AA%F0%9F%87%BA%20AetrisVPN%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225907.6
- },
  "47bf124e57f41c6c9f74037083823fca17a794ce4cc91508def31586d1f912fb": {
   "country": "FR",
   "fails": 0,
-  "latency_ms": 5342,
-  "link": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@edge.bookmai.com:443?encryption=none&flow=xtls-rprx-vision&headerType=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&security=reality&sni=mother-earth.fyi&type=tcp&fp=ios#%F0%9F%87%AA%F0%9F%87%BA%20AetrisVPN%20t.me%2Frjsxrd",
+  "latency_ms": 5313,
+  "link": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@edge.bookmai.com:443/?encryption=none&flow=xtls-rprx-vision&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&security=reality&sid=&sni=mother-earth.fyi&type=tcp&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%23511%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308574.6,
-  "ts": 1796308574.6
+  "ok_ts": 1796313308.3,
+  "ts": 1796313308.3
  },
  "47d09343cc3b2b46bcbc54a738bc51785f935d835ad74f9dadcb959c3d7f5d36": {
   "country": "",
@@ -7463,11 +7215,11 @@
  "4a6474223193bccbe113a413b87a40564ebea8cc3e76805c2099928059dc0e36": {
   "country": "US",
   "fails": 0,
-  "latency_ms": 4726,
-  "link": "vless://8b10a8a5-3761-4e56-ada9-f1b989c47fde@104.21.28.121:443?encryption=none&fp=firefox&host=3.66-02.kdns.fr&path=/75ORQgNr6jZIslIsSj&security=tls&sni=3.66-02.kdns.fr&type=httpupgrade#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9647",
+  "latency_ms": 1527,
+  "link": "vless://8b10a8a5-3761-4e56-ada9-f1b989c47fde@104.21.28.121:443?encryption=none&fp=firefox&host=3.66-02.kdns.fr&path=/75ORQgNr6jZIslIsSj&security=tls&sni=3.66-02.kdns.fr&type=httpupgrade#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9632",
   "ok": true,
-  "ok_ts": 1796308586.2,
-  "ts": 1796308586.2
+  "ok_ts": 1796313332.5,
+  "ts": 1796313332.5
  },
  "4a81f8b625274165f4e80089d10b8d8701862900539ee3749aeb0c2601316fc4": {
   "country": "",
@@ -7736,14 +7488,6 @@
   "ok_ts": 0.0,
   "ts": 1796302409.9
  },
- "4c6a374fe083d0583af4403608a964ed95788a54a4606a24c08eefffa9b7cdbf": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@38.91.101.135:52014?flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%232396%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225874.0
- },
  "4c6f8b46672dca7081a6e91cfd6383b8f2d13ff3d4c54a0c914c4e70ef4a8197": {
   "country": "",
   "fails": 1,
@@ -7818,11 +7562,11 @@
  "4cd7b9e730dde0d50e4e348c573e6c9c792ce3d6f788dbf271fd8eaf06be87c5": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 399,
+  "latency_ms": 3491,
   "link": "hysteria2://88f6e3c4-1d01-11ef-812c-f23c91cfbbc9@065903d9-tpneo0-trdynx-1rk9y.hk3.hyhuawei.com:443?sni=065903d9-tpneo0-trdynx-1rk9y.hk3.hyhuawei.com#%F0%9F%87%AD%F0%9F%87%B0%20%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96199",
   "ok": true,
-  "ok_ts": 1796308665.6,
-  "ts": 1796308665.6
+  "ok_ts": 1796313318.2,
+  "ts": 1796313318.2
  },
  "4cfcb88447c55dc70990d266bf56f1c8d56ab03b140e90a221fcfab9c93d65b8": {
   "country": "",
@@ -7871,11 +7615,11 @@
  "4d6362c0cf6b5d71929a647d622a3d1d5b228e6bdfc4dec178a9b98d94ead52c": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 5793,
+  "latency_ms": 1665,
   "link": "hysteria2://af7ddbb2-3567-11ec-bd7c-f23c913c8d2b@52ce849f-tpneo0-u1q5od-t6fv.hk3.hyhuawei.com:443?sni=52ce849f-tpneo0-u1q5od-t6fv.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308630.8,
-  "ts": 1796308630.8
+  "ok_ts": 1796313337.4,
+  "ts": 1796313337.4
  },
  "4d666c20cc84dfb8d8ea6666bcbe307a8c777ae9a014ab606ffc37f86e124c14": {
   "country": "",
@@ -8198,14 +7942,6 @@
   "ok_ts": 1796241217.2,
   "ts": 1796308640.3
  },
- "4fbb2637411783a6d6281c54eff901d34f10e778003982b3d98cc3c3cded8912": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.21.0.87:443?encryption=none&security=tls&sni=jp3.yohototo.top&fp=chrome&type=ws&host=jp3.yohototo.top&path=%2Ftyxyws#104.21.0.87%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796226117.9
- },
  "4fcea7cfefa0231186988c8e02f2a7b4bfdc53f0e255567763fd8be8aa108f76": {
   "country": "",
   "fails": 1,
@@ -8231,14 +7967,6 @@
   "ok": false,
   "ok_ts": 1796236577.9,
   "ts": 1796241221.6
- },
- "5020382befb613fe0f2210e3c5eca8ece4178e8de468d6d368a1feff161233c6": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://09cf3270-bf1a-42fd-b70b-4b41a6ca25a3@ru3.jetservaki.fit:443/?type=grpc&encryption=none&flow=&serviceName=grpc&sni=ru3.jetservaki.fit&fp=chrome&security=reality&pbk=nCK1qJAKqZ9B6Rw_Sc-MXjTi4eL0xFj-oJydCPWA2jY&sid=35029f8f54e0a537#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%F0%9F%90%8C",
-  "ok": false,
-  "ts": 1796225897.2
  },
  "502a5c2207c4e165a004ece1d33fc092abfc6e9baa3cb2bb26b97d20ac14f232": {
   "country": "",
@@ -8337,14 +8065,6 @@
   "ok_ts": 0.0,
   "ts": 1796306299.7
  },
- "50e44d825cc57b8298a7cf94e5ac5df225b0c1e1e2d315a9b56cb28e4482091b": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://33d42f6b-da94-4ac3-8eb1-493d5b2ea3a0@213.165.58.176:443?flow=xtls-rprx-vision&security=reality&sni=fn.webfree.icu&fp=firefox&pbk=hRllSmqS51Qaj-QyVKUxaB3NxHXY6yi-eITBeFPqnXQ&sid=825d392c67e4#%F0%9F%87%AB%F0%9F%87%AE%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%7C%20%F0%9F%94%97%20%D0%9A%D0%B0%D1%81%D0%BA%D0%B0%D0%B4%20%5B%23%D0%A0%D0%9A%D0%9F%5D",
-  "ok": false,
-  "ts": 1796225952.3
- },
  "50f75ba51cd2ab952f62795f61091d599cdba97434e7bbe313792a330c13ed6c": {
   "country": "",
   "fails": 1,
@@ -8352,14 +8072,6 @@
   "link": "vless://0bd8c571-79e9-413a-8d82-e59ee8654834@2.27.244.54:443?fp=firefox&security=tls&serviceName=mobile.api.Event&sni=pl4.mediacorp.fyi&type=grpc#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20-%202.27.244.54%20-%20By%20q31r",
   "ok": false,
   "ts": 1796232928.6
- },
- "51288cee9242980ee8dda30197e2e95471d0d54a9723ad3aecc0eb7410b0ddab": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://b3d99426-0dd3-495a-aad7-a2885a0804b6@144.31.243.187:443?encryption=none&flow=xtls-rprx-vision&fp=firefox&headerType=none&pbk=PAqGM0sKOwWkHhhI8UKztzThI1V7o994ZwD6V8qYd0s&security=reality&sid=5823fa569cc01687&sni=70033cc8.con.rasterparcel.tech&type=tcp#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96135",
-  "ok": false,
-  "ts": 1796225975.7
  },
  "5146c509a7ddf2a7b3efb606e31022fcdfecd614a50bb984f717eaec96761e41": {
   "country": "",
@@ -8387,14 +8099,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306378.5
- },
- "51a636bd9b10a88ecb308b307a5cf563e244540094499ad6b53184f0b0ac000d": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@76574ct.nl8.h1clayd.click:443?security=reality&encryption=none&pbk=9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc&headerType=none&fp=chrome&spx=/&type=tcp&sni=76574ct.nl8.h1clayd.click&sid=2ca59bdc5121f921#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20-%2013.141.37.181%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225955.3
  },
  "52134308b45827320be7f7081b9fbe9f755d71911fa450c96508bfebd3e0484a": {
   "country": "",
@@ -8468,14 +8172,6 @@
   "ok_ts": 0.0,
   "ts": 1796304933.5
  },
- "5323411ef4068254469cc20f25a5e07788093318a7e68bca954acae568a02c4d": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://09cf3270-bf1a-42fd-b70b-4b41a6ca25a3@ru3.jetservaki.fit:443?encryption=none&pbk=nCK1qJAKqZ9B6Rw_Sc-MXjTi4eL0xFj-oJydCPWA2jY&security=reality&serviceName=grpc&sid=35029f8f54e0a537&sni=ru3.jetservaki.fit&type=grpc&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%23469%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225897.4
- },
  "53398aa52019967b9e23036c6e071ec4d86d069b2df2d50777ba3471a3a5f8cd": {
   "country": "",
   "fails": 1,
@@ -8506,11 +8202,11 @@
  "537ef65089f2cf0059e63ba00d687d942c75613ee0156a5b14de4e58e53abc37": {
   "country": "",
   "fails": 0,
-  "latency_ms": 3478,
+  "latency_ms": 3684,
   "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTptWFVsQWIya2VrdFBuczBUaGJDUG1B@sg.sth-outline.giize.com:1081#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%20-%20172.237.89.98%20-%20By%20q31r",
   "ok": true,
-  "ok_ts": 1796308597.5,
-  "ts": 1796308597.5
+  "ok_ts": 1796313312.7,
+  "ts": 1796313312.7
  },
  "5380fe0b9534160ef70e032093ad1f0884a3854add4092dd2a2e52b89c9982ef": {
   "country": "",
@@ -8592,14 +8288,6 @@
   "ok_ts": 0.0,
   "ts": 1796308540.9
  },
- "541dc65869d7eb337c20501513c7de966b6484382bd798cde344c3b3c09a9da0": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.93:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&type=tcp&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231632%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226110.6
- },
  "543ef1521ed9a94b1a05800fa627d0812a849b797cb965955253b3ba1c03e99f": {
   "country": "HK",
   "fails": 2,
@@ -8644,14 +8332,6 @@
   "ok_ts": 0.0,
   "ts": 1796302706.9
  },
- "54a4aca05e14a2d88de3ee0756f44f6ab06c0293dce32dde799e1a8b9a34d874": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://33d42f6b-da94-4ac3-8eb1-493d5b2ea3a0@213.165.58.176:443?encryption=none&flow=xtls-rprx-vision&pbk=hRllSmqS51Qaj-QyVKUxaB3NxHXY6yi-eITBeFPqnXQ&security=reality&sid=825d392c67e4&sni=fn.webfree.icu&type=tcp&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231113%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225952.0
- },
  "54a5663082eed383cb0fc43e3c903ce5806de1e7000e4dc8823bbfc605571128": {
   "country": "",
   "fails": 1,
@@ -8682,11 +8362,11 @@
  "54f7523221e0df8de541aaafbcdd5f5be79b9a7eb16c0c9e660951f5ae2be437": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1415,
+  "latency_ms": 846,
   "link": "hysteria2://19dd9c70-e4a5-11ed-8347-f23c9164ca5d@24f1571a-tmm5c0-tug19l-1go3q.hk3.hyhuawei.com:443#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%237815%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308645.1,
-  "ts": 1796308645.1
+  "ok_ts": 1796313324.9,
+  "ts": 1796313324.9
  },
  "55061659688a23ecc82938fadad37594d2312098fc3c9097d305b0dfe3ba0b27": {
   "country": "",
@@ -8768,14 +8448,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796303137.9
- },
- "559149292008d886ab387c74d4f8593732a630810a7e7d23f2bd981f44537b0a": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://51a0af77-a60c-4d9b-81a4-f50e1b38d90b@104.26.6.109:2053?headerType=none&host=pilot4f8f.pages.dev&path=%2Ffp%3Dchrome&security=tls&sni=pilot4f8f.pages.dev&type=ws&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231832%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225956.8
  },
  "55ae14331fb45f9436ea81368caa52d786f127ef5f339305086ce9927d4ab541": {
   "country": "",
@@ -8956,14 +8628,6 @@
   "ok_ts": 0.0,
   "ts": 1796303077.6
  },
- "57a8f19d980217d9fcd6340d6175ce3c5636e0d44b1a16a34acb4475024af8cc": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.96:23576?encryption=none&flow=xtls-rprx-vision&headerType=none&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&spx=%2FHesarWeb&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231638%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225907.8
- },
  "57ac673e29b9cf03140a1b3d382b816e1c2e18c4c4c249330190213b8483b81d": {
   "country": "",
   "fails": 1,
@@ -9026,14 +8690,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306546.1
- },
- "582c39123f5b58bc68224a53ae3677dc9440157002253bec93a8df5ecbe28b3b": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.103:23576?flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231574%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225907.3
  },
  "584fa25702cb09a64a2d067b5d2c0b37fb4305e8918900a6b56c41eab29059de": {
   "country": "",
@@ -9152,21 +8808,13 @@
   "ts": 1796306379.1
  },
  "59413466f23704ca94eedd52c9168e1e33495f38c22bc284ae1c529255b5f1cc": {
-  "country": "FI",
+  "country": "PL",
   "fails": 0,
-  "latency_ms": 475,
+  "latency_ms": 517,
   "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.136:443?fp=firefox&security=tls&sni=qmhqtjkrnwqriwdqek.fcloudservices.site&type=tcp&encryption=none#%F0%9F%87%B5%F0%9F%87%B1%20%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%962",
   "ok": true,
-  "ok_ts": 1796308569.3,
-  "ts": 1796308569.3
- },
- "59664f1535002ec28ec8517b60c4d57bf1cc116268f8bc699244a22d1c3d8746": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://0876cfec-41c7-4b1d-9e08-a082b735efa9@191.217.218.23:10443?encryption=none&type=tcp&security=reality&sni=renault.fi&fp=safari&pbk=ZtM4WfkqHgqHmJWuUNFvkMFt5-7AT8VfQ5-Qj2EyfiM&sid=68c77ea73558e2da&flow=xtls-rprx-vision#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96124",
-  "ok": false,
-  "ts": 1796225975.5
+  "ok_ts": 1796313303.5,
+  "ts": 1796313303.5
  },
  "598dd1141277aadd2deff02015a17819c5f130ec4815c6435bb96967008b2638": {
   "country": "",
@@ -9203,14 +8851,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796304939.1
- },
- "59e3c872f856b3912a3187b899eaf235f457f64aee95aeb3baa4daada3c76b54": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@196.196.148.227:443?encryption=none&fp=firefox&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&security=reality&sid=5d790b096b251cd7&sni=6d0d3ct.se5.h1clayd.shop&type=tcp#🇸🇪 Швеция 4 Hostup AB%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225809.4
  },
  "59ff277fcab170331d6de69730f202fb24e3614711b8cdae90b341df87f62e12": {
   "country": "",
@@ -9374,14 +9014,6 @@
   "ok_ts": 0.0,
   "ts": 1796306524.1
  },
- "5b793df360ea8d7e0773ce2b38f3e578810e102b7c6eac6be0d30819ffb120c6": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://7e5e965f-8268-4ec2-87a6-4387152e11c3@uk.fusetea.ir:1001?encryption=none&headerType=none&pbk=HJyqV1zGKZdejNpPvIy_3C3fB7OcVbynjk76p6tuNwg&security=reality&sid=e7f0663d899bb67f&sni=app.stiga.com&type=tcp&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%233041%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225853.2
- },
  "5b927a4cb7bf13061bd7a942b03cff1bd9d2d36ee180f471d4af321cf4bce758": {
   "country": "",
   "fails": 1,
@@ -9417,14 +9049,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796304921.0
- },
- "5be48f44fcfbe01ac893ab934b7586720499db94a74c8d31dd58bd935e204458": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://323aa578-bddb-47ed-bdb6-5650ade5825c@172.237.14.142:443?fp=chrome&host=itunes.apple.com&path=%2Fws&pbk=UPeN2wAl3WQKsj-IchFF-81OnbhP1FQJ0EtcBFQn0Ak&security=reality&sid=6093f81a&sni=itunes.apple.com&type=ws#%F0%9F%87%AF%F0%9F%87%B5%20Japan%20-%20172.237.14.142%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796226112.2
  },
  "5be4d027acc7074052402f48f6ef8181ee8a5d14d683cf42f830993dede41e76": {
   "country": "",
@@ -9774,14 +9398,6 @@
   "ok_ts": 0.0,
   "ts": 1796302955.0
  },
- "5f4c0e63961a3b3b396ba16008287378bb9f52092a15cea20f311f4845f42f72": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://814bd064-544d-4255-a070-5705c03f6da9@67.220.73.204:18662?flow=xtls-rprx-vision&pbk=k2hPp0tTW0Da-HK94wYpSCLbuK44LfGqC2MSJIM1Ti0&security=reality&sid=48050fab&sni=www.apple.com&type=tcp&fp=safari#AetrisVPN White list ┃ ✅ SNI: www.apple.com ┃ 🇬🇧 Великобритания%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226126.1
- },
  "5f55bbd557fdffca655acaae0aa33191b57d6e2d5a5c139837e3ab0ad0080a53": {
   "country": "",
   "fails": 1,
@@ -9826,14 +9442,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306657.3
- },
- "5faced9247460616f934491d2499ed987c1a252eebf3e05b514792365a4a5ec7": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://78cb6a50-b257-4c15-a7c8-0ca280d1c013@129.101.104.218:9471?security=tls&sni=media.dotameridian.com&alpn=h2&fp=edge&type=grpc&serviceName=grpc&encryption=none#🇳🇱 [WL] Сервер 124",
-  "ok": false,
-  "ts": 1796225981.1
  },
  "5fb2bbbffd902a715bb8387e23f9d38d094812719f247f5d7b77add4baa0ac50": {
   "country": "",
@@ -10116,14 +9724,6 @@
   "ok_ts": 0.0,
   "ts": 1796302378.7
  },
- "637fd50354ef1a832e2e40fb3b0c65856dd9baf692eab0cdab351b80c2d86cdc": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@38.207.178.173:2087?headerType=none&host=jp3.yohototo.top&path=%2Ftyxyws&security=tls&sni=jp3.yohototo.top&type=ws&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231738%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226124.0
- },
  "6394cc72a77239f208f810a4102fe833f98da1f4f7d8204350b9c48bfc116dc1": {
   "country": "",
   "fails": 1,
@@ -10159,14 +9759,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302640.5
- },
- "63dbbf41d9d3431273d3e66d072a5b862f8f0ffc448c8ac11e3a28bb4af949c7": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://49d0a516-ecf8-4b0f-933f-e7ad19db2636@45.81.33.91:31443?security=tls&sni=balancer.fast1984.io&alpn=h2&fp=ios&type=grpc&serviceName=reserve-grpc#Бесплатный VPN tg:VLESSFORU 🇷🇺%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225980.4
  },
  "63deff4bd1a96bf089e1b3c389f7fd144867a6f3a9674977c543616da3fa0f96": {
   "country": "",
@@ -10621,14 +10213,6 @@
   "ok_ts": 0.0,
   "ts": 1796302568.4
  },
- "682cd17c792d9ff719ec2122f84e561034d18b1809471f0974dcc4817f3b45f3": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://f528295e-4082-47fa-bced-644608100a89@203.98.67.91:443?security=reality&flow=xtls-rprx-vision&fp=firefox&pbk=9F7JxyyP-TNLt0dY2xOB0_34I8W0xXIpFY7rZ7-L0Gg&sid=0a6ba2716a409da6&sni=2.dzen-at.cc#Бесплатный VPN tg:VLESSFORU 🇦🇹%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225845.4
- },
  "683c99ea3c5c9bd16a6f5fca248b7a75cc322a00c2939e08903aecf2ae845d75": {
   "country": "",
   "fails": 1,
@@ -10807,22 +10391,6 @@
   "ok_ts": 0.0,
   "ts": 1796303129.4
  },
- "69f02d85cf6445fa7fa2db9d968e494639a1886c0a69e92a941a525c1e30859c": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://2bd55067-7c40-4a41-b57f-f6ce2bd9421c@87.120.106.21:443?flow=xtls-rprx-vision&security=reality&sni=www.worldoftanks.eu&fp=firefox&pbk=6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20%F0%9F%94%97%20%D0%9A%D0%B0%D1%81%D0%BA%D0%B0%D0%B4%20%5B%23%D0%A0%D0%9A%D0%9F%5D",
-  "ok": false,
-  "ts": 1796225947.4
- },
- "69fa06a3ae32da085a1f1f1442fddb21f23be2d37ebd9dcf16c7d67459785f9f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://c07a5829-7555-48ac-a08a-0799332b32e1@185.18.250.2:443?encryption=none&fp=firefox&host=worker3.kexaxik407.workers.dev&path=%2F&security=tls&sni=worker3.kexaxik407.workers.dev&type=ws#%F0%9F%87%A8%F0%9F%87%AD%20Switzerland%20-%20185.18.250.2%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225976.7
- },
  "6a2a60638907d38551699fbcdb1a9d052700b2a94c38e2d04793141ce25ded05": {
   "country": "",
   "fails": 1,
@@ -10885,14 +10453,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306766.0
- },
- "6b3722bb424d97cc1d6b1f31985b253980295918887d75ef084cbff2c4ac4963": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.217:8080#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9681",
-  "ok": false,
-  "ts": 1796225968.3
  },
  "6b69db3e004b031de34032483984fb6534f777080d7aff645cd8198645f921bb": {
   "country": "",
@@ -11000,13 +10560,13 @@
   "ts": 1796306911.3
  },
  "6c60b48869960357efdebae0b432a02d438baca76083b4e6d5da1d7a107753ec": {
-  "country": "PL",
+  "country": "FI",
   "fails": 0,
-  "latency_ms": 1236,
+  "latency_ms": 451,
   "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.135:443?security=tls&fp=firefox&sni=hhilnutrflfrukmlno.fcloudservices.site#%F0%9F%87%B7%F0%9F%87%BA%20Russia%20-%20176.114.83.135%20-%20By%20q31r",
   "ok": true,
-  "ok_ts": 1796308568.9,
-  "ts": 1796308568.9
+  "ok_ts": 1796313303.4,
+  "ts": 1796313303.4
  },
  "6c63a12db1286184360ec5d170b8deb1ed4fcfdc8a9c91dcbd0157981f0d51a2": {
   "country": "",
@@ -11519,12 +11079,12 @@
  },
  "708d616c0c5de9b0908d283eeaf77a1d51d4fbececac437449e64d880d5c1150": {
   "country": "LT",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": 325,
   "link": "vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@45.133.149.219:443?security=reality&fp=firefox&pbk=I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo&sid=0b7a02ad3ef5b4e3&sni=bdc5a0t.lt5.h1clayd.shop&encryption=none&type=tcp#🇱🇹 [WL/AI] Сервер 102",
-  "ok": true,
+  "ok": false,
   "ok_ts": 1796303208.2,
-  "ts": 1796308575.8
+  "ts": 1796313343.3
  },
  "70a83add5f70c9df1535d11f6a3eae0f4539acd151b9abf79cf3418104292898": {
   "country": "",
@@ -11618,11 +11178,11 @@
  "712a4f763f4b09d47bf9b3f76d42c47cda92bf36bce4017ddf299a5aa2b8fa4c": {
   "country": "FI",
   "fails": 0,
-  "latency_ms": 1162,
+  "latency_ms": 3232,
   "link": "vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@104.20.0.89:2053?security=tls&type=ws&path=%2F&host=farsnewsir.pages.dev&packetEncoding=xudp&sni=farsnewsir.pages.dev&fp=firefox&encryption=none#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%962",
   "ok": true,
-  "ok_ts": 1796308576.5,
-  "ts": 1796308576.5
+  "ok_ts": 1796313307.2,
+  "ts": 1796313307.2
  },
  "7131fb63006e1b516dfefe8e3f1af6343ed661ae3435b383477171b92998c4c6": {
   "country": "",
@@ -11794,14 +11354,6 @@
   "ok_ts": 0.0,
   "ts": 1796306942.6
  },
- "72efd8fee8364d873b0273b8012a6247aa3d2cc76a8b2f18123a457256307c12": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://59c583be-e58b-4ca7-8fd3-23312c3ddf21@82.202.183.4:443?encryption=none&flow=xtls-rprx-vision&pbk=N1QBB-CAUDTDUnmAqXUY7MM82bCXPsgka6zlFzBGaTQ&security=reality&sni=smart-api01.burevestnik.io&spx=%2Fv%2F7zpcwottodxve&type=tcp&fp=edge#%F0%9F%87%AB%F0%9F%87%B7%20France%20%7C%20%F0%9F%8C%90%20%5B%2ACIDR%5D",
-  "ok": false,
-  "ts": 1796225963.1
- },
  "73158f0809c19695b1600b7f179d5bcc9ed5fa3af460c694cd5b989c9bc677ca": {
   "country": "",
   "fails": 1,
@@ -11892,22 +11444,14 @@
   "ok_ts": 0.0,
   "ts": 1796302755.9
  },
- "7403859c8812031c5e60fda63141d5f46a1fb08aec946d178067ffd773b9f0d9": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://f121ffc8-f6dc-4728-a871-a05e3f9cf8c5@nl.alpheratzz.org:8443?sni=api-v1-6b09ce88.vmagnum.win&alpn=h2&flow=xtls-rprx-vision&fp=firefox&security=tls#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9622",
-  "ok": false,
-  "ts": 1796225944.2
- },
  "74076e4e1b3c0c35d826e42d8513c0dc087cc92cb89c7322cc8a9ba100c3c740": {
   "country": "JP",
   "fails": 0,
-  "latency_ms": 3393,
+  "latency_ms": 5368,
   "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@172.64.190.13:443?path=%2Ftyxyws&security=tls&encryption=none&fm=tlshello-0-len&insecure=0&host=jp3.yohototo.top&fp=unsafe&type=ws&allowInsecure=0&sni=jp3.yohototo.top#172.64.190.13%20-%20By%20q31r",
   "ok": true,
-  "ok_ts": 1796308637.2,
-  "ts": 1796308637.2
+  "ok_ts": 1796313330.8,
+  "ts": 1796313330.8
  },
  "741de08fd97beed545dd1cfd9995ba6cf9173cbcf17dd5124ae72812f4d271fe": {
   "country": "",
@@ -12019,12 +11563,12 @@
  },
  "74c9a587103d2493c10a8b85382153aeeab118113620c4f649c3185cafa33d05": {
   "country": "",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 5233,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.16.10.104:443?encryption=none&security=tls&sni=jp3.yohototo.top&fp=chrome&type=ws&host=jp3.yohototo.top&path=%2Ftyxyws#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9646",
+  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.16.10.104:443?encryption=none&security=tls&sni=jp3.yohototo.top&fp=chrome&type=ws&host=jp3.yohototo.top&path=%2Ftyxyws#%F0%9F%8C%90%20%D0%9D%D0%B5%D0%B8%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%BE%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9647",
   "ok": true,
   "ok_ts": 1796308586.2,
-  "ts": 1796308586.2
+  "ts": 1796313334.6
  },
  "74dd32b6f814d65c50b978de4dbe97954c8c250ba0ed9224961c0d18efa127b2": {
   "country": "",
@@ -12465,14 +12009,6 @@
   "ok_ts": 0.0,
   "ts": 1796303010.4
  },
- "7a0178f1d1a61fbdc3c095ca5e7762344212969fd5f986bffa68de78cc2d80b9": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vmess://eyJhZGQiOiAiMTI5LjE1NC42MS4xOTYiLCAiYWlkIjogIjAiLCAiYWxwbiI6ICIiLCAiaWQiOiAiYTkxNWIxZDYtY2YyOC00ZGM4LWU0YjQtZTA5YzQ4YzM3ZWMwIiwgIm5ldCI6ICJ0Y3AiLCAicG9ydCI6IDgwMCwgInBzIjogIvCfh7Dwn4e3IDU1IC0gS1IgLSBWTWVzcyAtIDgwMCIsICJzY3kiOiAiYXV0byIsICJ0bHMiOiAibm9uZSIsICJ0eXBlIjogIiIsICJ2IjogIjIiLCAibmFtZSI6ICJ2MmdvIHwg8J+HsPCfh7cgS1IgfCBWTUVTUyB8IDkifQ==",
-  "ok": false,
-  "ts": 1796225956.3
- },
  "7a0d7e24c324f443e8b7af34b9bb5333056b2c563a7507186aeeb7e4b6de84da": {
   "country": "",
   "fails": 1,
@@ -12525,14 +12061,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796304937.1
- },
- "7a8148c7dc9ae46d430dd98affd0561e5a879e6f95e1df3a64b20cc858108c80": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://501a2da5-cb22-4a3f-915e-e3b821d1d62d@87.199.205.28:443?flow=xtls-rprx-vision&fp=firefox&pbk=W-9zyiOq287RtXVTZlTFbSDJ0Mx8joyBLJoA7ZE7eBw&security=reality&sid=ef1d3554c652a436&sni=vkvd754.okcdn.ru&type=tcp#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%20-%2087.199.205.28%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796226111.1
  },
  "7a997492c7a46836ee2b9e4b664fbfaf9ae581ce7756bc33a679b2e9f0a06611": {
   "country": "",
@@ -12587,14 +12115,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306629.8
- },
- "7b59882c2afaf47036eb392f3fbcf40835a0af4595d7cc9f4610f6cd73a1a5c9": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "hysteria2://0abd5d38-fdf1-11ed-bade-f23c91369f2d@6a134ba3-tpneo0-txkkcl-1fli7.hk3.hyhuawei.com:443?sni=6a134ba3-tpneo0-txkkcl-1fli7.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226116.3
  },
  "7b696c321a983e69e7c5ccc27e6b45a68ddd8c647352204a53dd80de72bf1b56": {
   "country": "",
@@ -12685,14 +12205,6 @@
   "ok": false,
   "ts": 1796236613.6
  },
- "7c67c71dc3c9923bf38eb8dba717027052cd140a1c9716a34f2ee7cfb2179c45": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://263bad62-35cb-4a17-a6b9-e90b935cfc79@13.143.141.74:15443?encryption=none&type=ws&security=tls&sni=eh-ger2.country-tools.net&fp=firefox&alpn=http/1.1&path=/images#Бесплатный VPN tg:VLESSFORU 🇳🇱%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225964.9
- },
  "7c684ec036541a432154b57b03eb09d10b2ff201bedf5f030baa132c27e740c9": {
   "country": "",
   "fails": 1,
@@ -12719,14 +12231,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302769.7
- },
- "7ccc7fd44bdcc17862917df53dfd26ff3115e9a450dd8687680088e9de85b6cc": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://4dd8d557-dbe3-4c6f-a3ee-168da9a03d1b@104.16.242.124:8443?host=worker3.paneger955.workers.dev&path=%2F&security=tls&sni=worker3.paneger955.workers.dev&type=ws&fp=safari#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9613",
-  "ok": false,
-  "ts": 1796225938.4
  },
  "7cce90e1a1a681534ca9ff3d60646b459306390ede1c5af28252c0d459ea7097": {
   "country": "",
@@ -12864,12 +12368,12 @@
  },
  "7e162085b1a367b510d7d1093ab4b75c4eebee8ecd0f3ef934defea375883d4c": {
   "country": "JP",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 5393,
   "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.16.10.56:443?host=jp3.yohototo.top&path=%2Ftyxyws&security=tls&sni=jp3.yohototo.top&type=ws&fp=ios#104.16.10.56%20-%20By%20q31r",
   "ok": true,
   "ok_ts": 1796308609.5,
-  "ts": 1796308609.5
+  "ts": 1796313341.2
  },
  "7e3324f1126915a65c943921008ba5081871ff16feec8fc526fae0f8b0615e4b": {
   "country": "",
@@ -12899,21 +12403,13 @@
   "ts": 1796303049.6
  },
  "7e54f51e17e3ee92f07a1e77b06baba0d87765e9afb741acf4bf7442a8198c62": {
-  "country": "FI",
+  "country": "PL",
   "fails": 0,
-  "latency_ms": 5274,
-  "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.136:443?encryption=none&security=tls&sni=qmhqtjkrnwqriwdqek.fcloudservices.site&alpn=h2%2Chttp%2F1.1&fp=firefox&type=tcp#🇷🇺 [WL] Сервер 98",
+  "latency_ms": 244,
+  "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.136:443?encryption=none&security=tls&sni=qmhqtjkrnwqriwdqek.fcloudservices.site&alpn=h2%2Chttp%2F1.1&fp=firefox&type=tcp#🇷🇺 [WL] Сервер 105",
   "ok": true,
-  "ok_ts": 1796308574.9,
-  "ts": 1796308574.9
- },
- "7e636cf7f46022f4ecd6fba417a4cd907d93a266b568df3ecb0e3bcb756685f6": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.29:23576?encryption=none&flow=xtls-rprx-vision&headerType=none&host=v2rayNplus-v2rayNplus-v2rayNplus&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231599%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225903.0
+  "ok_ts": 1796313303.2,
+  "ts": 1796313303.2
  },
  "7e759ba388238f04b8b2e8db8be0aba529749a1bd65c9540ac01d2e78bb5f331": {
   "country": "",
@@ -12967,14 +12463,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306460.7
- },
- "7ee2d35e8484460171b34c9860ba7d3449aa4a1d3c9db01608548211cfd271a9": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://51a0af77-a60c-4d9b-81a4-f50e1b38d90b@104.26.6.109:2053?headerType=none&host=pilot4f8f.pages.dev&path=%2Ffp%3Dchrome&security=tls&sni=pilot4f8f.pages.dev&type=ws&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231830%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225941.6
  },
  "7ef72413166372abfb7f1438fae5235a47071871b5f62a028e97d615db475f19": {
   "country": "",
@@ -13266,11 +12754,11 @@
  "82f615dd8f55861f4ac97a79dc2fa7a91004b77197042922cda2d7427e28513f": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1468,
+  "latency_ms": 1465,
   "link": "hysteria2://92bd8c68-6434-11ee-b644-f23c91cfbbc9@3de2432e-tmm5c0-tonrqx-1khwf.hk3.hyhuawei.com:443#%F0%9F%87%AD%F0%9F%87%B0%20%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96191",
   "ok": true,
-  "ok_ts": 1796308673.0,
-  "ts": 1796308673.0
+  "ok_ts": 1796313326.6,
+  "ts": 1796313326.6
  },
  "831d1823dd67d7d1d456f1ae6ec49e769aa441eac1369ed0a4103b588bfd62f3": {
   "country": "",
@@ -13329,11 +12817,11 @@
  "840a5cf3b8dad8fb03f2868787ae86a6a730e8860b4c8679798c7f933d5e6609": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 5773,
+  "latency_ms": 1048,
   "link": "hy2://b2c6384c-f63d-11ec-b1b3-f23c91cfbbc9@016e3bab-tpneo0-tpsg94-1jbj0.hk3.hyhuawei.com:443?sni=016e3bab-tpneo0-tpsg94-1jbj0.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308665.1,
-  "ts": 1796308665.1
+  "ok_ts": 1796313336.6,
+  "ts": 1796313336.6
  },
  "84157412f8c7b4e426a7e4bfd9c367f080fb8c58d72b07fe18c9ae1fa95f9d0b": {
   "country": "",
@@ -13406,14 +12894,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306398.0
- },
- "84a4477d4f6beb8c37d033cf55d1629ac565efdb3f5da90979b1d5c305add39b": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "hysteria2://6ddb6a68-d5f5-ca30-3943-cf0c9876d50c@1749fd7b-tnlc00-u6l8xy-g43g.hk3.hyhuawei.com:443?sni=1749fd7b-tnlc00-u6l8xy-g43g.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225814.8
  },
  "84b9e53d540b79c4bfc891a46be01842283fed8751de376580dcd9fe8b0962f9": {
   "country": "",
@@ -13512,14 +12992,6 @@
   "ok": false,
   "ts": 1796236608.3
  },
- "856d2cb7bca2d9ecedfc8cd47be21f3cad34b0bb76f7f9bfcc41597dc80ec7a5": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://f4a4498a-c02f-4862-93ae-8f495c9cd2c0@172.238.18.103:443?encryption=none&security=reality&sni=itunes.apple.com&fp=chrome&pbk=BDt3yJpYIovC6b1iJF2h8qH4LfQAoSC0u3iVa0cFeSM&sid=6ff775ae&type=ws&host=itunes.apple.com&path=%2Fws#%F0%9F%87%AF%F0%9F%87%B5%20Japan%20-%20172.238.18.103%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225933.5
- },
  "8588d8d50336c5e227af0e79069a36cc6f099cc543d124b1079ddad03ee87d77": {
   "country": "",
   "fails": 1,
@@ -13574,14 +13046,6 @@
   "ok_ts": 0.0,
   "ts": 1796302905.4
  },
- "85f731d911bc41b65440319a708e7eee140eb7550966bd73c7eb314b746fc78c": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://f1a04d4c-56b3-4f93-a4ec-91a5039a48bd@205.186.112.19:443?&security=reality&flow=xtls-rprx-vision&pbk=cwao9PnlNhUTd19WxIKAOdAjkaqVJihY0d2WOR8I2WY&sid=cce23a6bce3bc925&fp=chrome&sni=www.amazon.com&type=tcp&headerType=none&host=www.amazon.com&path=/#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%20205.186.112.19%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225899.4
- },
  "860aac9a039e974f1757b38eaec632e3869cda20bba913a1044ffddce16657fb": {
   "country": "NL",
   "fails": 0,
@@ -13593,12 +13057,12 @@
  },
  "860f34d01c60a42d74c4013947b146c1c4af3445ea094da457f83c9d8d437555": {
   "country": "",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 1255,
   "link": "vless://c90395e6-2140-47ad-a54d-9b166729d3ef@xinnusvpn.duckdns.org:8443?encryption=none&security=tls&sni=xinnusvpn.duckdns.org&fp=chrome&type=ws&host=xinnusvpn.duckdns.org&path=%2Fwsnl#%F0%9F%87%B7%F0%9F%87%BA%20Russia%20-%205.129.238.144%20-%20By%20q31r",
   "ok": true,
   "ok_ts": 1796308523.6,
-  "ts": 1796308523.6
+  "ts": 1796313314.0
  },
  "862de3ceeb713958dadd3f0efc09784ec8a92420e6d74bc10691a48c1382216e": {
   "country": "",
@@ -13705,14 +13169,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306688.8
- },
- "8762ee2c27e6ef565d7e0d6b78813b08081a10e98a27c8893bc93611ba03df23": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://026ecbd6-2838-40f6-b530-d2c303c4f629@194.26.229.207:2200?type=ws&security=none&path=/v1#%F0%9F%87%B7%F0%9F%87%BA%20Russia%20%7C%20%F0%9F%8C%90%20%5B%2ACIDR%5D",
-  "ok": false,
-  "ts": 1796225941.1
  },
  "87735552eefbcb363bdadd73908c089a503e5fed0477f6310dbd5089e6856efe": {
   "country": "",
@@ -13852,11 +13308,11 @@
  "890341d32853b3c31a13b33290427bca1fc8f741bebe1542b9e5de09cd640be6": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1449,
+  "latency_ms": 1434,
   "link": "hysteria2://a18ef18e-293a-11ef-b76e-f23c91cfbbc9@515f6e39-tpneo0-u1dafb-1ro8s.hk3.hyhuawei.com:443?sni=515f6e39-tpneo0-u1dafb-1ro8s.hk3.hyhuawei.com#%F0%9F%8C%90%20%D0%9D%D0%B5%D0%B8%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%BE%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9699",
   "ok": true,
-  "ok_ts": 1796308666.0,
-  "ts": 1796308666.0
+  "ok_ts": 1796313326.0,
+  "ts": 1796313326.0
  },
  "8905ec32542e090db007a399d3f6f3f0bd3a9ae585114081d5ff16f32078de14": {
   "country": "",
@@ -13885,22 +13341,14 @@
   "ok_ts": 0.0,
   "ts": 1796306558.5
  },
- "8926ab19441373e203d0b168d2234a590776dd52694bb9d7ec0359cb6071cdfc": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@76574ct.nl8.h1clayd.click:443?encryption=none&headerType=none&pbk=9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc&security=reality&sid=2ca59bdc5121f921&sni=76574ct.nl8.h1clayd.click&spx=%2F&type=tcp&fp=safari#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%20%5B%2ACIDR%5D",
-  "ok": false,
-  "ts": 1796225955.4
- },
  "894a6a70c2c94fdfc64378b6b03a7652bdc046e1520db5de25f4168a1bf57a40": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1218,
+  "latency_ms": 2305,
   "link": "hysteria2://1cce7df2-251c-11ee-9409-f23c9164ca5d@19b31441-tpneo0-ttx5yr-1j0y6.hk3.hyhuawei.com:443?sni=19b31441-tpneo0-ttx5yr-1j0y6.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308633.6,
-  "ts": 1796308633.6
+  "ok_ts": 1796313325.9,
+  "ts": 1796313325.9
  },
  "89635e9db7439beb47b4b8a946b90656ee36a719775b8f33cd866a2bfc14136f": {
   "country": "",
@@ -13982,14 +13430,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306499.7
- },
- "8a2a1db0a351d8e22a926e0e0fa244ee410fa3d53084c951cece89509860fea4": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.209:23576?flow=xtls-rprx-vision&fp=random&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%2015.204.97.209%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225883.7
  },
  "8a4da35c97aa5ffc2eeaf28acbca77bc67062a5523ed62495269ecb4fbb8a890": {
   "country": "",
@@ -14161,14 +13601,6 @@
   "ok": false,
   "ts": 1796232939.1
  },
- "8b7b49b13c6de788190d4e107d0d7854dd5b946745f1ec3f82610b27e3bf8239": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.12:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&type=tcp&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231581%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225907.8
- },
  "8bc2c9b6418a9b567abb8d1779f1c95a15499f08f0a0ad269a7b27148d118130": {
   "country": "",
   "fails": 1,
@@ -14214,14 +13646,6 @@
   "ok_ts": 0.0,
   "ts": 1796306303.5
  },
- "8c55f4e23ebf253d86ec01c738ec0d767659fb3d8f50556e93ced4ec1e27a092": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "ss://YWVzLTI1Ni1nY206cEtFVzhKUEJ5VFZUTHRN@15.204.247.206:4444#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%2015.204.247.206%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225897.4
- },
  "8c699f79593441beffbd4b89a9092aa5543a3588de0400d9b87b1b103856ca91": {
   "country": "",
   "fails": 1,
@@ -14230,14 +13654,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306352.7
- },
- "8ca3f6997cde8983e0491f6fe9595c8bad23d575631234dfd67162cb03d650cf": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://5766b0db-39c2-4140-8111-b3751d7b444f@genodes9.izzzyvpn.space:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=genodes9.izzzyvpn.space&pbk=HhT4hIE5xPgHpFlTbIDfIYNt94QEeozt_7rTZvcNWW0&sid=594c9983cbcf981a&fp=firefox#Бесплатный VPN tg:VLESSFORU 🇩🇪%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225974.3
  },
  "8cc4f3eb1c35c9a7df4388dc37c10bdfbf76008ba8dec71e317869587e3bf5fa": {
   "country": "",
@@ -14331,11 +13747,11 @@
  "8dd01348356f451317d42e4b7927e0cc5429d065bb3a97b48c11c12ef00f99b7": {
   "country": "US",
   "fails": 0,
-  "latency_ms": 796,
+  "latency_ms": 1107,
   "link": "vless://53580685-9d8b-42ca-9b84-c93765d9b952@8.47.69.0:443?path=/vl-53580685&security=tls&encryption=none&insecure=0&host=institutes-creativity-cards-affairs.trycloudflare.com&fp=chrome&type=ws&allowInsecure=0&sni=institutes-creativity-cards-affairs.trycloudflare.com#8.47.69.0%20-%20By%20q31r",
   "ok": true,
-  "ok_ts": 1796308552.5,
-  "ts": 1796308552.5
+  "ok_ts": 1796313331.6,
+  "ts": 1796313331.6
  },
  "8de2e278484496d68c10b83e69fd2577130c571843136b958d65f7c3a0d72164": {
   "country": "US",
@@ -14442,14 +13858,6 @@
   "ok": false,
   "ts": 1796236603.4
  },
- "8f0f49856f3efc3e7355f20aa65562b743644483d7c832d7933290a3a29dfa1f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.209:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&type=tcp&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231560%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226128.1
- },
  "8f113676a9315d0a488d9f1279fcd68a6d1cab8bd7c3d89a18093cb0cfe8566c": {
   "country": "",
   "fails": 1,
@@ -14495,14 +13903,6 @@
   "ok_ts": 0.0,
   "ts": 1796303290.7
  },
- "8f3c19dddc2deb5fadc165687d7a4d1fa357620024fba2b63b1164d4e7b35c76": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@45.86.158.83:443?encryption=none&fp=firefox&pbk=TwDpt_IUMa1QNFR89rBJq9Ky90fY856EH5pjVVpAgCk&security=reality&serviceName=c9829b06465a&sid=ba21e90c0b8bd155&sni=3501c7g.nl3.h1clayd.click&type=grpc#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20TG%3A%20%40HardVpn_robot%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225988.1
- },
  "8f44252aad52864dd7aec54495c3d0e3ecb21e456334816bd1f16e3b19e32656": {
   "country": "",
   "fails": 1,
@@ -14529,14 +13929,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306917.4
- },
- "8f673bc7305e54aea5bf64013dc18610469f060e523fc2a27bf92a5a2fd1a6c8": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://909c8a7c-a7d4-4e2a-b2ec-775f436ce229@193.124.94.101:443?security=reality&type=tcp&packetEncoding=xudp&sni=promo-digital.wb.ru&fp=chrome&flow=xtls-rprx-vision&sid=4e9b7a1c5f3d2e68&pbk=lxTQST37knG1eCPA0UscdPHzTmSnMgito5r4o0vZils&encryption=none#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9691",
-  "ok": false,
-  "ts": 1796225974.0
  },
  "8fc16a937f613e519983b058c715f479e555d1dd43442510867c9b01894b298c": {
   "country": "",
@@ -14897,14 +14289,6 @@
   "ok_ts": 0.0,
   "ts": 1796306622.7
  },
- "93900d83776ded5a3be5cf9449cb2ba3fe8e78d9bc3f05cbce69e2fe1c36637d": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@152.69.200.216:443?path=/tyxyws&security=tls&encryption=none&insecure=0&host=jp3.yohototo.top&fp=unsafe&type=ws&allowInsecure=0&sni=jp3.yohototo.top#%F0%9F%87%AF%F0%9F%87%B5%20Japan%20-%20152.69.200.216%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225855.8
- },
  "93a31ceba048513d850d4f59cf75697c10a36fe4e1068bce0d9581126c644c3b": {
   "country": "",
   "fails": 1,
@@ -15040,12 +14424,12 @@
  },
  "94c23bfa172b8e4a80ed07c23ff729819a466b3e8bbda90099ae5fe6e5854b8d": {
   "country": "JP",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": 5850,
   "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.16.111.195:443?path=%2Ftyxyws&security=tls&encryption=none&fm=%7B%22tcp%22%3A%5B%7B%22type%22%3A%22fragment%22%2C%22settings%22%3A%7B%22packets%22%3A%22tlshello%22%2C%22lengths%22%3A%5B%220%22%2C%22104%22%2C%221%22%5D%2C%22delays%22%3A%5B%220%22%5D%2C%22maxSplit%22%3A%220%22%7D%7D%2C%7B%22type%22%3A%22fragment%22%2C%22settings%22%3A%7B%22packets%22%3A%221-1%22%2C%22lengths%22%3A%5B%22114%22%2C%221%22%5D%2C%22delays%22%3A%5B%221%22%5D%2C%22maxSplit%22%3A%2211%22%7D%7D%5D%7D&insecure=0&host=jp3.yohototo.top&fp=unsafe&type=ws&allowInsecure=0&sni=jp3.yohototo.top#104.16.111.195%20-%20By%20q31r",
-  "ok": true,
+  "ok": false,
   "ok_ts": 1796303295.8,
-  "ts": 1796308578.5
+  "ts": 1796313338.9
  },
  "94cc2c17c3d3d12dd37405802a283ad32d13af8179c546521056f538b426a920": {
   "country": "",
@@ -15054,14 +14438,6 @@
   "link": "vless://f121ffc8-f6dc-4728-a871-a05e3f9cf8c5@165.231.157.171:8443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=usr-6b09ce88-api-v3.alcors.net&fp=firefox&type=tcp&headerType=none#%F0%9F%87%B7%F0%9F%87%BA_%E4%BF%84%E7%BD%97%E6%96%AF%20%287%29%20t.me%2Frjsxrd",
   "ok": false,
   "ts": 1796236530.7
- },
- "94ce00b870962aee67b6e335a0ee95a3816df852fc9d73bbcf0e650127974cdc": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@45.86.158.83:443?encryption=none&flow=xtls-rprx-vision&fp=firefox&pbk=0W7TWVR6xJo0L6EE3-I9njejoc_JUxw0QjhCLmAVLUU&security=reality&sid=429ce6305735b969&sni=f105c6t.nl3.h1clayd.click&type=tcp#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20TG%3A%20%40HardVpn_robot%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225986.4
  },
  "94fa3de64925eae40a7984e23c49fe40805e183e9085019dbe961b21b7b502cb": {
   "country": "",
@@ -15822,11 +15198,11 @@
  "9d65cc0ca9825da90aedbd2e0ba1a2a8347796a283d6025ee01b1b793be0ca9d": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1159,
+  "latency_ms": 1145,
   "link": "hysteria2://3bd247a8-993e-11ec-a8bf-f23c91cfbbc9@feaef557-tpneo0-u4ai7k-z7a1.hk3.hyhuawei.com:443?sni=feaef557-tpneo0-u4ai7k-z7a1.hk3.hyhuawei.com#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%237930%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308603.7,
-  "ts": 1796308603.7
+  "ok_ts": 1796313324.1,
+  "ts": 1796313324.1
  },
  "9d92a1d41485eb9af03ca3311eca6350be302b94c1e3ec2a15720c9ff877bc27": {
   "country": "",
@@ -15891,14 +15267,6 @@
   "ok_ts": 0.0,
   "ts": 1796302672.7
  },
- "9e637981ffb4350ca846de2ebd1a649ef6f494d7c2fcb0277a4701c807e5d69e": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.209:23576?flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231562%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226127.8
- },
  "9e73b5a81c022e62f9fdd2dc55dd6d0d6a183e54a0b4ba7e881c417d4c18b3b2": {
   "country": "",
   "fails": 2,
@@ -15910,11 +15278,11 @@
  "9e78eacf5aed4819579b524b07961cdc3845acafe40268580dd4e25af11dcc71": {
   "country": "FR",
   "fails": 0,
-  "latency_ms": 5318,
-  "link": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@edge.bookmai.com:443?encryption=none&flow=xtls-rprx-vision&headerType=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&security=reality&sni=mother-earth.fyi&type=tcp&fp=edge#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96185",
+  "latency_ms": 5308,
+  "link": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@edge.bookmai.com:443?encryption=none&flow=xtls-rprx-vision&headerType=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&security=reality&sni=mother-earth.fyi&type=tcp&fp=edge#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9644",
   "ok": true,
-  "ok_ts": 1796308578.7,
-  "ts": 1796308578.7
+  "ok_ts": 1796313308.3,
+  "ts": 1796313308.3
  },
  "9e9192eb9231f669800427cfc47dbd771d2983c9ebba377a41e36ed5371c6268": {
   "country": "FI",
@@ -15977,14 +15345,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306346.1
- },
- "9f1d7cb25b0a98538d5b068425f0df3b88d24810d38c12577eaf55f3fb522478": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://50414e45-4c5f-5a45-5553-3491f38fc8f6@rezblheru5ds.8cznx9eeukls.workers.dev:443?security=tls&type=ws&path=%2Fstream%2FPANEL_ZEUS%2F3491f38fc8f6%2Floc-0&host=rezblheru5ds.8cznx9eeukls.workers.dev&packetEncoding=xudp&sni=rezblheru5ds.8cznx9eeukls.workers.dev&fp=unsafe#172.67.209.246%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225944.9
  },
  "9f290da821e6a60aaef9b52b93801475e6f95142c8ca5f6d362df2f0d869cc2b": {
   "country": "",
@@ -16091,14 +15451,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306522.3
- },
- "a05ed8196badf73c6da115ae7371a3864f0d91bad0eb39a0092a1f9c369abf98": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://4dd8d557-dbe3-4c6f-a3ee-168da9a03d1b@104.16.242.124:8443?host=worker3.paneger955.workers.dev&path=%2F&security=tls&sni=worker3.paneger955.workers.dev&type=ws&fp=edge#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%968",
-  "ok": false,
-  "ts": 1796225938.9
  },
  "a066e4627f69b252cf722db16feebf8f077aba1d2d459faa8ce3bbf7268f99f7": {
   "country": "",
@@ -16377,14 +15729,6 @@
   "ok_ts": 0.0,
   "ts": 1796304981.5
  },
- "a2806fe9219a9b26cc1019a5301e1adcf51762ea2f7971e23eeab1654f50ce3c": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo0YTJyZml4b3BoZGpmZmE4S1ZBNEFh@193.29.139.234:8080#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%20-%20193.29.139.234%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225901.3
- },
  "a2b692a427e10c92e5089ac04818e4680742a790918352b37d85dc040f9deff3": {
   "country": "",
   "fails": 1,
@@ -16529,14 +15873,6 @@
   "ok_ts": 0.0,
   "ts": 1796302483.1
  },
- "a3f473425f781b68b79a267848e99372673f37a2c24536efc24cd439c0b8c51e": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://aadb6d2c-3763-49a6-80e3-dad605c6af41@31.59.74.222:443?flow=xtls-rprx-vision&pbk=5a_6k1IpDBLUytAT5zgAhntcLtMzDGPMxCcftnq3-CQ&security=reality&sid=c8d228abaec9&sni=kur.musicwave.net&fp=firefox#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225946.1
- },
  "a409f490eb19b43c52229a18675af78d9996b017f15b4a3db26087300feda3e1": {
   "country": "",
   "fails": 1,
@@ -16590,14 +15926,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306749.4
- },
- "a496129102385a9d9dcd8ad96cfd19ae9c11c85ddea45bdd203aedf5e61e3ab0": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://e2c093f6-6755-4bb9-ba2b-e2bc5474152f@213.165.58.176:443?encryption=none&flow=xtls-rprx-vision&fp=firefox&pbk=hRllSmqS51Qaj-QyVKUxaB3NxHXY6yi-eITBeFPqnXQ&security=reality&sid=825d392c67e4&sni=fn.webfree.icu&type=tcp#🇫🇮 Финляндия 8 WAIcore Ltd%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225951.5
  },
  "a4a23fdd46fb170316c8106914b527624efbbf79c796209f64308e663c80e399": {
   "country": "",
@@ -16857,14 +16185,6 @@
   "ok_ts": 0.0,
   "ts": 1796303279.1
  },
- "a7f66cd4f8e3794123d8664870772d5f4ececd12d3c20c0303ddb0c4cfd74a35": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.8:23576?flow=xtls-rprx-vision&encryption=none&security=reality&sni=fuck.rkn&fp=chrome&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&sid=01&type=tcp&headerType=none#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%20-%2051.158.206.8%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225909.9
- },
  "a81aa740b63943f1f65f7fa05f23c7eba850dab3e57a938045a395abdc0e6970": {
   "country": "",
   "fails": 1,
@@ -17100,11 +16420,11 @@
  "a98a6f11f61278c6af3326daa67afad896f2cec16309adb37ddd981ad880ddd0": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 2945,
+  "latency_ms": 1260,
   "link": "hysteria2://c12f73f6-e8c7-11ed-9246-f23c9164ca5d@e40c3fff-tpneo0-tqqtmn-6gn6.hk3.hyhuawei.com:443?sni=e40c3fff-tpneo0-tqqtmn-6gn6.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308636.0,
-  "ts": 1796308636.0
+  "ok_ts": 1796313331.8,
+  "ts": 1796313331.8
  },
  "a98cdc228e9dafad92630381e5d21b18986b037fbc57de10171144744ac0dcfe": {
   "country": "",
@@ -17544,14 +16864,6 @@
   "ok_ts": 0.0,
   "ts": 1796306447.0
  },
- "adb4b45c9b6bd5d112c2e0478ce29dba41da44dc9a9dfdc66e7732e2c20e419f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@45.133.149.217:443?mode=gun&pbk=p-uqnzurdQ-GXtyoA96HCScLtnCllJnNzlFB2BHjunY&security=reality&serviceName=655b295c874d&sid=2529e7ac19bf2f65&sni=58b7c9g.nl27.h1clayd.shop&type=grpc&fp=random#%F0%9F%87%AE%F0%9F%87%B1%20Israel%20%5B%2ACIDR%5D",
-  "ok": false,
-  "ts": 1796225964.7
- },
  "adc1c247aa6e33cf39d26216bef1c226835e797f410553be515404c0f78c8b44": {
   "country": "",
   "fails": 2,
@@ -17609,11 +16921,11 @@
  "ae5d4547d40f00c1305d6757640b344d6106fe530f6f744ab5c7e6f751fa572a": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 968,
+  "latency_ms": 1203,
   "link": "hysteria2://f7d95364-607b-11ee-93af-f23c91369f2d@e49952e3-tmm5c0-tv7zgh-1ijh5.hk3.hyhuawei.com:443?sni=e49952e3-tmm5c0-tv7zgh-1ijh5.hk3.hyhuawei.com#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%238056%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308603.1,
-  "ts": 1796308603.1
+  "ok_ts": 1796313321.7,
+  "ts": 1796313321.7
  },
  "aecbf90392961e52e6fe8fbfddeb28f119c84f90bed9ffdcf63f0790b537a2c4": {
   "country": "",
@@ -17680,11 +16992,11 @@
  "af176638a35d8d7313acdc375164043caa6c1cfbc76711a2f65e57cd44268eea": {
   "country": "SG",
   "fails": 0,
-  "latency_ms": 927,
-  "link": "vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@104.24.197.20:8080?encryption=none&host=free.nadun.store&path=/&security=none&type=ws#%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9616",
+  "latency_ms": 910,
+  "link": "vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@104.24.197.20:8080?encryption=none&host=free.nadun.store&path=/&security=none&type=ws#%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9614",
   "ok": true,
-  "ok_ts": 1796308569.7,
-  "ts": 1796308569.7
+  "ok_ts": 1796313303.9,
+  "ts": 1796313303.9
  },
  "af242fcbb002f63ca760a523a922c3f5eee1e81b181d357df6d950c70f77eb1b": {
   "country": "",
@@ -17952,14 +17264,6 @@
   "ok_ts": 0.0,
   "ts": 1796302613.0
  },
- "b18cb8fe8bf651c3dd5436d354b2e5e3403111783b8cda369d501d6cd0a6c9a7": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://44fd6b93-9cc5-4ca1-9c2d-77a6497eaf7c@172.235.40.143:443?encryption=none&security=reality&sni=itunes.apple.com&fp=chrome&pbk=JbbnGIAzXawujJHGI4QWdKMGDi01uSjyasC3VhpMMQU&sid=f0d46c7f&type=ws&host=itunes.apple.com&path=%2Fws#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%20172.235.40.143%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225883.6
- },
  "b1921ea5da7c505643c3d34aff3b0d9538288db1867f6be66b151d665184dcc7": {
   "country": "",
   "fails": 1,
@@ -18145,14 +17449,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302571.1
- },
- "b355a72c9acd9b3635a11cd3f5b34a16f8e768a31679dcefb2b31887eea7685b": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://89424034-d8de-4173-98b6-ef0a85b8c98f@f1a8d9g.se5.h1clayd.shop:443?encryption=none&pbk=69cyDeqND3BnADZahumWrlBKCgjEW7D9_d9UWS7-yhg&security=reality&serviceName=5cf02f416c89&sid=4a77484861415543&sni=f1a8d9g.se5.h1clayd.shop&spx=%2F&type=grpc&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%233297%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225941.1
  },
  "b3567e409bbef0acdf8f4b05f814ef1702c5e7d12a577105c36021e78baebe39": {
   "country": "",
@@ -18361,14 +17657,6 @@
   "ok_ts": 0.0,
   "ts": 1796302306.0
  },
- "b59bf4ae84a2b2acf17a73ba7642b76f44282d52e9314a0a632098b6b51280f0": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTppUlFtSWtzd0ZvNU1mMUljcURIZUwzZ3lCMFpZTDQ5Zg==@82.152.132.211:8044#%F0%9F%87%B7%F0%9F%87%B4%20Romania%20-%2082.152.132.211%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225845.4
- },
  "b59ccd841b82b2fdb1db4e9bcbe2d6e78b97675a3028077c59d5ffb23eef4ed6": {
   "country": "",
   "fails": 1,
@@ -18449,14 +17737,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306301.6
- },
- "b6705e5bb937267f841db8dbfdd0e46609db65c0df4b8996cfa1f8263cde0183": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@ww13.levikogjgfdd.ir:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231650%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225892.6
  },
  "b674d6d51b34bc0abacc8a5b9275d4f04800bb370d2eaba21f309de89ed28858": {
   "country": "",
@@ -18780,14 +18060,6 @@
   "ok_ts": 0.0,
   "ts": 1796306450.3
  },
- "bab91081adfa38c55ce321ab3133292203182661894ce38b8312c3f0e08b1469": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@6bf329t.nl18.h1clayd.click:443?security=reality&type=tcp&packetEncoding=xudp&sni=6bf329t.nl18.h1clayd.click&fp=firefox&flow=xtls-rprx-vision&sid=92aee92130b46fe2&pbk=p35RUaaaItuoyNiCrLpGeStBUpEJMSiZ2AajdfhhmiM&encryption=none#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9653",
-  "ok": false,
-  "ts": 1796225953.5
- },
  "badda8eea9ae513a0f406f0f8725431c3036dd67023c4a19e865f001f2253439": {
   "country": "",
   "fails": 2,
@@ -18961,11 +18233,11 @@
  "bc903f4aa8097f0505cf575274d693375038833174be7daaa863daec10b5ca66": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1561,
+  "latency_ms": 5852,
   "link": "hysteria2://61c4be90-6235-11ec-a8bf-f23c91cfbbc9@d158cca3-tmm5c0-tr9h64-1f1f1.hk3.hyhuawei.com:443#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%237966%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308605.5,
-  "ts": 1796308605.5
+  "ok_ts": 1796313325.8,
+  "ts": 1796313325.8
  },
  "bc9af7a6cd07eec77c21a79dbc0205bd6bf7ee46e780302da1f2b81ee43ec8be": {
   "country": "",
@@ -18996,12 +18268,12 @@
  },
  "bcde2918765f7307e9900e1f0e32adb44cf8ca1c86da988c330dec6fca2d15cc": {
   "country": "JP",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 4879,
   "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.21.219.160:443?cs=semi-python&path=%2Ftyxyws&security=tls&encryption=none&fm=tlshello-0-len&insecure=0&host=jp3.yohototo.top&fp=unsafe&type=ws&allowInsecure=0&sni=jp3.yohototo.top#104.21.219.160%20-%20By%20q31r",
   "ok": true,
   "ok_ts": 1796308574.9,
-  "ts": 1796308574.9
+  "ts": 1796313315.6
  },
  "bcfedef305e05717617a845435ab237d575ab7b3f9242ae5bb0dbf466e1cbbae": {
   "country": "",
@@ -19129,14 +18401,6 @@
   "ok_ts": 0.0,
   "ts": 1796303174.3
  },
- "be27b181c3edcb675cd3ac3ef25b7a6faaf5232eca7947955207a07d933bcecd": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://8d602a84-d258-4953-8ef7-d64afff2e879@172.233.129.179:443?encryption=none&security=reality&sni=itunes.apple.com&fp=chrome&pbk=5UVOUoMBYxyWuF-FCbXoEt8LHFkj7iZqZOABlvyvXV8&sid=955c702b&type=ws&host=itunes.apple.com&path=%2Fws#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%20172.233.129.179%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225893.9
- },
  "be3d1f55deb06e3818e3aa1c1da3ee1f4118628b4c5fca6aa2d4cb3ffb9992c1": {
   "country": "",
   "fails": 1,
@@ -19145,14 +18409,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796305003.6
- },
- "bea3346fd3f991071b9150bd0cdc5124f0adc5347744c86f95adef1d3855ad9f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://57f7772d-f5d6-4d8f-992d-5fa5e0d6da55@193.188.21.253:10444?encryption=none&flow=xtls-rprx-vision&pbk=0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo&security=reality&sid=8debcf36f1cc69ff&sni=video.yandex.ru&type=tcp&fp=firefox#%F0%9F%87%AB%F0%9F%87%AE%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96152",
-  "ok": false,
-  "ts": 1796225984.7
  },
  "beaf6907122ae2ebbbb19ee37ea78f29f162c4d36f9ee006837278eee0a19a08": {
   "country": "",
@@ -19178,14 +18434,6 @@
   "link": "vless://b2aa6d03-4d3e-478d-98aa-2447f09d4cb1@adheres-scruple.quick-cdn.net:443?security=tls&type=ws&path=/ws&packetEncoding=xudp&alpn=http/1.1&sni=adheres-scruple.quick-cdn.net&fp=chrome#%E7%BE%8E%E5%9B%BD_1201172796%20t.me%2Frjsxrd",
   "ok": false,
   "ts": 1796236556.1
- },
- "bef89858df26f4f80621ec2c06ae05549d556ecaf5934013eb9ffbf90a722fb6": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.80:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231620%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225910.6
  },
  "beff09b7f8dcb6c0b1145b434598c06ed7f02238b92fa7cb7a286929ab1272e0": {
   "country": "",
@@ -19797,12 +19045,12 @@
  },
  "c533baedd3d6a5cf6ac696e5ba42a44f27ff2fcd57dafa7ed3615be1ea12cf05": {
   "country": "",
-  "fails": 1,
+  "fails": 2,
   "latency_ms": 4862,
   "link": "vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@bdc5a0t.lt5.h1clayd.shop:443?encryption=none&headerType=none&pbk=I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo&security=reality&sid=0b7a02ad3ef5b4e3&sni=bdc5a0t.lt5.h1clayd.shop&type=tcp&fp=safari#%F0%9F%87%B1%F0%9F%87%B9%20Lithuania%20%5B%2ACIDR%5D",
-  "ok": true,
+  "ok": false,
   "ok_ts": 1796302612.7,
-  "ts": 1796308582.2
+  "ts": 1796313347.0
  },
  "c54a3a566669a89401af494842a374187a2145eef9acec2bb78682fef14ab228": {
   "country": "",
@@ -20099,14 +19347,6 @@
   "ok_ts": 0.0,
   "ts": 1796307039.3
  },
- "c812896c3d4c9f5350861b48f1f7157301509330837a1d834618ba96aedf4434": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://814bd064-544d-4255-a070-5705c03f6da9@67.220.73.204:18662?flow=xtls-rprx-vision&pbk=k2hPp0tTW0Da-HK94wYpSCLbuK44LfGqC2MSJIM1Ti0&security=reality&sid=48050fab&sni=www.apple.com&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%233054%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225890.8
- },
  "c8449e7bf18003e9c7dc4148d030178df8aab6648f592c600447215f07cb4de4": {
   "country": "",
   "fails": 1,
@@ -20305,14 +19545,6 @@
   "ok_ts": 0.0,
   "ts": 1796306684.0
  },
- "c9f9a5b3ddcae6317ee2a5f57ec3eb985fe8d2d720338e6ccfab0481b12df3b1": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://2bd55067-7c40-4a41-b57f-f6ce2bd9421c@176.126.122.236:443?flow=xtls-rprx-vision&security=reality&sni=www.worldoftanks.com&fp=firefox&pbk=6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%5B%23%D0%A0%D0%9A%D0%9F%5D",
-  "ok": false,
-  "ts": 1796225956.8
- },
  "c9fe6e3ad348c8fe3555ababe541c0279f075c2a39a83a9021896939096a6b80": {
   "country": "",
   "fails": 1,
@@ -20451,11 +19683,11 @@
  "cafd75c99adc96b96f1ddffa067fc18fd7c0fa8fc8a6a8d5d912c4fa074728a8": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 2832,
+  "latency_ms": 1090,
   "link": "hysteria2://f13f964e-f06c-11ec-a858-f23c91cfbbc9@833372b1-tpneo0-tt2yf5-1j61y.hk3.hyhuawei.com:443?sni=833372b1-tpneo0-tt2yf5-1j61y.hk3.hyhuawei.com#%F0%9F%87%AD%F0%9F%87%B0%20%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96195",
   "ok": true,
-  "ok_ts": 1796308670.2,
-  "ts": 1796308670.2
+  "ok_ts": 1796313330.6,
+  "ts": 1796313330.6
  },
  "cb0416fcbe58dfe59dbec273c72d3fd008ff37e2be2348a3d5beeb3c50fd5eba": {
   "country": "",
@@ -20546,14 +19778,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302635.8
- },
- "cc1a701f60dabfb505995f08fda3e5507c9a25d038276cfb38d0b508bb91d7c6": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://7937f0f7-a291-4947-82fc-8b2a8e279667@13.141.37.105:443?encryption=none&fp=firefox&pbk=ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY&security=reality&serviceName=7232d6f110bc&sid=4861a62f39181e33&sni=4ad17eg.es17.h1clayd.shop&type=grpc#🇪🇸 Испания 3 GLOBAL CONNECTIVITY SOLUTIONS LLP%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225831.7
  },
  "cc2be72e732a2125dc0f01f6f4b9b3c1a01022b7771c59a7d55188f2cb2604bb": {
   "country": "",
@@ -20869,14 +20093,6 @@
   "ok_ts": 0.0,
   "ts": 1796306483.6
  },
- "cf81782488fc79be6fc5f2171e2cd9ab2b64d5b056c7a75269832ad71f1842b6": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://6db92821-d309-479c-ab6c-fc55ab43261e@de2.stich.my:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=de2.stich.my&pbk=Y07ggJqQKTBrqbeLvMqqX2FwR4bsYaC16qtMA1x4QhU&sid=305321c34191f1f3&fp=firefox#%F0%9F%87%B7%F0%9F%87%BA%20Russian%20Federation%20%7C%20TG%3A%20%40HardVpn_robot%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225970.4
- },
  "cf8e2c756a41f34e720071da4ffb20070d70e1983f56f5c94c416a7bbe5dfa2d": {
   "country": "",
   "fails": 1,
@@ -20893,14 +20109,6 @@
   "link": "vless://8b10a8a5-3761-4e56-ada9-f1b989c47fde@172.67.146.30:443?encryption=none&fp=firefox&host=3.66-02.kdns.fr&path=/75ORQgNr6jZIslIsSj&security=tls&sni=3.66-02.kdns.fr&type=httpupgrade#🇺🇸 США 42 MASSIVEGRID LTD%20t.me%2Frjsxrd",
   "ok": false,
   "ts": 1796232996.5
- },
- "cf9db2bc4e3ab0b3acd5377a7e44f315626770bde1880605ad9ac7f24c38f7f2": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://774c9b17-929d-464a-bff6-08fa22cc5742@188.225.44.208:443?alpn=h2%2Chttp%2F1.1&encryption=none&security=tls&serviceName=rpc.v2.ObjectService&sni=origin.dgmasterai.org&type=grpc&fp=ios#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96146",
-  "ok": false,
-  "ts": 1796225977.0
  },
  "cfc76b6be19c4c858ecb1d889e4d4f124ba49386e8fe4e5fc622765f7514ca54": {
   "country": "",
@@ -21029,12 +20237,12 @@
  },
  "d0eaafb59e68b206355164d99383f1412f573b072d83a6eb7449c4fbc9cc881a": {
   "country": "CH",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 2423,
-  "link": "vless://8c0676ea-ac9f-4de5-9c6f-b0de31e38704@48.102.48.94:443?type=tcp&security=reality&flow=xtls-rprx-vision&fp=chrome&pbk=rS6r3PZQHZp31tnOmJAuCme4xJgsak_JsZ5hTPwpuiY&sid=8b8dd8a1c0c468d3&sni=ch.primarymaster.online#Бесплатный VPN tg:VLESSFORU 🇺🇸%20t.me%2Frjsxrd",
+  "link": "vless://8c0676ea-ac9f-4de5-9c6f-b0de31e38704@48.102.48.94:443?type=tcp&security=reality&flow=xtls-rprx-vision&fp=chrome&pbk=rS6r3PZQHZp31tnOmJAuCme4xJgsak_JsZ5hTPwpuiY&sid=8b8dd8a1c0c468d3&sni=ch.primarymaster.online#%F0%9F%8C%90%20%D0%9D%D0%B5%D0%B8%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%BE%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9649",
   "ok": true,
   "ok_ts": 1796308583.7,
-  "ts": 1796308583.7
+  "ts": 1796313338.2
  },
  "d14c47e0fbb695dae6d77323bc228f169a4493474b4ab9114919a251bbd4b54f": {
   "country": "",
@@ -21062,14 +20270,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306509.0
- },
- "d1a3a8dd68a946da2a036bf4d17e43faba5c0087349afcc73261a37d6778200f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://67952583-8572-42e1-943d-0602794f885b@103.106.229.177:21001?&security=reality&pbk=IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA&sid=a51c3ccb2320024a&fp=chrome&sni=www.cloudflare.com&type=tcp&headerType=none&host=www.cloudflare.com&path=%2F#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%20-%20103.106.229.177%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225818.0
  },
  "d1aa76bb22e20c8c9f5626dc7250bd098c4283fcabfe39536cad0c53eed63524": {
   "country": "",
@@ -21418,14 +20618,6 @@
   "ok_ts": 0.0,
   "ts": 1796306473.8
  },
- "d5117f60232b2353fd316590563fd22627821aed7b25ec53d6c68748983d4048": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://06b21aa9-65fe-4896-b0b6-a72182e1ed8a@212.227.235.66:2053?encryption=none&pbk=vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU&security=reality&sid=385366c80310403d&sni=www.apple.com&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%23358%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225924.2
- },
  "d553fe7221da8421b45a28b5ba4447dd76486dc4743b2e86cd93950e594fd780": {
   "country": "",
   "fails": 1,
@@ -21533,11 +20725,11 @@
  "d69070352bfe3be27755a65477436eacd6c7d4a202b985b1917833812fbb65fb": {
   "country": "",
   "fails": 0,
-  "latency_ms": 3228,
+  "latency_ms": 5851,
   "link": "hy2://40639730-e027-11ea-87ad-f23c913c8d2b@e310c2d4-tpneo0-tsr0am-z93q.hk3.hyhuawei.com:443?sni=e310c2d4-tpneo0-tsr0am-z93q.hk3.hyhuawei.com#%F0%9F%87%AD%F0%9F%87%B0%20%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9614",
   "ok": true,
-  "ok_ts": 1796308650.9,
-  "ts": 1796308650.9
+  "ok_ts": 1796313337.2,
+  "ts": 1796313337.2
  },
  "d6b06273d06f65ee17b1780b76a5bef3023d3bf9e316e5b91e2a989cfe443b6d": {
   "country": "",
@@ -21616,14 +20808,6 @@
   "link": "vless://7e8d6cdc-794e-4bfb-bda7-6d9be6a71435@151.101.129.242:443?encryption=none&fp=firefox&host=barbered-mattocks.video-streams.org&path=/ws&security=tls&sni=barbered-mattocks.video-streams.org&type=ws#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96100",
   "ok": false,
   "ts": 1796236624.3
- },
- "d75b91115b14909b5b454b95dfbf059f90da41eb4652104e1e7169412710398c": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://abd924f4-132d-4ad3-ac2a-3aa01b8e5923@minimize-evenness.cdn-content.com:443?encryption=none&security=tls&fp=chrome&alpn=http%2F1.1&type=ws&host=minimize-evenness.cdn-content.com&path=%2Fws#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%20140.248.149.242%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225963.3
  },
  "d76b5f008b654fe50ade7bb954e47d1696cf0d1e3579c14f422e7a6a8d93ca65": {
   "country": "",
@@ -21946,14 +21130,6 @@
   "ok_ts": 0.0,
   "ts": 1796306573.8
  },
- "daa56719323b19bb4576c1bf14b857a6e0f5a268ce9daa221cf94adcc5d67fc0": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://1dd30078-c035-4a9f-84ea-05eb0daa5afb@88.216.214.255:443?type=tcp&security=reality&flow=xtls-rprx-vision&fp=firefox&pbk=C7c9W3COhLMvGQ8WzGwqvULK1ua_K17nDzTDWbE-xGE&sid=54a55c80ed16f17b&sni=se.zainet.tech&encryption=none#🇸🇪 [WL] Сервер 103",
-  "ok": false,
-  "ts": 1796225964.6
- },
  "dab2c8b54c250659677db97380016114bc8bdd7e3d76a3d52240f962be1c08fb": {
   "country": "",
   "fails": 1,
@@ -22164,11 +21340,11 @@
  "dd10dd711499cd3de96bd38a468fa3aba8b3cfb6481e7eb03dfad514e1caab98": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1455,
+  "latency_ms": 4082,
   "link": "hysteria2://6d4abac0-86e6-11ef-83cc-f23c913c8d2b@64d3ec36-tpneo0-tw2fdz-1s824.hk3.hyhuawei.com:443?sni=64d3ec36-tpneo0-tw2fdz-1s824.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308626.7,
-  "ts": 1796308626.7
+  "ok_ts": 1796313328.7,
+  "ts": 1796313328.7
  },
  "dd182742dd4607cf94e618674aa7ee26b81623f65b960eda84df377326a7df8c": {
   "country": "",
@@ -22226,19 +21402,11 @@
  "ddbd4cad7ff7f0cb5c2fc987bd895878698773b84bb0017ff287a8fabe144e1a": {
   "country": "FI",
   "fails": 0,
-  "latency_ms": 198,
-  "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.137:443?security=tls&fp=firefox&sni=rxzklqfbjuwnrhxrmk.fcloudservices.site#%F0%9F%8C%90%20%D0%9D%D0%B5%D0%B8%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%BE%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%963",
+  "latency_ms": 189,
+  "link": "vless://00000000-0000-0001-0000-000000000000@176.114.83.137:443?security=tls&fp=firefox&sni=rxzklqfbjuwnrhxrmk.fcloudservices.site#%F0%9F%87%AB%F0%9F%87%AE%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%963",
   "ok": true,
-  "ok_ts": 1796308566.9,
-  "ts": 1796308566.9
- },
- "ddbf09d1b9b3db9056c50cfd67d90f7f6ef5ed354071096524c27a185ce0e814": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://277117c5-7d11-44e7-b340-58a183d5c190@87.239.135.157:10443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=ads.x5.ru&pbk=lqVd5af0a6nrAXYbIYFoQ7J-KVCyP4XcE04MSoKc7iE&sid=7aef798c508200d7&fp=firefox#Бесплатный VPN tg:VLESSFORU 🇵🇱%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225846.5
+  "ok_ts": 1796313303.1,
+  "ts": 1796313303.1
  },
  "ddd21713ead204e8e6f33ca6ea6079988c464089eb22db2ae8b4a4531fc5d66b": {
   "country": "",
@@ -22615,14 +21783,6 @@
   "ok_ts": 1796302445.1,
   "ts": 1796312174.8
  },
- "e1e4ab4f6788b285b2dfe05017bf7be8af28b102db95a4ebaae557c9c34269f1": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.198:23576/?type=tcp&encryption=none&flow=xtls-rprx-vision&sni=fuck.rkn&fp=chrome&security=reality&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&sid=01#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%2015.204.97.198%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225881.2
- },
  "e1e971029c5fa82cedfd57e88d767107e9154867a63a13902bd95d9a120755aa": {
   "country": "",
   "fails": 1,
@@ -22631,14 +21791,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302498.6
- },
- "e1eab83b975b60c097e9aee8eb42515af56c0191d0adefe69b631775a937724f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://c36ff30a-6f32-46e0-bb2f-fc2f64b0e21f@196.196.148.228:443?security=reality&fp=firefox&pbk=h2M18On2dp9syLnPQJ0-sMvN1RBQNdGh5I8hQEWR4Do&sid=e8ad90b7cad2ed75&sni=21fe89t.de19.h1clayd.click#Бесплатный VPN tg:VLESSFORU 🇳🇪%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225993.6
  },
  "e1eefa799edddc4c5ca54378c58c7a4e09a1d3ecf4566bab2a4b3ca28f9b8602": {
   "country": "",
@@ -22714,12 +21866,12 @@
  },
  "e2a269dd8c351a8b681e5027640b3de80b3d5063a1c8f057d3b1d3784e99c108": {
   "country": "JP",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 2310,
   "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@162.159.254.3:443?host=jp3.yohototo.top&path=%2Ftyxyws&security=tls&sni=jp3.yohototo.top&type=ws&fp=firefox#162.159.254.3%20-%20By%20q31r",
   "ok": true,
   "ok_ts": 1796308583.2,
-  "ts": 1796308583.2
+  "ts": 1796313329.3
  },
  "e2bb14d3d0fc39f9976a6523d1b384b54397e4a0b723c14da186202135c776ce": {
   "country": "",
@@ -22831,11 +21983,11 @@
  "e3c31528de721beabdbd8235261108bd22034cd697c3cfed556acada86fc1619": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1083,
+  "latency_ms": 846,
   "link": "hysteria2://adbd0a82-3336-11ed-bd7c-f23c913c8d2b@232e1831-tpneo0-truoje-1uni.hk3.hyhuawei.com:443?sni=232e1831-tpneo0-truoje-1uni.hk3.hyhuawei.com#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%238014%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308606.0,
-  "ts": 1796308606.0
+  "ok_ts": 1796313322.3,
+  "ts": 1796313322.3
  },
  "e3d2bc08fdf97a0e541e57c40d0485502b5bdf815ac7f8028abf72d33157b5d9": {
   "country": "",
@@ -22898,14 +22050,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306619.8
- },
- "e42e21cac3c830cd14058e93dc4498d83aba973343f61be5f2bfb1721126c216": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://845e6531-adaf-03f6-b123-50e72ea76266@222.167.237.41:443?encryption=none&flow=xtls-rprx-vision&fp=firefox&pbk=JJQwSuL_7aAE-FOv2IhdgJDeOhaov6mGy0creHuakTU&security=reality&sid=dc3dbf03&sni=sable-moor.cdn.cachefleet.com&type=tcp#🇰🇿 Казахстан 7 VK Tech Kazakhstan LLP%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225810.1
  },
  "e43043a3f6a86c1a0c2111a33afd28ea21b2ce5ba82d47e53007f0c27dea30df": {
   "country": "",
@@ -23018,11 +22162,11 @@
  "e5087205fd9dc2b036deb06aacd0a8e88f82f1ef99469563245be1718b607141": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 1128,
+  "latency_ms": 2958,
   "link": "hysteria2://8bb68d04-6973-11ee-b518-f23c9164ca5d@0cf86c58-tpneo0-tpv2b9-1o8ak.hk3.hyhuawei.com:443?sni=0cf86c58-tpneo0-tpv2b9-1o8ak.hk3.hyhuawei.com#Бесплатный VPN tg:VLESSFORU 🇭🇰%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308634.3,
-  "ts": 1796308634.3
+  "ok_ts": 1796313325.0,
+  "ts": 1796313325.0
  },
  "e5172bf79c17ca5aa2bc883ef267c1c3d1c8727ed97f193d93003c5ce55808d6": {
   "country": "",
@@ -23068,14 +22212,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306902.0
- },
- "e54ea15d3937c9086a32374112cbbd64810a0fa1352d292cddf4582c34805f76": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "hysteria2://71c06fbb-13e5-432b-bcbb-51510c7a7934@pukpukserver.cakecat.cc:4443#%F0%9F%87%BA%F0%9F%87%BF%20%5BHY%5D%20%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%20%239547%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225918.0
  },
  "e553e73f5c785f4219a9f2e751b9f8ba7556f5367cc407d4f7e85b6bb15e7272": {
   "country": "",
@@ -23148,14 +22284,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306512.8
- },
- "e63b337a6f09f0ec30a97f1c17808b28c21808879c7417f051c9f853f38cd1cb": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.97:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231642%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225909.9
  },
  "e64d2585694f55686eb7f83b3126fa4144eb987e52acb654f1347ff9d69deece": {
   "country": "",
@@ -23334,14 +22462,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306619.4
- },
- "e7d3538fd7ac81b12de2eb8cfe80a17fd08a81b813e863c387c77cdc6235740a": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://81dc0b61-f9fe-4ad6-8b4e-b8c067b73712@152.228.139.33:35108?encryption=none&mode=gun&pbk=X_lOw5Zz4SJBa1cRHV4dAq5msYE-ClY5-WNcBmBWRxg&security=reality&serviceName=grpc-common3&sid=52add08b86a5ccea&sni=www.nvidia.com&type=grpc&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%233090%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226136.5
  },
  "e7d3a6505fb3fd5354629d8b68dbd9f5397a9a2091fe3126cb9c500b4a0523ab": {
   "country": "",
@@ -23645,14 +22765,6 @@
   "ok_ts": 0.0,
   "ts": 1796306594.1
  },
- "eadfd383164eab971b4ead0e9fa45366a65898dc6945e5817d37a10b917a28aa": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://5766b0db-39c2-4140-8111-b3751d7b444f@217.60.179.164:443?flow=xtls-rprx-vision&security=reality&sni=genodes9.izzzyvpn.space&fp=firefox&pbk=HhT4hIE5xPgHpFlTbIDfIYNt94QEeozt_7rTZvcNWW0&sid=594c9983cbcf981a#Бесплатный VPN tg:VLESSFORU 🇩🇪%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225964.3
- },
  "eb0d7fe9798ed715f1db6d05018fbca024d385ed779be63666299145ca44c085": {
   "country": "",
   "fails": 1,
@@ -23915,11 +23027,11 @@
  "ecfc4c4d982cd3cb89e927ab6b4e58d69bb1914c2a771da0d1518a2176820ccf": {
   "country": "HK",
   "fails": 0,
-  "latency_ms": 660,
+  "latency_ms": 2634,
   "link": "hysteria2://61c4be90-6235-11ec-a8bf-f23c91cfbbc9@14f9d64f-tlsio0-tr9h64-1f1f1.hk3.hyhuawei.com:443?sni=14f9d64f-tlsio0-tr9h64-1f1f1.hk3.hyhuawei.com#%F0%9F%87%BA%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%A8%D0%90%20%237965%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd",
   "ok": true,
-  "ok_ts": 1796308601.7,
-  "ts": 1796308601.7
+  "ok_ts": 1796313323.1,
+  "ts": 1796313323.1
  },
  "ed0f865d94db2c79dc1bbc067ca76d34ab542718e05c130007442f1e9e813dc4": {
   "country": "",
@@ -23938,14 +23050,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302587.5
- },
- "ed3867b8b7d05a1a921b9d93189744af7b3f2b73783a84c32791016ddfcd5cb7": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@186.190.215.12:52014?flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%232383%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225928.7
  },
  "ed558dc2fc4bc72a6280b51b23a9de9614d782d413cab2f76cad0d591a1b958c": {
   "country": "",
@@ -24096,14 +23200,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796302947.3
- },
- "eec7fb629028a4336dc2e02d2a2e7fa14e1c3492b9362cb836a0c18aa5f3fffa": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.219:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231566%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796226128.3
  },
  "eeccbb4c1737a363ef321068d1a47bcba018f6e31bb1c669c3d8b56424f16d0a": {
   "country": "",
@@ -24260,12 +23356,12 @@
  },
  "f03c357312c2d9e5d18e2a86544542bc8c467315a20f7fa52517bbc8fd75d4be": {
   "country": "JP",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 5366,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.17.50.53:443?&security=tls&fp=chrome&sni=jp3.yohototo.top&type=ws&headerType=none&host=jp3.yohototo.top&path=%2Ftyxyws#104.17.50.53%20-%20By%20q31r",
+  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@104.17.50.53:443?&security=tls&fp=chrome&sni=jp3.yohototo.top&type=ws&headerType=none&host=jp3.yohototo.top&path=%2Ftyxyws#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9629",
   "ok": true,
   "ok_ts": 1796308587.6,
-  "ts": 1796308587.6
+  "ts": 1796313309.1
  },
  "f05699d06b3aa129843ef0d3f3790c104bd6ef04f27ad0d7f47c688d5729cd88": {
   "country": "",
@@ -24274,14 +23370,6 @@
   "link": "ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0=@3.64.255.83:443#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%961",
   "ok": false,
   "ts": 1796236630.7
- },
- "f05d84d5101dbd3e7bcae0a89f4094f97ad9e6231d1418952f5db01957c3d25f": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.87:23576?flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sni=fuck.rkn&type=tcp&fp=edge#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231626%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225903.0
  },
  "f05e82d3d6c42da93147788ccc3397b3bf63bf7ab05962416f648cf566f7d781": {
   "country": "",
@@ -24508,14 +23596,6 @@
   "ok_ts": 0.0,
   "ts": 1796306984.4
  },
- "f2ad70aa9acef7df8929ada32ecfaa130a5fff330f26afb7ec6da940ead5d708": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://1dd30078-c035-4a9f-84ea-05eb0daa5afb@88.216.214.255:443?flow=xtls-rprx-vision&pbk=C7c9W3COhLMvGQ8WzGwqvULK1ua_K17nDzTDWbE-xGE&security=reality&sid=54a55c80ed16f17b&sni=se.zainet.tech&type=tcp&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%23760%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225957.8
- },
  "f2cf16cb8e8044cdea108c27d31575c27878072c4668bfaa7c59550b3b427b2c": {
   "country": "",
   "fails": 1,
@@ -24545,12 +23625,12 @@
  },
  "f2ed1b21ea0f747b3ec924129fc20996b86d97298db76e2c4aba419e1c9dcca0": {
   "country": "JP",
-  "fails": 0,
+  "fails": 1,
   "latency_ms": 5639,
-  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@172.67.156.147:443?&security=tls&fp=chrome&sni=jp3.yohototo.top&type=ws&headerType=none&host=jp3.yohototo.top&path=%2Ftyxyws#172.67.156.147%20-%20By%20q31r",
+  "link": "vless://4e4f1f70-5e56-4a76-bb9d-db087f4690c4@172.67.156.147:443?&security=tls&fp=chrome&sni=jp3.yohototo.top&type=ws&headerType=none&host=jp3.yohototo.top&path=%2Ftyxyws#%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%9648",
   "ok": true,
   "ok_ts": 1796308589.8,
-  "ts": 1796308589.8
+  "ts": 1796313329.5
  },
  "f2fa63f556d34eef4bdda71d71deb645c7b20ab20e6ffc59c4da9ef0d399f2c8": {
   "country": "",
@@ -24685,14 +23765,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796307009.3
- },
- "f3f138e2fbf1f7e8ed328b863f1e309eb4ab6b3bb5053c1aa9cea9dbb010aa9a": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.198:23576?encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&security=reality&sid=01&sni=fuck.rkn&type=tcp&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231552%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225880.0
  },
  "f402c60ea41addacb0806173f473ecd47e063b34da79d9159414d7d93e7feee8": {
   "country": "DE",
@@ -24896,14 +23968,6 @@
   "ok_ts": 0.0,
   "ts": 1796304928.7
  },
- "f5e134f538f1deba46c6009753acd6f71874e8c54449a6c35648b2586eddc232": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://476bdb75-0d9b-49f2-a492-4cd68f594d32@ghosts-spasm.quick-cdn.net:443?encryption=none&security=tls&sni=ghosts-spasm.quick-cdn.net&fp=chrome&alpn=http%2F1.1&type=ws&host=ghosts-spasm.quick-cdn.net&path=%2Fws#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20-%20146.75.29.242%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225963.0
- },
  "f614dfcf5cb5269239e3b7a3cbc2532fa85f32445f797aa61173b2248a9ce5aa": {
   "country": "",
   "fails": 1,
@@ -24939,14 +24003,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796304950.1
- },
- "f668d4c5f3032c79b0e50f2e35edfe6eeb4ae1f2af9297b9cde81512ec68e022": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://50414e45-4c5f-5a45-5553-9e1ac30cd7dd@172.67.203.51:443?encryption=none&fp=firefox&host=0czr0xeduuns.klzgveeoumws.workers.dev&path=/stream/PANEL_ZEUS/9e1ac30cd7dd&security=tls&sni=0czr0xeduuns.klzgveeoumws.workers.dev&type=ws#🇸🇪 Швеция 2 Cloudflare, Inc.%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225845.1
  },
  "f67b272384a33a3dfa0cc54476298d5ebd6aa1dba43c9a465eb95c68d9c69d67": {
   "country": "",
@@ -25010,14 +24066,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306294.0
- },
- "f71ed9716e724ec81a4e6d5584669f1f4bb9570a60a488305592755cc92df076": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@164.37.224.229:443?encryption=none&fp=firefox&pbk=rC0P9Nemb56CF3CeqfpFGtKWsHBiv4d_60oYXlMRUTI&security=reality&serviceName=2b7274e5a1b6&sid=3b000ab2b01eaa42&sni=e6d5a0g.nl1.h1clayd.click&type=grpc#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20%D0%91%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%85%20%E2%84%96108",
-  "ok": false,
-  "ts": 1796225989.4
  },
  "f7348417f1029f62c5a60d92b296244ec5e5c77b34ef98485dc9efe70a1b1b38": {
   "country": "",
@@ -25134,14 +24182,6 @@
   "link": "vless://c90395e6-2140-47ad-a54d-9b166729d3ef@147.45.175.81:443?encryption=none&fp=firefox&host=xsru2.freeddns.org&path=wsru&security=tls&sni=xsru2.freeddns.org&type=ws#%F0%9F%87%B7%F0%9F%87%BA%20Russia%20-%20147.45.175.81%20-%20By%20q31r",
   "ok": false,
   "ts": 1796233016.2
- },
- "f932077830139d36585266585f86b688c6fa18248a503929b92b5490bff0f038": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://f131d292-d3c2-42b3-bcea-f9712c31b303@185.71.216.177:2090?security=reality&type=tcp&packetEncoding=xudp&sni=www.apple.com&fp=chrome&flow=xtls-rprx-vision&sid=bb472a184677af64&pbk=qBobe6KSNkFLqTPCffcJo0nXgxy-3JKru9WRqY9rkjk&encryption=none#%F0%9F%87%B9%F0%9F%87%B7%20T%C3%BCrkiye%20-%20185.71.216.177%20-%20By%20q31r",
-  "ok": false,
-  "ts": 1796225833.0
  },
  "f932c321d95879f0adbfbe2e47c327e1ac03b042a4826cb10b6ca5924b0ea3f9": {
   "country": "",
@@ -25802,14 +24842,6 @@
   "ok": false,
   "ok_ts": 0.0,
   "ts": 1796306365.8
- },
- "feaab58e8cd652c064a358e3a998d4576eb40ad455fd587aa4bf084f6c3c4a00": {
-  "country": "",
-  "fails": 1,
-  "latency_ms": null,
-  "link": "vless://36edddde-95f7-4f30-966e-6c19c737ef55@free.fugui.lol:54075?type=tcp&encryption=none&host=&path=&headerType=none&quicSecurity=none&serviceName=&security=reality&flow=xtls-rprx-vision&fp=ios&insecure=0&pcs=&sni=swdist.apple.com&pbk=IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ&sid=fa514b83#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%231043%20t.me%2Frjsxrd",
-  "ok": false,
-  "ts": 1796225951.5
  },
  "fecc29cf551ae9fad212e70ed3bd9cbca8f31d5327b62f4806d89ae731775b05": {
   "country": "",
