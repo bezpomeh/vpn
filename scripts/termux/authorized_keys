@@ -1,0 +1,3 @@
+# Временный ключ для первичной настройки приставки с ПК.
+# Это только публичная часть; приватный ключ остаётся на ПК.
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKv2xRq5iQeMB5FVWImEKzxY90HThvI1j8F/CDBf94If vpn-checker-pc

@@ -166,11 +166,13 @@ def count_fresh(cache: dict, now: float) -> int:
 def find_singbox(explicit: str | None, repo: Path) -> str | None:
     if explicit:
         return explicit if Path(explicit).exists() else None
-    local = repo / "tools" / "sing-box.exe"
-    if local.exists():
-        return str(local)
+    # Windows-сборка лежит как sing-box.exe, Linux/Android/Termux — без расширения.
     for name in ("sing-box.exe", "sing-box"):
-        from shutil import which
+        local = repo / "tools" / name
+        if local.exists():
+            return str(local)
+    from shutil import which
+    for name in ("sing-box.exe", "sing-box"):
         found = which(name)
         if found:
             return found
