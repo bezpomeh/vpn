@@ -240,6 +240,11 @@ def main(argv: list[str] | None = None) -> int:
         retry_hours = min(retry_hours, 3.0)
         log(f"рабочих дома {fresh_working}, пол {LOCAL_FLOOR_MIN} — "
             f"расширяю поиск: неудачные повторяю каждые {retry_hours:g} ч")
+    elif fresh_working < LOCAL_TARGET_MIN:
+        # Пол уже есть, но до цели далеко — продолжаем искать чаще обычного.
+        retry_hours = min(retry_hours, 4.0)
+        log(f"рабочих дома {fresh_working}, цель {LOCAL_TARGET_MIN} — "
+            f"продолжаю поиск: неудачные повторяю каждые {retry_hours:g} ч")
     queue = [(urgency(cfg, cache, now_ts, args.refresh_hours, retry_hours), cfg)
              for cfg in configs]
     todo = [cfg for u, cfg in sorted(queue, key=lambda x: x[0]) if u < 9]
