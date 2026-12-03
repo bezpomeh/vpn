@@ -31,8 +31,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check import (  # noqa: E402
-    LOCAL_FAILS_TO_DEMOTE, LOCAL_TARGET_MIN, NO_WINDOW, Config, parse_link, test_one,
-    write_text_file,
+    LOCAL_FAILS_TO_DEMOTE, LOCAL_FLOOR_MIN, LOCAL_PUBLISH_FRESH_HOURS,
+    LOCAL_TARGET_MIN, NO_WINDOW, Config, parse_link, test_one, write_text_file,
 )
 
 
@@ -146,6 +146,23 @@ def urgency(cfg: Config, cache: dict, now: float,
     return 2 if age >= retry_hours * 3600 else 9
 
 
+def count_fresh(cache: dict, now: float) -> int:
+    """Сколько уникальных адресов реально работает сейчас (свежий успех)."""
+    eps: set[str] = set()
+    for v in cache.values():
+        if not isinstance(v, dict) or not v.get("ok"):
+            continue
+        if int(v.get("fails") or 0) != 0:
+            continue
+        ok_ts = v.get("ok_ts")
+        if not isinstance(ok_ts, (int, float)) or now - ok_ts >= LOCAL_PUBLISH_FRESH_HOURS * 3600:
+            continue
+        cfg = parse_link(str(v.get("link") or ""))
+        if cfg is not None:
+            eps.add(cfg.where)
+    return len(eps)
+
+
 def find_singbox(explicit: str | None, repo: Path) -> str | None:
     if explicit:
         return explicit if Path(explicit).exists() else None
@@ -216,12 +233,20 @@ def main(argv: list[str] | None = None) -> int:
 
     now_ts = time.time()
     prev_hb = heartbeat_ts(hb_path)
-    queue = [(urgency(cfg, cache, now_ts, args.refresh_hours, args.retry_hours), cfg)
+    fresh_working = count_fresh(cache, now_ts)
+    retry_hours = args.retry_hours
+    if fresh_working < LOCAL_FLOOR_MIN:
+        # Пол не набран — ищем активнее: чаще повторяем мёртвых кандидатов.
+        retry_hours = min(retry_hours, 3.0)
+        log(f"рабочих дома {fresh_working}, пол {LOCAL_FLOOR_MIN} — "
+            f"расширяю поиск: неудачные повторяю каждые {retry_hours:g} ч")
+    queue = [(urgency(cfg, cache, now_ts, args.refresh_hours, retry_hours), cfg)
              for cfg in configs]
     todo = [cfg for u, cfg in sorted(queue, key=lambda x: x[0]) if u < 9]
     cached_ok = sum(1 for v in cache.values() if isinstance(v, dict) and v.get("ok"))
     log(f"кандидатов {len(configs)} ({source_name}), к проверке {len(todo)}, "
-        f"рабочих в кэше {cached_ok} (цель {LOCAL_TARGET_MIN})")
+        f"рабочих в кэше {cached_ok}, свежих {fresh_working} "
+        f"(цель {LOCAL_TARGET_MIN}, пол {LOCAL_FLOOR_MIN})")
     if not todo:
         log("всё свежее — проверять нечего")
         if args.no_push:
@@ -273,7 +298,7 @@ def main(argv: list[str] | None = None) -> int:
                 # неудаче, поэтому облако смотрит именно на ok_ts: старый
                 # «работает» не должен попадать в подписку как свежий.
                 ok_ts = round(time.time(), 1)
-            elif not prev or prev_age > args.retry_hours * 3600:
+            elif not prev or prev_age > retry_hours * 3600:
                 fails = 1
                 ok_ts = round(float(prev_ok_ts), 1)
             else:
@@ -308,12 +333,14 @@ def main(argv: list[str] | None = None) -> int:
     write_text_file(cache_path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
 
     working = sum(1 for v in cache.values() if isinstance(v, dict) and v.get("ok"))
+    fresh_after = count_fresh(cache, time.time())
     log(f"готово за {time.time() - started:.0f} c: рабочих в этом прогоне "
-        f"{ok_count} из {len(configs)}, всего рабочих в кэше {working} "
-        f"(цель {LOCAL_TARGET_MIN})")
-    if working < LOCAL_TARGET_MIN:
-        log(f"  ! до цели не хватает {LOCAL_TARGET_MIN - working} — продолжим "
-            "в следующие запуски, когда облако пришлёт новых кандидатов")
+        f"{ok_count} из {len(configs)}, всего рабочих в кэше {working}, "
+        f"свежих адресов {fresh_after} (цель {LOCAL_TARGET_MIN}, пол {LOCAL_FLOOR_MIN})")
+    if fresh_after < LOCAL_FLOOR_MIN:
+        log(f"  ! до пола не хватает {LOCAL_FLOOR_MIN - fresh_after} — поиск продолжится")
+    elif fresh_after < LOCAL_TARGET_MIN:
+        log(f"  ! до цели не хватает {LOCAL_TARGET_MIN - fresh_after} — продолжим искать")
 
     if args.no_push:
         return 0

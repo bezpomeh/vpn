@@ -646,6 +646,11 @@ LOCAL_PUBLISH_FRESH_HOURS = 2.5
 # Дольше этого — не «работает», а «еле ползёт»: такие конфиги не занимают
 # домашние места, их заменяют проверенные облаком.
 LOCAL_MAX_LATENCY_MS = 2000
+# Нижний порог: если быстрых не хватает, добираем до 50 более медленными
+# (но всё равно рабочими), а проверка продолжает искать новые.
+LOCAL_FLOOR_MIN = 50
+# Совсем медленные (дольше этого) в подписку не берём даже ради пола.
+LOCAL_FLOOR_LATENCY_MS = 6000
 # Сколько неудач подряд нужно, чтобы опустить конфиг. Антивирус (ESET) и разовые
 # сбои сети тоже дают «не открылось», и один случай не должен портить подписку.
 LOCAL_FAILS_TO_DEMOTE = 2
@@ -654,7 +659,7 @@ LOCAL_ONLINE_HOURS = 4.0
 # Цель: подписка из рабочих в домашней сети конфигов — минимум 100.
 LOCAL_TARGET_MIN = 100
 # Сколько живых кандидатов отдавать домашней проверке за прогон.
-CANDIDATES_LIMIT = 1200
+CANDIDATES_LIMIT = 2400
 
 
 def read_json_dict(path: Path) -> dict[str, Any]:
@@ -694,13 +699,13 @@ def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str,
                     ok_ts = ts
                 latency = item.get("latency_ms")
                 fresh = now - float(ok_ts) < LOCAL_PUBLISH_FRESH_HOURS * 3600
-                fast = (not isinstance(latency, (int, float))
-                        or latency <= LOCAL_MAX_LATENCY_MS)
+                usable = (not isinstance(latency, (int, float))
+                          or latency <= LOCAL_FLOOR_LATENCY_MS)
                 # Последняя проверка должна быть успешной: конфиг, который уже
                 # один раз не открылся, в подписку не берём (sticky-статус
                 # остаётся в кэше только как защита от единичного сбоя).
                 last_ok = int(item.get("fails") or 0) == 0
-                if fresh and fast and last_ok and now - ts < LOCAL_TRUE_TTL_HOURS * 3600:
+                if fresh and usable and last_ok and now - ts < LOCAL_TRUE_TTL_HOURS * 3600:
                     value = True
                     r["local_latency_ms"] = latency
                     r["local_ok_ts"] = float(ok_ts)
@@ -750,7 +755,7 @@ def load_local_working(cache_path: Path, now: float,
         if int(item.get("fails") or 0) != 0:
             continue
         latency = item.get("latency_ms")
-        if isinstance(latency, (int, float)) and latency > LOCAL_MAX_LATENCY_MS:
+        if isinstance(latency, (int, float)) and latency > LOCAL_FLOOR_LATENCY_MS:
             continue
         link = str(item.get("link") or "").strip()
         if not link:
@@ -966,6 +971,8 @@ def write_outputs(
         "ru_submitted": (ru_stats or {}).get("submitted", 0),
         "ru_transport_errors": (ru_stats or {}).get("errors", []),
         "local_ok": (local_stats or {}).get("ok", 0),
+        "local_fast": (local_stats or {}).get("fast", 0),
+        "local_floor": (local_stats or {}).get("floor", LOCAL_FLOOR_MIN),
         "local_checked": (local_stats or {}).get("checked", 0),
         "local_mode": (local_stats or {}).get("mode", "off"),
         "local_target": (local_stats or {}).get("target", LOCAL_TARGET_MIN),
@@ -1014,12 +1021,15 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
         ru_line += ".\n\n"
 
     local_ok = status.get("local_ok") or 0
+    local_fast = status.get("local_fast") or 0
+    local_floor = status.get("local_floor", LOCAL_FLOOR_MIN)
     local_line = ""
     if local_ok:
+        fast_part = f", из них {local_fast} быстрых" if local_fast else ""
         local_line = (f"**Проверка в условиях реальных блокировок:** "
-                      f"{local_ok} конфигов подтверждены реальным подключением "
-                      f"(цель — не меньше {status.get('local_target', LOCAL_TARGET_MIN)}), "
-                      "остальные места занимают проверенные облаком.\n\n")
+                      f"{local_ok} конфигов подтверждены реальным подключением{fast_part} "
+                      f"(цель — не меньше {status.get('local_target', LOCAL_TARGET_MIN)}, "
+                      f"минимум — {local_floor}), остальные места занимают проверенные облаком.\n\n")
 
     block = f"""{start}
 {msk_line}
@@ -1342,13 +1352,22 @@ def main(argv: list[str] | None = None) -> int:
     #    зависела только от одной сети. Сортируем по задержке, а не по стране:
     #    пользователю важнее быстрый сервер. Один host:port — один слот.
     home_cap = min(limit, LOCAL_TARGET_MIN)
+    floor_cap = min(limit, LOCAL_FLOOR_MIN)
     used_ep: set[str] = set()
     home = [r for r in alive if r.get("local") is True]
     home.sort(key=lambda r: (
         r["local_latency_ms"] if isinstance(r.get("local_latency_ms"), (int, float)) else 10**9,
         r["latency_ms"] or 10**9,
     ))
-    picked = take_unique(home, home_cap, used_ep)
+    fast = [r for r in home
+            if isinstance(r.get("local_latency_ms"), (int, float))
+            and r["local_latency_ms"] <= LOCAL_MAX_LATENCY_MS]
+    picked = take_unique(fast, home_cap, used_ep)
+    fast_count = len(picked)
+    if len(picked) < floor_cap:
+        # Нижний порог: если быстрых мало, добираем рабочими, но более
+        # медленными — лучше 50 живых, чем 24 и 176 облачных.
+        picked += take_unique(home, floor_cap - len(picked), used_ep)
     home_count = len(picked)
     # 2) Остаток добираем облачными: подтверждённые из РФ, затем непроверенные;
     #    «не работает дома» не берём. Под другие страны — резерв.
@@ -1367,9 +1386,14 @@ def main(argv: list[str] | None = None) -> int:
     alive = picked
     # В статусе показываем, сколько домашних попало именно в подписку.
     local_stats["ok"] = home_count
-    if alive and home_count < LOCAL_TARGET_MIN:
-        log(f"  ! рабочих дома {home_count} из цели {LOCAL_TARGET_MIN}: "
-            "домашняя проверка продолжит набирать")
+    local_stats["fast"] = fast_count
+    local_stats["floor"] = LOCAL_FLOOR_MIN
+    if alive and home_count < LOCAL_FLOOR_MIN:
+        log(f"  ! домашних {home_count} из пола {LOCAL_FLOOR_MIN}: "
+            "домашняя проверка продолжит искать")
+    elif alive and fast_count < LOCAL_TARGET_MIN:
+        log(f"  ! быстрых дома {fast_count} из цели {LOCAL_TARGET_MIN}: "
+            f"домашних {home_count}, остальное место доберут облачные")
     for i, r in enumerate(alive, 1):
         pretty = f"{country_label(r.get('country', ''))} | Без помех №{i}"
         r["name"] = pretty
