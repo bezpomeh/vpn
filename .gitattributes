@@ -1,0 +1,4 @@
+# Все shell-скрипты должны лежать с LF: приставка на Android/Termux
+# не понимает CRLF в shebang и падает с «bad interpreter».
+*.sh text eol=lf
+scripts/termux/authorized_keys text eol=lf
