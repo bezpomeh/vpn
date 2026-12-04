@@ -11,7 +11,7 @@ on:
       max_test:
         description: "Сколько конфигов проверять за прогон"
         required: false
-        default: "5000"
+        default: "8000"
       timeout:
         description: "Таймаут одной проверки, сек"
         required: false
@@ -52,7 +52,7 @@ jobs:
 
       - name: Проверка конфигов
         env:
-          MAX_TEST: ${{ github.event.inputs.max_test || '5000' }}
+          MAX_TEST: ${{ github.event.inputs.max_test || '8000' }}
           TIMEOUT: ${{ github.event.inputs.timeout || '6' }}
         run: |
           python3 scripts/check.py \
