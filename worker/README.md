@@ -11,12 +11,18 @@
 - `GET /stats?key=STATS_KEY` — статистика (HTML), `?format=json` — JSON.
 - `GET /stats/summary` — публичные агрегаты (без ключа).
 - `GET /stats/badge.svg` — бейдж для README.
+- `GET /box/ru_cache?key=BOX_KEY` — кэш проверки из РФ (читает GitHub Actions).
 - `GET /box/<key>?key=BOX_KEY` — чтение `candidates`, `sub`, `local_cache`,
-  `ru_cache`, `heartbeat`, `status` для приставки.
+  `ru_cache`, `heartbeat`, `status` (оставлено для совместимости).
 - `POST /box/<key>?key=BOX_KEY` — запись `local_cache`, `ru_cache`,
-  `heartbeat`, `status` с приставки.
-- `PUT /ci/<key>?key=CI_KEY` — запись `sub`, `candidates`, `ru_cache`,
-  `status` из GitHub Actions.
+  `heartbeat`, `status` (оставлено для совместимости).
+- `PUT /ci/<key>?key=CI_KEY` — запись `sub`, `ru_cache`, `status` из GitHub Actions.
+
+Обмен с приставкой идёт через GitHub, а не через `/box/*`: с этой приставки
+`workers.dev` отдаёт ~0,3 КБ/с, а `raw.githubusercontent.com` — ~1,3 МБ/с.
+Приставка пишет кэш в служебную ветку `local`, облако читает его оттуда;
+пул кандидатов лежит в ветке `pool`. В обеих ветках один коммит без родителя,
+который перезаписывается, поэтому история не растёт.
 
 ## Ресурсы
 
