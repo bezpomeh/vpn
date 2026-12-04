@@ -27,12 +27,15 @@ echo "== arch: $ARCH, sing-box: $SB =="
 
 if [ ! -x tools/sing-box ]; then
     URL="https://github.com/SagerNet/sing-box/releases/download/v${VER}/sing-box-${VER}-${SB}.tar.gz"
+    TMP="${TMPDIR:-$PREFIX/tmp}"
+    mkdir -p "$TMP"
     echo "== download $URL =="
-    curl -fL --max-time 180 -o /tmp/sb.tar.gz "$URL" || {
+    curl -fL --max-time 300 -o "$TMP/sb.tar.gz" "$URL" || {
         echo "! не скачался sing-box"; exit 1; }
-    tar -xzf /tmp/sb.tar.gz -C /tmp || exit 1
-    cp "/tmp/sing-box-${VER}-${SB}/sing-box" tools/sing-box || exit 1
+    tar -xzf "$TMP/sb.tar.gz" -C "$TMP" || exit 1
+    cp "$TMP/sing-box-${VER}-${SB}/sing-box" tools/sing-box || exit 1
     chmod +x tools/sing-box
+    rm -rf "$TMP/sb.tar.gz" "$TMP/sing-box-${VER}-${SB}"
 fi
 
 tools/sing-box version | head -n 2
