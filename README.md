@@ -46,7 +46,7 @@
 ## Ссылка для добавления
 
 ```
-https://vpn-sub.pisa332008.workers.dev/sub
+https://vpn-sub.bezpomeh.workers.dev/sub
 ```
 
 Ссылка работает **только в VPN-клиентах**: Happ, Incy, v2rayNG, Streisand, Shadowrocket,
@@ -89,7 +89,7 @@ sing-box, Clash и подобных. Если открыть её в брауз�
 
 ## Статистика
 
-![Пользуются сегодня](https://vpn-sub.pisa332008.workers.dev/stats/badge.svg)
+![Пользуются сегодня](https://vpn-sub.bezpomeh.workers.dev/stats/badge.svg)
 
 Счётчик показывает, сколько устройств обновляли подписку сегодня. Уникальность считается
 по обезличенному хешу (IP + клиент), сырые адреса не сохраняются.
