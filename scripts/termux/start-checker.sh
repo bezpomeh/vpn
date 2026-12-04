@@ -26,6 +26,6 @@ while true; do
     # --lenient: одиночный таймаут на приставке не понижает рабочий конфиг.
     python scripts/local_probe.py \
         --singbox "$HOME/vpn-checker/tools/sing-box" \
-        --workers 4 --timeout 10 --max 600 --lenient \
+        --workers 4 --timeout 10 --max 600 --lenient --retry-ok \
         >> work/local_probe_cron.log 2>&1 || true
 done

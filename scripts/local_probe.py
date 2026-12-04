@@ -200,6 +200,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-pull", action="store_true", help="не делать git pull перед проверкой")
     ap.add_argument("--lenient", action="store_true",
                     help="не понижать конфиг из-за неудачи (для слабого железа)")
+    ap.add_argument("--retry-ok", action="store_true",
+                    help="вторая попытка для конфигов, которые уже работали")
     args = ap.parse_args(argv)
 
     started = time.time()
@@ -271,11 +273,22 @@ def main(argv: list[str] | None = None) -> int:
 
     results: dict[str, dict[str, object]] = {}
     ok_count = 0
+    # Рабочие конфиги, которые уже подтверждались раньше: им даём вторую
+    # попытку, если первая не удалась. На слабом железе одиночный таймаут —
+    # обычное дело, а потерять свежесть рабочего конфига дорого.
+    retry_keys = {k for k, v in cache.items() if isinstance(v, dict) and v.get("ok")}
+
+    def probe(cfg: Config, idx: int) -> dict[str, object]:
+        res = test_one(cfg, singbox, workdir, args.timeout, idx)
+        if not res.get("ok") and args.retry_ok and cfg.key in retry_keys:
+            res = test_one(cfg, singbox, workdir, args.timeout, idx)
+        return res
+
     with tempfile.TemporaryDirectory(prefix="local_probe_") as tmp, \
             ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         workdir = Path(tmp)
         futures = {
-            pool.submit(test_one, cfg, singbox, workdir, args.timeout, idx): cfg
+            pool.submit(probe, cfg, idx): cfg
             for idx, cfg in enumerate(configs)
         }
         done = 0
