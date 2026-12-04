@@ -1043,9 +1043,10 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
         elif local_fast:
             fast_part = f", из них {local_fast} быстрых"
         local_line = (f"**Проверка в условиях реальных блокировок:** "
-                      f"{local_ok} конфигов подтверждены реальным подключением из домашней сети{fast_part} "
+                      f"{local_ok} конфигов подтверждены реальным подключением из домашней сети{fast_part}; "
+                      f"остальные места занимают проверенные облаком "
                       f"(цель — не меньше {status.get('local_target', LOCAL_TARGET_MIN)}, "
-                      f"минимум — {local_floor}), остальные места занимают проверенные облаком.\n\n")
+                      f"минимум — {local_floor}).\n\n")
 
     block = f"""{start}
 {msk_line}
