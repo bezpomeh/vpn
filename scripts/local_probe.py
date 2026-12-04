@@ -136,13 +136,19 @@ def load_candidates(repo: Path, candidates_rel: str, sub_rel: str) -> tuple[list
 
 def urgency(cfg: Config, cache: dict, now: float,
             refresh_hours: float, retry_hours: float) -> int:
-    """0 — новый, 1 — рабочий на освежение, 2 — мёртвый на повтор, 9 — пропустить."""
+    """0 — рабочий на освежение, 1 — новый, 2 — мёртвый на повтор, 9 — пропустить."""
     item = cache.get(cfg.key)
     if not isinstance(item, dict) or not isinstance(item.get("ts"), (int, float)):
-        return 0
+        return 1
     age = now - float(item["ts"])
     if item.get("ok"):
-        return 1 if age >= refresh_hours * 3600 else 9
+        ok_ts = item.get("ok_ts")
+        if not isinstance(ok_ts, (int, float)):
+            ok_ts = float(item["ts"])
+        # Подтверждённые конфиги освежаем раньше новых: иначе поток новых
+        # кандидатов вытесняет рабочие, их ok_ts стареет и они выпадают
+        # из подписки, хотя сервер жив.
+        return 0 if now - float(ok_ts) >= refresh_hours * 3600 else 9
     return 2 if age >= retry_hours * 3600 else 9
 
 
