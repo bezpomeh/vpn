@@ -266,9 +266,11 @@ def main(argv: list[str] | None = None) -> int:
         f"(цель {LOCAL_TARGET_MIN}, пол {LOCAL_FLOOR_MIN})")
     if not todo:
         log("всё свежее — проверять нечего")
+        # Пульс пишем всегда: по нему облако понимает, что приставка включена,
+        # даже когда проверять нечего. --no-push отключает только git-пуш.
+        write_heartbeat(hb_path, cached_ok, 0)
         if args.no_push:
             return 0
-        write_heartbeat(hb_path, cached_ok, 0)
         if now_ts - prev_hb >= 1.5 * 3600:
             push_files(repo, [rel_hb])
         return 0
@@ -376,9 +378,11 @@ def main(argv: list[str] | None = None) -> int:
     elif fresh_after < LOCAL_TARGET_MIN:
         log(f"  ! до цели не хватает {LOCAL_TARGET_MIN - fresh_after} — продолжим искать")
 
+    # Пульс пишем и при --no-push: транспорт к GitHub делает start-checker.sh,
+    # а без свежего heartbeat облако считает приставку выключенной.
+    write_heartbeat(hb_path, working, len(configs))
     if args.no_push:
         return 0
-    write_heartbeat(hb_path, working, len(configs))
 
     # Коммитим, когда изменился набор рабочих конфигов или давно не обновлялся
     # «пульс» (по нему облако понимает, что ПК включён).

@@ -1,0 +1,15 @@
+name = "vpn-sub"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Секреты (BOX_KEY, CI_KEY, STATS_KEY, DEVICE_SALT) задаются отдельно
+# и не хранятся в репозитории. См. worker/README.md.
+
+[[kv_namespaces]]
+binding = "SUB"
+id = "32c92eac657e4e40868e995d24b8e44b"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vpn-stats"
+database_id = "6f43f96c-fe86-4f41-a6e5-0deb43604983"

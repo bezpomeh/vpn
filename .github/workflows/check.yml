@@ -34,9 +34,32 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      VPN_CI_URL: ${{ secrets.VPN_CI_URL }}
+      VPN_CI_KEY: ${{ secrets.VPN_CI_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Загрузить кэши
+        env:
+          RAW: https://raw.githubusercontent.com/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p output/data
+          fetch() {
+            curl -fsS "$1" -o "$2.tmp" && mv "$2.tmp" "$2" || rm -f "$2.tmp"
+          }
+          # Кэш и «пульс» домашней проверки — из служебной ветки local (пишет
+          # приставка). С GitHub раннер качает быстро; workers.dev с приставки
+          # почти не работает, поэтому данные ходят через GitHub.
+          fetch "$RAW/local/output/data/local_cache.json" output/data/local_cache.json
+          fetch "$RAW/local/output/data/local_heartbeat.json" output/data/local_heartbeat.json
+          # Прошлый пул кандидатов — из ветки pool (её пишет этот же workflow).
+          fetch "$RAW/pool/output/data/candidates.txt" output/data/candidates.txt
+          # Кэш проверки из РФ небольшой — его удобно держать в Cloudflare.
+          fetch "$VPN_CI_URL/box/ru_cache?key=$VPN_CI_KEY" output/data/ru_cache.json
+          ls -lh output/data/*.json output/data/candidates.txt 2>/dev/null || true
 
       - name: Установка sing-box
         run: |
@@ -74,11 +97,39 @@ jobs:
             --ru-ttl 12 \
             --repo "${{ github.repository }}"
 
+      - name: Опубликовать подписку в Cloudflare
+        run: |
+          set -euo pipefail
+          # Публичная подписка и статус — только в Cloudflare KV: в репозиторий
+          # они не попадают, поэтому ссылка не открывается в браузере.
+          curl -fsS -X PUT "$VPN_CI_URL/ci/sub?key=$VPN_CI_KEY" \
+            -H "Content-Type: text/plain; charset=utf-8" --data-binary @checked_wl.txt
+          curl -fsS -X PUT "$VPN_CI_URL/ci/ru_cache?key=$VPN_CI_KEY" \
+            -H "Content-Type: application/json" --data-binary @output/data/ru_cache.json
+          curl -fsS -X PUT "$VPN_CI_URL/ci/status?key=$VPN_CI_KEY" \
+            -H "Content-Type: application/json" --data-binary @output/data/status.json
+          echo "подписка и кэши отправлены в Cloudflare"
+
+      - name: Опубликовать пул кандидатов в ветку pool
+        run: |
+          set -euo pipefail
+          # Один коммит без родителя: ветка не растёт, история main не пухнет.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          idx="$RUNNER_TEMP/pool-index"
+          rm -f "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree --empty
+          GIT_INDEX_FILE="$idx" git add -f output/data/candidates.txt
+          tree=$(GIT_INDEX_FILE="$idx" git write-tree)
+          commit=$(printf 'pool: %s\n' "$(date -u +%FT%TZ)" | git commit-tree "$tree")
+          git push -f origin "$commit:refs/heads/pool"
+          echo "пул кандидатов обновлён"
+
       - name: Коммит результатов
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add checked_wl.txt output README.md
+          git add README.md output/data/status.json
           if git diff --cached --quiet; then
             echo "Изменений нет"
             exit 0

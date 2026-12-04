@@ -1,0 +1,90 @@
+# Cloudflare Worker
+
+Шлюз подписки. Хранит конфиги в KV, отдаёт их только VPN-клиентам и считает
+статистику в D1. В публичном репозитории конфигов нет.
+
+## Что делает
+
+- `GET /sub` — подписка. Проверяет `User-Agent`: Happ, Incy, v2rayNG, Streisand,
+  Shadowrocket, sing-box, Clash, Hiddify, Karing и др. Браузеру и `curl`
+  возвращает 404.
+- `GET /stats?key=STATS_KEY` — статистика (HTML), `?format=json` — JSON.
+- `GET /stats/summary` — публичные агрегаты (без ключа).
+- `GET /stats/badge.svg` — бейдж для README.
+- `GET /box/<key>?key=BOX_KEY` — чтение `candidates`, `sub`, `local_cache`,
+  `ru_cache`, `heartbeat`, `status` для приставки.
+- `POST /box/<key>?key=BOX_KEY` — запись `local_cache`, `ru_cache`,
+  `heartbeat`, `status` с приставки.
+- `PUT /ci/<key>?key=CI_KEY` — запись `sub`, `candidates`, `ru_cache`,
+  `status` из GitHub Actions.
+
+## Ресурсы
+
+| Что | Имя | ID |
+|---|---|---|
+| KV namespace | `vpn-sub` | `32c92eac657e4e40868e995d24b8e44b` |
+| D1 database | `vpn-stats` | `6f43f96c-fe86-4f41-a6e5-0deb43604983` |
+
+Секреты `BOX_KEY`, `CI_KEY`, `STATS_KEY`, `DEVICE_SALT` задаются через API
+Cloudflare и в репозитории не хранятся.
+
+## Деплой
+
+```bash
+cd worker
+wrangler deploy
+```
+
+Или через API (без Node):
+
+```bash
+curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/scripts/vpn-sub" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  -F "metadata=@metadata.json;type=application/json" \
+  -F "index.js=@src/index.js;type=application/javascript+module"
+```
+
+`metadata.json`:
+
+```json
+{
+  "main_module": "index.js",
+  "compatibility_date": "2024-11-01",
+  "bindings": [
+    { "type": "kv_namespace", "name": "SUB", "namespace_id": "32c92eac657e4e40868e995d24b8e44b" },
+    { "type": "d1", "name": "DB", "id": "6f43f96c-fe86-4f41-a6e5-0deb43604983" },
+    { "type": "secret_text", "name": "BOX_KEY", "text": "..." },
+    { "type": "secret_text", "name": "CI_KEY", "text": "..." },
+    { "type": "secret_text", "name": "STATS_KEY", "text": "..." },
+    { "type": "secret_text", "name": "DEVICE_SALT", "text": "..." }
+  ]
+}
+```
+
+## Схема D1
+
+```sql
+CREATE TABLE hits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts INTEGER NOT NULL,
+  day TEXT NOT NULL,
+  device TEXT NOT NULL,
+  client TEXT NOT NULL,
+  country TEXT
+);
+CREATE INDEX idx_hits_day ON hits(day);
+CREATE INDEX idx_hits_device ON hits(device);
+CREATE INDEX idx_hits_ts ON hits(ts);
+
+CREATE TABLE misses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts INTEGER NOT NULL,
+  ua TEXT NOT NULL,
+  country TEXT
+);
+CREATE INDEX idx_misses_ts ON misses(ts);
+```
+
+`device` — первые 16 байт SHA-256 от `IP|User-Agent|DEVICE_SALT`. Сырые IP
+не сохраняются. Это приблизительный счётчик устройств, а не людей: два
+устройства одного человека считаются двумя, общий NAT — одним.

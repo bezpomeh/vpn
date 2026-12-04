@@ -9,3 +9,13 @@ sing-box.exe
 work/
 .idea/
 .vscode/
+
+# Данные подписки живут в Cloudflare KV, а не в публичном репозитории
+checked_wl.txt
+output/links.txt
+output/sub/
+output/data/candidates.txt
+output/data/local_cache.json
+output/data/local_heartbeat.json
+output/data/ru_cache.json
+work/keys.env
