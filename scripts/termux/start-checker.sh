@@ -22,8 +22,9 @@ while true; do
     [ "$target" -gt "$now" ] || target=$((now + 3600))
     sleep $((target - now))
 
+    # 4 воркера и 10 с: на armv7l 6 воркеров и 6 с дают ложные «не работает».
     python scripts/local_probe.py \
         --singbox "$HOME/vpn-checker/tools/sing-box" \
-        --workers 6 --max 900 \
+        --workers 4 --timeout 10 --max 600 \
         >> work/local_probe_cron.log 2>&1 || true
 done
