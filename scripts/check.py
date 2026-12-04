@@ -646,6 +646,9 @@ LOCAL_PUBLISH_FRESH_HOURS = 2.5
 # Дольше этого — не «работает», а «еле ползёт»: такие конфиги не занимают
 # домашние места, их заменяют проверенные облаком.
 LOCAL_MAX_LATENCY_MS = 2000
+# Порог, после которого клиент (Incy) считает конфиг плохо работающим.
+# Не влияет на отбор — только на честную статистику в README и статусе.
+LOCAL_GOOD_LATENCY_MS = 300
 # Нижний порог: если быстрых не хватает, добираем до 50 более медленными
 # (но всё равно рабочими), а проверка продолжает искать новые.
 LOCAL_FLOOR_MIN = 50
@@ -701,10 +704,10 @@ def apply_local_cache(live: list[dict[str, Any]], cache_path: Path) -> dict[str,
                 fresh = now - float(ok_ts) < LOCAL_PUBLISH_FRESH_HOURS * 3600
                 usable = (not isinstance(latency, (int, float))
                           or latency <= LOCAL_FLOOR_LATENCY_MS)
-                # Последняя проверка должна быть успешной: конфиг, который уже
-                # один раз не открылся, в подписку не берём (sticky-статус
-                # остаётся в кэше только как защита от единичного сбоя).
-                last_ok = int(item.get("fails") or 0) == 0
+                # Одна неудача подряд ещё не приговор (см. LOCAL_FAILS_TO_DEMOTE):
+                # домашняя проверка бывает шумной, и одиночный таймаут не должен
+                # выкидывать рабочий конфиг из подписки.
+                last_ok = int(item.get("fails") or 0) < LOCAL_FAILS_TO_DEMOTE
                 if fresh and usable and last_ok and now - ts < LOCAL_TRUE_TTL_HOURS * 3600:
                     value = True
                     r["local_latency_ms"] = latency
@@ -752,7 +755,7 @@ def load_local_working(cache_path: Path, now: float,
             ok_ts = ts
         if now - float(ok_ts) >= LOCAL_PUBLISH_FRESH_HOURS * 3600:
             continue
-        if int(item.get("fails") or 0) != 0:
+        if int(item.get("fails") or 0) >= LOCAL_FAILS_TO_DEMOTE:
             continue
         latency = item.get("latency_ms")
         if isinstance(latency, (int, float)) and latency > LOCAL_FLOOR_LATENCY_MS:
@@ -972,6 +975,7 @@ def write_outputs(
         "ru_transport_errors": (ru_stats or {}).get("errors", []),
         "local_ok": (local_stats or {}).get("ok", 0),
         "local_fast": (local_stats or {}).get("fast", 0),
+        "local_good": (local_stats or {}).get("good", 0),
         "local_floor": (local_stats or {}).get("floor", LOCAL_FLOOR_MIN),
         "local_checked": (local_stats or {}).get("checked", 0),
         "local_mode": (local_stats or {}).get("mode", "off"),
@@ -996,8 +1000,15 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
     rows = []
     for i, r in enumerate(status["results"][:25], 1):
         name = (r.get("name") or "").replace("|", "/")[:40]
+        # У домашних конфигов показываем задержку из домашней сети, у остальных —
+        # облачную: пользователю важно то, что он увидит у себя.
+        local_lat = r.get("local_latency_ms")
+        if isinstance(local_lat, (int, float)):
+            lat_txt = f"{local_lat} ms (дома)"
+        else:
+            lat_txt = f"{r['latency_ms']} ms"
         rows.append(
-            f"| {i} | {r['protocol']} | `{r['host']}:{r['port']}` | {r['latency_ms']} ms | "
+            f"| {i} | {r['protocol']} | `{r['host']}:{r['port']}` | {lat_txt} | "
             f"{r.get('country') or '—'} | {name or '—'} |"
         )
     table = "\n".join(rows) if rows else "| — | *пока нет рабочих конфигов* | | | | |"
@@ -1021,13 +1032,18 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
         ru_line += ".\n\n"
 
     local_ok = status.get("local_ok") or 0
+    local_good = status.get("local_good") or 0
     local_fast = status.get("local_fast") or 0
     local_floor = status.get("local_floor", LOCAL_FLOOR_MIN)
     local_line = ""
     if local_ok:
-        fast_part = f", из них {local_fast} быстрых" if local_fast else ""
+        fast_part = ""
+        if local_good:
+            fast_part = f", из них {local_good} с задержкой до {LOCAL_GOOD_LATENCY_MS} мс"
+        elif local_fast:
+            fast_part = f", из них {local_fast} быстрых"
         local_line = (f"**Проверка в условиях реальных блокировок:** "
-                      f"{local_ok} конфигов подтверждены реальным подключением{fast_part} "
+                      f"{local_ok} конфигов подтверждены реальным подключением из домашней сети{fast_part} "
                       f"(цель — не меньше {status.get('local_target', LOCAL_TARGET_MIN)}, "
                       f"минимум — {local_floor}), остальные места занимают проверенные облаком.\n\n")
 
@@ -1387,6 +1403,11 @@ def main(argv: list[str] | None = None) -> int:
     # В статусе показываем, сколько домашних попало именно в подписку.
     local_stats["ok"] = home_count
     local_stats["fast"] = fast_count
+    local_stats["good"] = sum(
+        1 for r in picked
+        if isinstance(r.get("local_latency_ms"), (int, float))
+        and r["local_latency_ms"] <= LOCAL_GOOD_LATENCY_MS
+    )
     local_stats["floor"] = LOCAL_FLOOR_MIN
     if alive and home_count < LOCAL_FLOOR_MIN:
         log(f"  ! домашних {home_count} из пола {LOCAL_FLOOR_MIN}: "

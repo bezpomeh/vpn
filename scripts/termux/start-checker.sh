@@ -23,8 +23,9 @@ while true; do
     sleep $((target - now))
 
     # 4 воркера и 10 с: на armv7l 6 воркеров и 6 с дают ложные «не работает».
+    # --lenient: одиночный таймаут на приставке не понижает рабочий конфиг.
     python scripts/local_probe.py \
         --singbox "$HOME/vpn-checker/tools/sing-box" \
-        --workers 4 --timeout 10 --max 600 \
+        --workers 4 --timeout 10 --max 600 --lenient \
         >> work/local_probe_cron.log 2>&1 || true
 done

@@ -152,7 +152,7 @@ def count_fresh(cache: dict, now: float) -> int:
     for v in cache.values():
         if not isinstance(v, dict) or not v.get("ok"):
             continue
-        if int(v.get("fails") or 0) != 0:
+        if int(v.get("fails") or 0) >= LOCAL_FAILS_TO_DEMOTE:
             continue
         ok_ts = v.get("ok_ts")
         if not isinstance(ok_ts, (int, float)) or now - ok_ts >= LOCAL_PUBLISH_FRESH_HOURS * 3600:
@@ -198,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="сколько часов хранить результаты в кэше")
     ap.add_argument("--no-push", action="store_true", help="не коммитить и не пушить")
     ap.add_argument("--no-pull", action="store_true", help="не делать git pull перед проверкой")
+    ap.add_argument("--lenient", action="store_true",
+                    help="не понижать конфиг из-за неудачи (для слабого железа)")
     args = ap.parse_args(argv)
 
     started = time.time()
@@ -305,6 +307,12 @@ def main(argv: list[str] | None = None) -> int:
                 # неудаче, поэтому облако смотрит именно на ok_ts: старый
                 # «работает» не должен попадать в подписку как свежий.
                 ok_ts = round(time.time(), 1)
+            elif args.lenient:
+                # Слабое железо (ТВ-приставка на armv7l) даёт ложные таймауты:
+                # не понижаем конфиг, а только отмечаем попытку. Реально мёртвый
+                # уйдёт сам, когда ok_ts станет старше LOCAL_PUBLISH_FRESH_HOURS.
+                fails = int(prev.get("fails") or 0)
+                ok_ts = round(float(prev_ok_ts), 1)
             elif not prev or prev_age > retry_hours * 3600:
                 fails = 1
                 ok_ts = round(float(prev_ok_ts), 1)
