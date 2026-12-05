@@ -49,15 +49,6 @@ const CLIENT_PATTERNS: Array<[RegExp, string]> = [
 const BROWSER_RE =
   /mozilla|chrome|crios|safari|firefox|edg\/|edg |opr\/|opera|yandex|vivaldi|samsungbrowser|ucbrowser|msie|trident/i;
 
-const SUB_HEADERS: Record<string, string> = {
-  "content-type": "text/plain; charset=utf-8",
-  "profile-update-interval": "2",
-  "cache-control": "no-store",
-  "x-content-type-options": "nosniff",
-};
-
-let cached = { at: 0, body: "" };
-
 function detectClient(ua: string): string | null {
   if (!ua) return null;
   if (BROWSER_RE.test(ua)) return null;
@@ -154,21 +145,6 @@ function browserPage(): Response {
   });
 }
 
-async function getSub(): Promise<string> {
-  const now = Date.now();
-  if (cached.body && now - cached.at < 5 * 60_000) return cached.body;
-  const resp = await fetch(SUB_URL, {
-    headers: { "user-agent": "bezpomeh-vercel-gateway" },
-  });
-  if (!resp.ok) {
-    if (cached.body) return cached.body;
-    throw new Error(`upstream ${resp.status}`);
-  }
-  const body = await resp.text();
-  if (body.length > 100) cached = { at: now, body };
-  return body;
-}
-
 async function record(client: string, req: Request): Promise<void> {
   const forwarded = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
   const ip = forwarded || req.headers.get("x-real-ip") || "";
@@ -205,20 +181,23 @@ export async function serveSub(req: Request): Promise<Response> {
     return BROWSER_RE.test(ua) ? browserPage() : notFound();
   }
 
-  let body: string;
-  try {
-    body = await getSub();
-  } catch {
-    return new Response("Bad gateway", { status: 502 });
-  }
-
   try {
     await record(client, req);
   } catch {
     // статистика не должна ломать выдачу подписки
   }
 
-  return new Response(body, { headers: SUB_HEADERS });
+  // Отдаём не сам файл, а редирект на gist: короткий ответ проходит даже
+  // там, где провайдер режет большие загрузки с Vercel/Netlify, а gist
+  // (Fastly) клиент качает на полной скорости.
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: SUB_URL,
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
 }
 
 export async function serveSummary(): Promise<Response> {
