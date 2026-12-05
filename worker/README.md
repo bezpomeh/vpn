@@ -26,22 +26,26 @@
 пул кандидатов лежит в ветке `pool`. В обеих ветках один коммит без родителя,
 который перезаписывается, поэтому история не растёт.
 
-## Шлюз на Vercel
+## Внешние шлюзы
 
-`workers.dev` из России местами не открывается, поэтому публичная ссылка
-`/sub` живёт на Vercel: `https://bezpomeh-vpn.vercel.app/sub`.
+`workers.dev` и большие ответы Vercel/Netlify из России режутся, поэтому
+публичная ссылка `/sub` живёт на Netlify: `https://bezpomeh-vpn.netlify.app/sub`.
+Шлюз проверяет `User-Agent`, пишет статистику и отвечает VPN-клиенту
+`302` на raw-файл секретного gist. Короткий редирект проходит под DPI, а сам
+файл клиент качает с GitHub (Fastly) на полной скорости.
 
-- `api/`, `lib/gateway.ts`, `vercel.json`, `public/` — код шлюза.
-- Шлюз сам не хранит конфиги: он забирает их из секретного gist (его обновляет
-  GitHub Actions) и кэширует на 5 минут.
+- `netlify/`, `netlify.toml` — код шлюза на Netlify Functions (Node, `.mjs`).
+  Деплой только через Netlify CLI: zip-деплой API функции не собирает.
+- `api/`, `lib/gateway.ts`, `vercel.json`, `public/` — резервный шлюз на Vercel
+  (`https://bezpomeh-vpn.vercel.app/sub`). Он отдаёт файл сам, с кэшем на 5 минут.
 - Статистика пишется не в KV, а в эту же базу D1 через `POST /ci/hit`;
   сводка читается через `GET /ci/summary`.
-- Переменные окружения Vercel: `SUB_URL`, `WORKER_URL`, `CI_KEY`, `STATS_KEY`,
+- Переменные окружения шлюзов: `SUB_URL`, `WORKER_URL`, `CI_KEY`, `STATS_KEY`,
   `DEVICE_SALT`. `SUB_URL` — raw-ссылка на gist, `WORKER_URL` — адрес воркера,
   `CI_KEY` и `STATS_KEY` совпадают с секретами воркера, `DEVICE_SALT` — тот же,
   что в воркере, чтобы устройства не задваивались.
 
-Production-деплой не удаляется по политике хранения Vercel, пока на нём висит
+Production-деплой Vercel не удаляется по политике хранения, пока на нём висит
 production-алиас, поэтому передеплой при обновлении подписки не нужен.
 
 ## Ресурсы

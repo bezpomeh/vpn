@@ -142,8 +142,7 @@ function browserPage(): Response {
 <p>Скопируйте ссылку и добавьте её в приложении — раздел «Подписки» →
 «Добавить по ссылке»:</p>
 <p><code>https://bezpomeh-vpn.vercel.app/sub</code></p>
-<p class="muted">Если эта ссылка не открывается, попробуйте резервную:<br>
-<code>https://vpn-sub.bezpomeh.workers.dev/sub</code></p>
+<p class="muted">Если ссылка не открывается — напишите в Telegram, поможем.</p>
 <p><a href="https://t.me/bez_pomeh_proxy">Telegram</a></p>
 </div></body></html>`;
   return new Response(html, {
