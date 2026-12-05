@@ -50,7 +50,7 @@
 https://bezpomeh-vpn.vercel.app/sub
 ```
 
-**Резервная — через Cloudflare (у части российских операторов тормозит):**
+**Резервная — через Cloudflare (у части российских операторов может не открываться):**
 ```
 https://vpn-sub.bezpomeh.workers.dev/sub
 ```
