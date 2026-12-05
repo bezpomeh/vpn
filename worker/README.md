@@ -17,12 +17,32 @@
 - `POST /box/<key>?key=BOX_KEY` — запись `local_cache`, `ru_cache`,
   `heartbeat`, `status` (оставлено для совместимости).
 - `PUT /ci/<key>?key=CI_KEY` — запись `sub`, `ru_cache`, `status` из GitHub Actions.
+- `GET /ci/summary?key=CI_KEY` — агрегаты статистики для внешнего шлюза (JSON).
+- `POST /ci/hit?key=CI_KEY` — запись устройства из внешнего шлюза (`{device, client, country}`).
 
 Обмен с приставкой идёт через GitHub, а не через `/box/*`: с этой приставки
 `workers.dev` отдаёт ~0,3 КБ/с, а `raw.githubusercontent.com` — ~1,3 МБ/с.
 Приставка пишет кэш в служебную ветку `local`, облако читает его оттуда;
 пул кандидатов лежит в ветке `pool`. В обеих ветках один коммит без родителя,
 который перезаписывается, поэтому история не растёт.
+
+## Шлюз на Vercel
+
+`workers.dev` из России местами не открывается, поэтому публичная ссылка
+`/sub` живёт на Vercel: `https://bezpomeh-vpn.vercel.app/sub`.
+
+- `api/`, `lib/gateway.ts`, `vercel.json`, `public/` — код шлюза.
+- Шлюз сам не хранит конфиги: он забирает их из секретного gist (его обновляет
+  GitHub Actions) и кэширует на 5 минут.
+- Статистика пишется не в KV, а в эту же базу D1 через `POST /ci/hit`;
+  сводка читается через `GET /ci/summary`.
+- Переменные окружения Vercel: `SUB_URL`, `WORKER_URL`, `CI_KEY`, `STATS_KEY`,
+  `DEVICE_SALT`. `SUB_URL` — raw-ссылка на gist, `WORKER_URL` — адрес воркера,
+  `CI_KEY` и `STATS_KEY` совпадают с секретами воркера, `DEVICE_SALT` — тот же,
+  что в воркере, чтобы устройства не задваивались.
+
+Production-деплой не удаляется по политике хранения Vercel, пока на нём висит
+production-алиас, поэтому передеплой при обновлении подписки не нужен.
 
 ## Ресурсы
 
