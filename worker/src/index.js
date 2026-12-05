@@ -69,6 +69,31 @@ async function sha256hex(text) {
     .join("");
 }
 
+// Группируем IP до подсети: смена адреса внутри сети (мобильный оператор,
+// IPv6 privacy) не должна считаться новым устройством. Точный IP не храним.
+function normalizeIp(ip) {
+  if (!ip) return "";
+  let s = ip.trim();
+  const mapped = s.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
+  if (mapped) s = mapped[1];
+  if (s.includes(".")) {
+    const p = s.split(".");
+    if (p.length === 4) return `${p[0]}.${p[1]}.${p[2]}.0/24`;
+    return s;
+  }
+  if (s.includes(":")) {
+    const [head, tail] = s.split("::");
+    let groups = head ? head.split(":") : [];
+    if (tail !== undefined) {
+      const tg = tail ? tail.split(":") : [];
+      const missing = Math.max(0, 8 - groups.length - tg.length);
+      groups = groups.concat(Array(missing).fill("0"), tg);
+    }
+    return `${groups.slice(0, 4).map((g) => g || "0").join(":")}::/64`;
+  }
+  return s;
+}
+
 function keyOk(given, expected) {
   if (!given || !expected || given.length !== expected.length) return false;
   let diff = 0;
@@ -130,9 +155,12 @@ function notFound() {
 
 async function recordHit(request, env, client) {
   try {
-    const ua = request.headers.get("user-agent") || "";
     const ip = request.headers.get("cf-connecting-ip") || "";
-    const device = await sha256hex(`${ip}|${ua}|${env.DEVICE_SALT}`);
+    // client — семейство клиента (Happ/Incy/...), а не полный UA: обновление
+    // версии приложения не должно добавлять «новое устройство».
+    const device = await sha256hex(
+      `${client}|${normalizeIp(ip)}|${env.DEVICE_SALT}`
+    );
     const ts = Date.now();
     await env.DB.prepare(
       "INSERT INTO hits (ts, day, device, client, country) VALUES (?, ?, ?, ?, ?)"
@@ -221,12 +249,44 @@ async function ciApi(request, env, url) {
   if (!keyOk(url.searchParams.get("key"), env.CI_KEY)) return notFound();
   const action = url.pathname.replace(/^\/ci\//, "").replace(/\/+$/, "");
 
+  if (request.method === "GET" || request.method === "HEAD") {
+    if (action === "summary") {
+      return json(await collectStats(env), 200, { "cache-control": "no-store" });
+    }
+  }
   if (request.method === "PUT" || request.method === "POST") {
+    if (action === "hit") {
+      return ciHit(request, env);
+    }
     if (["sub", "candidates", "ru_cache", "status"].includes(action)) {
       return kvPut(request, env, action);
     }
   }
   return json({ ok: false, error: "unknown action" }, 404);
+}
+
+// Запись «устройства» из внешнего шлюза (Vercel): там считается хеш,
+// здесь только сохраняем в D1. Ключ CI_KEY уже есть у шлюза.
+async function ciHit(request, env) {
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad json" }, 400);
+  }
+  const device = typeof data?.device === "string" ? data.device : "";
+  const client = typeof data?.client === "string" ? data.client.slice(0, 40) : "";
+  const country = typeof data?.country === "string" ? data.country.slice(0, 2) : "";
+  if (!/^[0-9a-f]{16,64}$/.test(device) || !client) {
+    return json({ ok: false, error: "bad device/client" }, 400);
+  }
+  const ts = Date.now();
+  await env.DB.prepare(
+    "INSERT INTO hits (ts, day, device, client, country) VALUES (?, ?, ?, ?, ?)"
+  )
+    .bind(ts, mskDay(ts), device, client, country)
+    .run();
+  return json({ ok: true }, 200, { "cache-control": "no-store" });
 }
 
 async function collectStats(env) {
@@ -318,6 +378,7 @@ async function serveStats(request, env) {
  <div class="card"><b>${s.devices_30d}</b>за 30 дней</div>
  <div class="card"><b>${s.devices_total}</b>всего устройств</div>
 </div>
+<div class="muted">Устройства считаются приблизительно: одинаковый клиент в одной подсети — одно устройство. Точные IP не хранятся.</div>
 <h2>По клиентам (30 дней)</h2>
 <table><tr><th>Клиент</th><th>Устройств</th><th>Запросов</th></tr>${clientRows || "<tr><td colspan=3>пока пусто</td></tr>"}</table>
 <h2>По странам (30 дней)</h2>
