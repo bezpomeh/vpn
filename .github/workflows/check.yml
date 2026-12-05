@@ -110,6 +110,24 @@ jobs:
             -H "Content-Type: application/json" --data-binary @output/data/status.json
           echo "подписка и кэши отправлены в Cloudflare"
 
+      - name: Опубликовать зеркало в gist
+        env:
+          GIST_ID: ${{ secrets.GIST_ID }}
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Зеркало для РФ: workers.dev у российских операторов режется,
+          # а GitHub (Fastly) работает быстро. Gist секретный: не
+          # индексируется и не виден в списке файлов репозитория.
+          payload=$(jq -Rs '{files: {"sub.txt": {content: .}}}' checked_wl.txt)
+          printf '%s' "$payload" | curl -fsS -X PATCH \
+            -H "Authorization: Bearer $GIST_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            --data-binary @- \
+            "https://api.github.com/gists/$GIST_ID" > /dev/null
+          echo "зеркало обновлено"
+
       - name: Опубликовать пул кандидатов в ветку pool
         run: |
           set -euo pipefail
