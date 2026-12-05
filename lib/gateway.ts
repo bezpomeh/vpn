@@ -120,6 +120,41 @@ function notFound(): Response {
   return new Response("Not found", { status: 404 });
 }
 
+// Человек открыл ссылку в браузере — показываем инструкцию, но не конфиги.
+function browserPage(): Response {
+  const html = `<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Без помех | VPN</title>
+<style>
+ body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:620px;margin:12vh auto;padding:0 20px;color:#1d1d1f;background:#fafafa}
+ .card{background:#fff;border:1px solid #e5e5e7;border-radius:14px;padding:24px 26px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+ h1{font-size:1.55rem;margin:0 0 .5rem} p{color:#555;margin:.7rem 0}
+ code{background:#f2f2f4;padding:3px 7px;border-radius:6px;word-break:break-all}
+ .muted{font-size:.9rem;color:#777}
+ a{color:#0a66c2}
+</style></head><body>
+<div class="card">
+<h1>Без помех | VPN</h1>
+<p>Это адрес подписки. Он работает только в VPN-клиентах: <b>Happ</b>, <b>Incy</b>,
+<b>v2rayNG</b>, <b>Streisand</b>, <b>Shadowrocket</b>, <b>sing-box</b>, <b>Clash</b>
+и подобных.</p>
+<p>Скопируйте ссылку и добавьте её в приложении — раздел «Подписки» →
+«Добавить по ссылке»:</p>
+<p><code>https://bezpomeh-vpn.vercel.app/sub</code></p>
+<p class="muted">Если эта ссылка не открывается, попробуйте резервную:<br>
+<code>https://vpn-sub.bezpomeh.workers.dev/sub</code></p>
+<p><a href="https://t.me/bez_pomeh_proxy">Telegram</a></p>
+</div></body></html>`;
+  return new Response(html, {
+    status: 200,
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+    },
+  });
+}
+
 async function getSub(): Promise<string> {
   const now = Date.now();
   if (cached.body && now - cached.at < 5 * 60_000) return cached.body;
@@ -165,8 +200,11 @@ async function fetchSummary(): Promise<Record<string, unknown>> {
 }
 
 export async function serveSub(req: Request): Promise<Response> {
-  const client = detectClient(req.headers.get("user-agent") ?? "");
-  if (!client) return notFound();
+  const ua = req.headers.get("user-agent") ?? "";
+  const client = detectClient(ua);
+  if (!client) {
+    return BROWSER_RE.test(ua) ? browserPage() : notFound();
+  }
 
   let body: string;
   try {
