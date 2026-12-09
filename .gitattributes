@@ -1,0 +1,2 @@
+# не понимает CRLF в shebang и падает с «bad interpreter».
+*.sh text eol=lf

@@ -1,0 +1,197 @@
+name: check-configs
+
+on:
+  schedule:
+    # Каждые 2 часа, но не в начале часа: в :00 у GitHub пик нагрузки
+    # и запланированные прогоны отбрасываются (проверено: 7 тиков подряд
+    # в 0 */2 не дали ни одного запуска). :17 — непиковое время.
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      max_test:
+        description: "Сколько конфигов проверять за прогон"
+        required: false
+        default: "8000"
+      timeout:
+        description: "Таймаут одной проверки, сек"
+        required: false
+        default: "8"
+  push:
+    branches: [main]
+    paths:
+      - "configs/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vpn-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      VPN_CI_URL: ${{ secrets.VPN_CI_URL }}
+      VPN_CI_KEY: ${{ secrets.VPN_CI_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Загрузить кэши
+        env:
+          RAW: https://raw.githubusercontent.com/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p output/data
+          fetch() {
+            curl -fsS "$1" -o "$2.tmp" && mv "$2.tmp" "$2" || rm -f "$2.tmp"
+          }
+          # Кэш и «пульс» дополнительной проверки — из служебной ветки probe
+          # (пишет проверяющий узел). С GitHub раннер качает быстро.
+          fetch "$RAW/probe/output/data/probe_cache.json" output/data/probe_cache.json
+          fetch "$RAW/probe/output/data/probe_pulse.json" output/data/probe_pulse.json
+          # Прошлый пул кандидатов и накопленные живые — из ветки pool.
+          fetch "$RAW/pool/output/data/candidates.txt" output/data/candidates.txt
+          fetch "$RAW/pool/output/data/alive_ever.txt" output/data/alive_ever.txt
+          # Кэш проверки из РФ небольшой — его удобно держать в Cloudflare.
+          fetch "$VPN_CI_URL/box/ru_cache?key=$VPN_CI_KEY" output/data/ru_cache.json
+          ls -lh output/data/*.json output/data/candidates.txt 2>/dev/null || true
+
+      - name: Установка sing-box
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # api.github.com без токена на общих раннерах часто отдаёт 403
+          # (исчерпан лимит). Спрашиваем с токеном и повторами, а если не
+          # вышло — берём закреплённую версию, чтобы прогон не падал.
+          tag=""
+          for attempt in 1 2 3; do
+            tag=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+              https://api.github.com/repos/SagerNet/sing-box/releases/latest \
+              | jq -r '.tag_name // empty' 2>/dev/null || true)
+            [ -n "$tag" ] && break
+            echo "не удалось получить тег (попытка $attempt), пауза 5 с"
+            sleep 5
+          done
+          tag=${tag:-v1.14.7}
+          ver=${tag#v}
+          echo "sing-box $tag"
+          url="https://github.com/SagerNet/sing-box/releases/download/${tag}/sing-box-${ver}-linux-amd64.tar.gz"
+          for attempt in 1 2 3; do
+            if curl -fsSL --retry 3 --retry-delay 5 -o sb.tar.gz "$url"; then
+              break
+            fi
+            echo "скачивание не удалось (попытка $attempt)"
+            sleep 5
+          done
+          tar -xzf sb.tar.gz
+          sudo install -m 755 "sing-box-${ver}-linux-amd64/sing-box" /usr/local/bin/sing-box
+          sing-box version
+
+      - name: Проверка конфигов
+        env:
+          MAX_TEST: ${{ github.event.inputs.max_test || '8000' }}
+          TIMEOUT: ${{ github.event.inputs.timeout || '8' }}
+        run: |
+          python3 scripts/check.py \
+            --singbox /usr/local/bin/sing-box \
+            --raw configs/raw \
+            --out output \
+            --sub-file checked_wl.txt \
+            --headers configs/sub-headers.txt \
+            --previous output/data/status.json \
+            --max-test "$MAX_TEST" \
+            --sample-seed "${{ github.run_id }}" \
+            --max-results 200 \
+            --workers 40 \
+            --timeout "$TIMEOUT" \
+            --ru-check check-host \
+            --ru-max 150 \
+            --ru-pause 1.2 \
+            --ru-workers 1 \
+            --ru-fetch-workers 1 \
+            --ru-ttl 12 \
+            --repo "${{ github.repository }}"
+
+      - name: Опубликовать подписку в Cloudflare
+        run: |
+          set -euo pipefail
+          # Публичная подписка и статус — только в Cloudflare KV: в репозиторий
+          # они не попадают, поэтому ссылка не открывается в браузере.
+          curl -fsS -X PUT "$VPN_CI_URL/ci/sub?key=$VPN_CI_KEY" \
+            -H "Content-Type: text/plain; charset=utf-8" --data-binary @checked_wl.txt
+          curl -fsS -X PUT "$VPN_CI_URL/ci/ru_cache?key=$VPN_CI_KEY" \
+            -H "Content-Type: application/json" --data-binary @output/data/ru_cache.json
+          curl -fsS -X PUT "$VPN_CI_URL/ci/status?key=$VPN_CI_KEY" \
+            -H "Content-Type: application/json" --data-binary @output/data/status.json
+          echo "подписка и кэши отправлены в Cloudflare"
+
+      - name: Опубликовать зеркало в gist
+        env:
+          GIST_ID: ${{ secrets.GIST_ID }}
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Зеркало для РФ: workers.dev у российских операторов режется,
+          # а GitHub (Fastly) работает быстро. Gist секретный: не
+          # индексируется и не виден в списке файлов репозитория.
+          payload=$(jq -Rs '{files: {"sub.txt": {content: .}}}' checked_wl.txt)
+          printf '%s' "$payload" | curl -fsS -X PATCH \
+            -H "Authorization: Bearer $GIST_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            --data-binary @- \
+            "https://api.github.com/gists/$GIST_ID" > /dev/null
+          echo "зеркало обновлено"
+
+      - name: Опубликовать пул кандидатов в ветку pool
+        run: |
+          set -euo pipefail
+          # Один коммит без родителя: ветка не растёт, история main не пухнет.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          idx="$RUNNER_TEMP/pool-index"
+          rm -f "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree --empty
+          GIT_INDEX_FILE="$idx" git add -f output/data/candidates.txt output/data/alive_ever.txt
+          tree=$(GIT_INDEX_FILE="$idx" git write-tree)
+          commit=$(printf 'pool: %s\n' "$(date -u +%FT%TZ)" | git commit-tree "$tree")
+          git push -f origin "$commit:refs/heads/pool"
+          echo "пул кандидатов обновлён"
+
+      - name: Коммит результатов
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md output/data/status.json
+          if git diff --cached --quiet; then
+            echo "Изменений нет"
+            exit 0
+          fi
+          git commit -m "chore: обновление рабочих конфигов [skip ci]"
+          # Файлы результата генерируются заново, поэтому при гонке (кто-то запушил
+          # во время прогона) свежие результаты должны победить: -X theirs.
+          for attempt in 1 2 3 4 5; do
+            if git pull --quiet --rebase --autostash -X theirs origin main && git push; then
+              echo "запушено с попытки $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "push не прошёл (попытка $attempt), повтор через 10 с"
+            sleep 10
+          done
+          echo "! не удалось запушить после 5 попыток"
+          exit 1
+
+      - name: Сохранить отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: status
+          path: output/data/status.json
+          if-no-files-found: ignore

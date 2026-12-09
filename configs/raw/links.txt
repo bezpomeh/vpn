@@ -1,0 +1,9 @@
+# Здесь ссылки на конфиги, по одной на строку.
+# Строки, начинающиеся с #, игнорируются.
+#
+# Примеры:
+# vless://uuid@example.com:443?security=reality&sni=www.microsoft.com&fp=chrome&pbk=PUBLIC_KEY&sid=ab12&type=tcp&flow=xtls-rprx-vision#my-server
+# vmess://eyJ2IjoiMiIsInBzIjoi...
+# trojan://password@example.com:443?sni=example.com#trojan
+# ss://YWVzLTI1Ni1nY206cGFzcw==@example.com:8388#ss
+# hysteria2://password@example.com:443?sni=example.com#hy2

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+sing-box
+sing-box.exe
+*.zip
+*.tar.gz
+work/
+.idea/
+.vscode/
+
+# Данные подписки живут в Cloudflare KV, а не в публичном репозитории
+checked_wl.txt
+output/links.txt
+output/sub/
+output/data/candidates.txt
+output/data/probe_cache.json
+output/data/probe_pulse.json
+output/data/ru_cache.json
+work/keys.env

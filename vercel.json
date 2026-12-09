@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/stats/summary", "destination": "/api/summary" },
+    { "source": "/stats/badge.svg", "destination": "/api/badge" },
+    { "source": "/stats", "destination": "/api/stats" },
+    { "source": "/sub", "destination": "/api/sub" },
+    { "source": "/health", "destination": "/api/health" }
+  ]
+}
