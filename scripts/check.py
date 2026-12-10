@@ -857,6 +857,8 @@ def load_pending_candidates(path: Path, probe_data: dict[str, Any],
         })
     return out
 
+
+def country_rank(code: str) -> int:
     """0 — приоритетные страны, 1 — остальные, 2 — низкий приоритет (США)."""
     code = (code or "").strip().upper()
     if code in PREFERRED_COUNTRIES:
