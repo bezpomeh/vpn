@@ -123,15 +123,23 @@ def load_subscription(path: Path) -> list[Config]:
 
 
 def load_candidates(repo: Path, candidates_rel: str, sub_rel: str) -> tuple[list[Config], str]:
-    """Живые кандидаты от облачного прогона; запасной вариант — текущая подписка."""
-    for rel in (candidates_rel, sub_rel):
-        path = repo / rel
-        if not path.exists():
+    """Текущая подписка + живые кандидаты от облака.
+
+    Подписку ставим первой: именно её конфиги пользователи видят в клиенте,
+    и именно их нужно перепроверять в первую очередь, а не только новые
+    кандидаты. Раньше проверялись только кандидаты, поэтому опубликованные
+    конфиги старели и выпадали непроверенными.
+    """
+    subs = load_subscription(repo / sub_rel)
+    cands = load_subscription(repo / candidates_rel)
+    seen: set[str] = set()
+    out: list[Config] = []
+    for cfg in subs + cands:
+        if cfg.key in seen:
             continue
-        cfgs = load_subscription(path)
-        if cfgs:
-            return cfgs, path.name
-    return [], ""
+        seen.add(cfg.key)
+        out.append(cfg)
+    return out, f"подписка {len(subs)} + кандидаты {len(cands)}"
 
 
 def urgency(cfg: Config, cache: dict, now: float,
@@ -252,6 +260,7 @@ def main(argv: list[str] | None = None) -> int:
     if not configs:
         log("нет ни кандидатов, ни подписки — проверять нечего")
         return 1
+    sub_keys = {c.key for c in load_subscription(repo / args.sub)}
 
     now_ts = time.time()
     prev_hb = pulse_ts(hb_path)
@@ -267,8 +276,19 @@ def main(argv: list[str] | None = None) -> int:
         retry_hours = min(retry_hours, 4.0)
         log(f"подтверждено {fresh_working}, цель {PROBE_TARGET_MIN} — "
             f"продолжаю поиск: неудачные повторяю каждые {retry_hours:g} ч")
-    queue = [(urgency(cfg, cache, now_ts, args.refresh_hours, retry_hours), cfg)
-             for cfg in configs]
+    queue = []
+    for cfg in configs:
+        u = urgency(cfg, cache, now_ts, args.refresh_hours, retry_hours)
+        if cfg.key in sub_keys:
+            item = cache.get(cfg.key)
+            # Опубликованные конфиги перепроверяем каждый час: если конфиг
+            # в подписке умер, приставка должна сказать об этом следующему
+            # облачному прогону, а не оставлять его «рабочим» до истечения TTL.
+            if (not isinstance(item, dict)
+                    or not isinstance(item.get("ts"), (int, float))
+                    or now_ts - float(item["ts"]) >= 3600):
+                u = 0
+        queue.append((u, cfg))
     todo = [cfg for u, cfg in sorted(queue, key=lambda x: x[0]) if u < 9]
     cached_ok = sum(1 for v in cache.values() if isinstance(v, dict) and v.get("ok"))
     log(f"кандидатов {len(configs)} ({source_name}), к проверке {len(todo)}, "

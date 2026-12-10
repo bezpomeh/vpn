@@ -158,7 +158,7 @@ jobs:
           idx="$RUNNER_TEMP/pool-index"
           rm -f "$idx"
           GIT_INDEX_FILE="$idx" git read-tree --empty
-          GIT_INDEX_FILE="$idx" git add -f output/data/candidates.txt output/data/alive_ever.txt
+          GIT_INDEX_FILE="$idx" git add -f output/data/candidates.txt output/data/alive_ever.txt checked_wl.txt
           tree=$(GIT_INDEX_FILE="$idx" git write-tree)
           commit=$(printf 'pool: %s\n' "$(date -u +%FT%TZ)" | git commit-tree "$tree")
           git push -f origin "$commit:refs/heads/pool"
