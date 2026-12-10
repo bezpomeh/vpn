@@ -378,15 +378,25 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
     links: list[tuple[str, str]] = []
     failed_urls: list[str] = []
 
+    def add(label: str, lines: Iterable[str]) -> None:
+        # Не даём одному источнику занять весь бюджет проверки: у крупных
+        # публичных «свалок» доля рабочих обычно десятые доли процента,
+        # а маленькие профильные подборки дают 10–60%.
+        added = 0
+        for line in lines:
+            if added >= MAX_LINKS_PER_SOURCE:
+                break
+            line = line.strip()
+            if looks_like_link(line):
+                links.append((line, label))
+                added += 1
+
     for name in extra_files:
         path = Path(name)
         if not path.exists():
             log(f"  ! нет файла: {path}")
             continue
-        for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
-            line = line.strip()
-            if looks_like_link(line):
-                links.append((line, path.name))
+        add(path.name, path.read_text(encoding="utf-8-sig", errors="replace").splitlines())
 
     if not raw_dir.exists():
         return links, failed_urls
@@ -394,10 +404,7 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
     for path in sorted(raw_dir.glob("*.txt")):
         if path.name.lower() == "sources.txt":
             continue
-        for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
-            line = line.strip()
-            if looks_like_link(line):
-                links.append((line, path.name))
+        add(path.name, path.read_text(encoding="utf-8-sig", errors="replace").splitlines())
 
     sources = raw_dir / "sources.txt"
     if sources.exists():
@@ -413,10 +420,7 @@ def collect_links(raw_dir: Path, extra_files: Iterable[str] = ()) -> tuple[list[
             body = body.strip()
             if "://" not in body:
                 body = b64decode_pad(body)
-            for item in body.splitlines():
-                item = item.strip()
-                if looks_like_link(item):
-                    links.append((item, label))
+            add(label, body.splitlines())
     return links, failed_urls
 
 
@@ -691,10 +695,14 @@ PROBE_TARGET_MIN = 100
 # за 2 часа облачного цикла проверяющий успевает перебрать весь список, а
 # ротация сырых ссылок не даёт ему застрять на одних и тех же адресах.
 CANDIDATES_LIMIT = 6000
+# Сколько ссылок брать из одного источника. Гигантские «свалки» на десятки
+# тысяч строк (например, q31r/nodes_full) давали ~0.2% живых, но занимали
+# почти весь бюджет проверки. Ограничение оставляет место остальным источникам.
+MAX_LINKS_PER_SOURCE = 2000
 # Сколько когда-либо живых конфигов хранить между облачными прогонами.
-# Один прогон проверяет 8000 из ~32 тысяч ссылок, поэтому без накопления
-# дополнительная проверка видит только ~150 живых, а по всем выборкам их в разы
-# больше. Список пополняется, старые (мёртвые) вытесняются с конца.
+# Без накопления дополнительная проверка видит только живых из текущего
+# прогона, а по разным выборкам их в разы больше. Список пополняется,
+# старые (мёртвые) вытесняются с конца и отсекаются по вердикту проверки.
 ALIVE_EVER_LIMIT = 3000
 
 
@@ -1439,9 +1447,8 @@ def main(argv: list[str] | None = None) -> int:
     ))
     # Кандидаты для дополнительной проверки: все живые конфиги, а не только
     # опубликованные 200 — иначе не набрать 100 подтверждённых.
-    # Живых за один облачный прогон мало (выборка 8000 из 32 тысяч), поэтому
-    # копим их между прогонами: конфиг, который был жив час назад, всё ещё
-    # может открываться, даже если в этот раз не попал в выборку.
+    # Живых за один облачный прогон мало, поэтому копим их между прогонами:
+    # конфиг, который был жив час назад, всё ещё может открываться.
     cand_path = out_dir / "data" / "candidates.txt"
     ever_path = out_dir / "data" / "alive_ever.txt"
     probe_data = read_json_dict(probe_cache_path)
@@ -1453,8 +1460,16 @@ def main(argv: list[str] | None = None) -> int:
             if not line.startswith(SCHEMES):
                 continue
             cfg = parse_link(line)
-            if cfg is not None:
-                ever.setdefault(cfg.key, line)
+            if cfg is None:
+                continue
+            # Заведомо мёртвые (две неудачи подряд после реального подключения)
+            # не возвращаем в пул: они занимали в нём почти все места и не давали
+            # проверять новые кандидаты. Если оживут, облако снова их найдёт.
+            item = probe_data.get(cfg.key)
+            if (isinstance(item, dict) and not item.get("ok")
+                    and int(item.get("fails") or 0) >= PROBE_FAILS_TO_DEMOTE):
+                continue
+            ever.setdefault(cfg.key, line)
     # Текущие живые — в начало, затем накопленные ранее. Старые в конце,
     # поэтому при переполнении списка выпадают именно они.
     merged: dict[str, str] = {}

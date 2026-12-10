@@ -1,19 +1,28 @@
 # Источники для проверки (по одному URL на строку).
 # Строки, начинающиеся с #, игнорируются.
+#
+# Крупные «свалки» вроде q31r/nodes_full (28 тысяч ссылок, ~0.2% живых) убраны:
+# они занимали почти весь бюджет проверки и почти не давали рабочих конфигов.
+# Вместо них — профильные подборки для России (по замерам 8–60% живых).
 
-https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_full.txt
+# igareck: бесплатные конфиги, работающие в РФ (обновляется ежедневно)
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS_mobile.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS%2BAll_RUS.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-checked.txt
+
+# Другие RU-подборки и проверенные списки
+https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_bs.txt
+https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt
+https://raw.githubusercontent.com/Trojankill/Safe-server-lists-for-bypassing-whitelists/main/githubmirror/ALL.txt
+https://raw.githubusercontent.com/BIN-Network/Free-VPN-Configs/main/catalog/all.txt
 https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/sub
 https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/wl
+
 # hub.mos.ru блокирует зарубежные IP — из GitHub Actions недоступен.
 # Снимки лежат рядом: mosru_bunker_blwl_mix.txt, mosru_rkp_bl.txt, mosru_rkp_wl.txt
 # https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt
-https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_bs.txt
-https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
-https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
-https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-SNI-RU-all.txt
-https://raw.githubusercontent.com/AirLinkVPN1/AirLinkVPN/refs/heads/main/rkn_white_list
-https://gist.githubusercontent.com/TurboPushka-tg/631489603d868d633d65f704de08ced1/raw/1ac46d59572b7cab4b60b2a98158bf3e32209dd3/VPN%2520configs
-https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/refs/heads/main/configs/proxy_configs.txt
-https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt
 # https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl
 # https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
