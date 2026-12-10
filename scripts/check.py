@@ -664,10 +664,10 @@ OTHER_COUNTRIES_RESERVE = 0.15
 # чтобы разовый сбой внешней сети не выкидывал хорошие конфиги надолго.
 PROBE_TRUE_TTL_HOURS = 24.0
 PROBE_FALSE_TTL_HOURS = 6.0
-# Подтверждение считаем актуальным 2.5 часа: это чуть больше цикла проверки,
-# но заметно меньше прежних 6 часов. Бесплатные конфиги живут недолго,
-# и подтверждение давностью в несколько часов уже часто врёт.
-PROBE_PUBLISH_FRESH_HOURS = 2.5
+# Подтверждение считаем актуальным 3 часа: бесплатные конфиги живут недолго,
+# и подтверждение шестичасовой давности уже часто врёт. Свежесть важнее
+# количества — приставка перепроверяет подтверждённые каждый час.
+PROBE_PUBLISH_FRESH_HOURS = 3.0
 # Дольше этого — не «работает», а «еле ползёт»: такие конфиги не занимают
 # проверенные места, их заменяют проверенные облаком.
 PROBE_MAX_LATENCY_MS = 2000
@@ -1119,10 +1119,11 @@ def update_readme(readme: Path, status: dict[str, Any]) -> None:
         elif probe_fast:
             good_part = f", из них {probe_fast} быстрых"
         probe_line = (f"**Контрольная проверка:** "
-                      f"{probe_ok} конфигов подтверждены реальным подключением из России{good_part}. "
-                      f"В подписке только такие конфиги; новые добавляются по мере проверки "
+                      f"{probe_ok} конфигов подтверждены реальным подключением из России{good_part}; "
+                      f"остальные места занимают непроверенные — приставка проверяет их "
+                      f"в ближайшие часы "
                       f"(цель — не меньше {status.get('probe_target', PROBE_TARGET_MIN)}, "
-                      f"минимум для нормальной работы — {probe_floor}).\n\n")
+                      f"минимум — {probe_floor}).\n\n")
 
     block = f"""{start}
 {msk_line}
@@ -1541,12 +1542,12 @@ def main(argv: list[str] | None = None) -> int:
             out.append(r)
         return out
 
-    # Публикуем только конфиги, которые дополнительная проверка реально
-    # открыла из России. Никакого заполнителя до 200: замер показал, что
-    # «непроверенные» и облачные конфиги в основном мёртвые и только
-    # разбавляют подписку. Лучше меньше, но рабочих.
-    # Сортируем по задержке: пользователю важнее быстрый сервер.
-    # Один host:port — один слот.
+    # 1) Сначала — конфиги, которые реально открылись, но не больше цели:
+    #    остальные места отдаются непроверенным, чтобы подписка не зависела
+    #    только от одной сети. Сортируем по задержке, а не по стране:
+    #    пользователю важнее быстрый сервер. Один host:port — один слот.
+    probe_cap = min(limit, PROBE_TARGET_MIN)
+    floor_cap = min(limit, PROBE_FLOOR_MIN)
     used_ep: set[str] = set()
     confirmed = [r for r in alive if r.get("probe") is True]
     confirmed.sort(key=lambda r: (
@@ -1556,27 +1557,45 @@ def main(argv: list[str] | None = None) -> int:
     fast = [r for r in confirmed
             if isinstance(r.get("probe_latency_ms"), (int, float))
             and r["probe_latency_ms"] <= PROBE_MAX_LATENCY_MS]
-    picked = take_unique(fast, limit, used_ep)
+    picked = take_unique(fast, probe_cap, used_ep)
     fast_count = len(picked)
-    # Если быстрых меньше лимита — добираем подтверждёнными, но медленнее.
-    if len(picked) < limit:
-        picked += take_unique(confirmed, limit - len(picked), used_ep)
+    if len(picked) < floor_cap:
+        # Нижний порог: если быстрых мало, добираем рабочими, но более
+        # медленными — лучше 50 живых, чем 24 и 176 облачных.
+        picked += take_unique(confirmed, floor_cap - len(picked), used_ep)
     probe_count = len(picked)
-    # Аварийный добор: если подтверждённых совсем мало (узел только поднялся
-    # или сеть моргнула), лучше показать облачные, чем пустую подписку.
-    emergency_min = 10
-    if len(picked) < emergency_min:
-        fill = [r for r in alive if r.get("ru_tcp") is not False]
+    probe_pending_count = 0
+    # 2) Остаток — непроверенные из России (probe=None). Известно мёртвые
+    #    (probe=False: две неудачи подряд после реального подключения)
+    #    в подписку больше не попадают — именно они давали «200 конфигов»,
+    #    из которых работала четверть. Непроверенные честнее: их ещё не
+    #    отбраковали, и они могут открыться.
+    if len(picked) < limit:
+        need = limit - len(picked)
+        picked_keys = {r["key"] for r in picked}
+        pending = [r for r in alive
+                   if r.get("probe") is None and r.get("ru_tcp") is not False
+                   and r["key"] not in picked_keys]
+        pending += load_pending_candidates(cand_path, probe_data, picked_keys)
+        pending.sort(key=lambda r: (
+            country_rank(r.get("country", "")),
+            r["latency_ms"] or 10**9,
+        ))
         before = len(picked)
-        picked += take_unique(fill, limit - len(picked), used_ep)
-        if len(picked) > before:
-            log(f"  ! подтверждённых меньше {emergency_min} — "
-                f"аварийно добавлено облачных: {len(picked) - before}")
+        picked += take_unique(pending, need, used_ep)
+        probe_pending_count = len(picked) - before
+    # 3) Запасной вариант, только если непроверенных не хватило: облачные,
+    #    которых приставка ещё не забраковала. Последними, чтобы не терять 200.
+    if len(picked) < limit:
+        need = limit - len(picked)
+        rest = [r for r in alive if r.get("probe") is not False
+                and r.get("ru_tcp") is not False]
+        picked += take_unique(rest, need, used_ep)
     alive = picked
     # В статусе показываем, сколько проверенных попало именно в подписку.
     probe_stats["ok"] = probe_count
     probe_stats["fast"] = fast_count
-    probe_stats["pending"] = 0
+    probe_stats["pending"] = probe_pending_count
     probe_stats["good"] = sum(
         1 for r in picked
         if isinstance(r.get("probe_latency_ms"), (int, float))
