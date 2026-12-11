@@ -122,24 +122,67 @@ def load_subscription(path: Path) -> list[Config]:
     return configs
 
 
-def load_candidates(repo: Path, candidates_rel: str, sub_rel: str) -> tuple[list[Config], str]:
-    """Текущая подписка + живые кандидаты от облака.
+def load_extra(paths: list[str] | tuple[str, ...], repo: Path) -> list[Config]:
+    """Свежие RU-списки, которые облако проверить не может.
+
+    Это снимки источников, недоступных GitHub Actions (например, hub.mos.ru):
+    их обновляет дополнительная проверка. Без них такие конфиги вообще не
+    попадают в пул кандидатов — облачный тест их просто не видит, а значит
+    не может передать дальше на подтверждение.
+    """
+    out: list[Config] = []
+    seen: set[str] = set()
+    for raw in paths:
+        path = Path(raw)
+        if not path.is_absolute():
+            path = repo / path
+        if path.is_dir():
+            files = sorted(path.glob("*.txt"))
+        elif path.exists():
+            files = [path]
+        else:
+            log(f"нет доп. списка: {path}")
+            continue
+        for file in files:
+            try:
+                text = file.read_text(encoding="utf-8-sig", errors="replace")
+            except OSError:
+                continue
+            for line in text.splitlines():
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                cfg = parse_link(line)
+                if cfg is None or cfg.key in seen:
+                    continue
+                seen.add(cfg.key)
+                out.append(cfg)
+    return out
+
+
+def load_candidates(repo: Path, candidates_rel: str, sub_rel: str,
+                    extra_paths: list[str] | tuple[str, ...] = ()) -> tuple[list[Config], str]:
+    """Текущая подписка + живые кандидаты от облака + свежие RU-списки.
 
     Подписку ставим первой: именно её конфиги пользователи видят в клиенте,
     и именно их нужно перепроверять в первую очередь, а не только новые
     кандидаты. Раньше проверялись только кандидаты, поэтому опубликованные
-    конфиги старели и выпадали непроверенными.
+    конфиги старели и выпадали непроверенными. Свежие RU-списки идут перед
+    облачными кандидатами: их облако проверить не может, и без проверки
+    здесь они не попадут в подписку вовсе.
     """
     subs = load_subscription(repo / sub_rel)
+    extra = load_extra(extra_paths, repo)
     cands = load_subscription(repo / candidates_rel)
     seen: set[str] = set()
     out: list[Config] = []
-    for cfg in subs + cands:
+    for cfg in subs + extra + cands:
         if cfg.key in seen:
             continue
         seen.add(cfg.key)
         out.append(cfg)
-    return out, f"подписка {len(subs)} + кандидаты {len(cands)}"
+    return out, (f"подписка {len(subs)} + свежие списки {len(extra)} "
+                 f"+ кандидаты {len(cands)}")
 
 
 def urgency(cfg: Config, cache: dict, now: float,
@@ -210,6 +253,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sub", default="checked_wl.txt", help="файл подписки (запасной источник)")
     ap.add_argument("--candidates", default="output/data/candidates.txt",
                     help="все живые конфиги от облачного прогона")
+    ap.add_argument("--extra", action="append", default=[],
+                    help="файл или каталог со свежими RU-списками (можно несколько)")
     ap.add_argument("--singbox", default=None, help="путь к sing-box.exe")
     ap.add_argument("--workers", type=int, default=12, help="параллельных проверок")
     ap.add_argument("--timeout", type=float, default=6.0, help="таймаут проверки, сек")
@@ -256,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
             cache = {}
     prev_ok = {k for k, v in cache.items() if v.get("ok")}
 
-    configs, source_name = load_candidates(repo, args.candidates, args.sub)
+    configs, source_name = load_candidates(repo, args.candidates, args.sub, args.extra)
     if not configs:
         log("нет ни кандидатов, ни подписки — проверять нечего")
         return 1
