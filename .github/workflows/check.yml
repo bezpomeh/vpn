@@ -170,6 +170,30 @@ jobs:
           git push -f origin "$commit:refs/heads/pool"
           echo "пул кандидатов обновлён"
 
+      - name: Опубликовать резервную подписку
+        env:
+          BACKUP_BRANCH: ${{ secrets.VPN_BACKUP_BRANCH }}
+        run: |
+          set -euo pipefail
+          # Запасной канал на случай, если основная ссылка недоступна:
+          # та же подписка лежит файлом sub.txt в отдельной ветке. Имя ветки
+          # хранится в секрете и в публичном workflow не видно; в README и
+          # на сайте ссылка не упоминается. Один коммит без родителя, как pool.
+          if [ -z "${BACKUP_BRANCH:-}" ]; then
+            echo "резервная ветка не настроена — пропуск"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          idx="$RUNNER_TEMP/backup-index"
+          rm -f "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree --empty
+          GIT_INDEX_FILE="$idx" git add -f checked_wl.txt
+          tree=$(GIT_INDEX_FILE="$idx" git write-tree)
+          commit=$(printf 'update %s\n' "$(date -u +%FT%TZ)" | git commit-tree "$tree")
+          git push -f origin "$commit:refs/heads/$BACKUP_BRANCH"
+          echo "резервная подписка обновлена"
+
       - name: Коммит результатов
         run: |
           git config user.name "github-actions[bot]"
