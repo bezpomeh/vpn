@@ -327,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
         if cfg.key in sub_keys:
             item = cache.get(cfg.key)
             # Опубликованные конфиги перепроверяем каждый час: если конфиг
-            # в подписке умер, приставка должна сказать об этом следующему
+            # в подписке умер, узел проверки должен сказать об этом следующему
             # облачному прогону, а не оставлять его «рабочим» до истечения TTL.
             if (not isinstance(item, dict)
                     or not isinstance(item.get("ts"), (int, float))
