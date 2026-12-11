@@ -57,6 +57,12 @@ jobs:
           # Прошлый пул кандидатов и накопленные живые — из ветки pool.
           fetch "$RAW/pool/output/data/candidates.txt" output/data/candidates.txt
           fetch "$RAW/pool/output/data/alive_ever.txt" output/data/alive_ever.txt
+          # Снимки RU-списков (hub.mos.ru блокирует зарубежные адреса):
+          # их обновляет проверяющий узел из РФ в ветке snapshots. В main
+          # лежит запасная копия — она останется, если ветки ещё нет.
+          fetch "$RAW/snapshots/configs/raw/mosru_bunker_blwl_mix.txt" configs/raw/mosru_bunker_blwl_mix.txt
+          fetch "$RAW/snapshots/configs/raw/mosru_rkp_wl.txt" configs/raw/mosru_rkp_wl.txt
+          fetch "$RAW/snapshots/configs/raw/mosru_rkp_bl.txt" configs/raw/mosru_rkp_bl.txt
           # Кэш проверки из РФ небольшой — его удобно держать в Cloudflare.
           fetch "$VPN_CI_URL/box/ru_cache?key=$VPN_CI_KEY" output/data/ru_cache.json
           ls -lh output/data/*.json output/data/candidates.txt 2>/dev/null || true
