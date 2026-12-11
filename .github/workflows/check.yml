@@ -188,7 +188,10 @@ jobs:
           idx="$RUNNER_TEMP/backup-index"
           rm -f "$idx"
           GIT_INDEX_FILE="$idx" git read-tree --empty
-          GIT_INDEX_FILE="$idx" git add -f checked_wl.txt
+          # В ветке файл называется sub.txt (как в gist), хотя в рабочем
+          # каталоге он checked_wl.txt — кладём в индекс под нужным именем.
+          blob=$(git hash-object -w checked_wl.txt)
+          GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "100644,$blob,sub.txt"
           tree=$(GIT_INDEX_FILE="$idx" git write-tree)
           commit=$(printf 'update %s\n' "$(date -u +%FT%TZ)" | git commit-tree "$tree")
           git push -f origin "$commit:refs/heads/$BACKUP_BRANCH"
